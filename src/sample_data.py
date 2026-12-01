@@ -8,12 +8,35 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-HEADER = ["store_id", "store_name", "zip", "sku", "name", "size", "price", "currency", "stock", "updated_at"]
+HEADER = ["store_id", "store_name", "zip", "sku", "name", "size", "price", "currency", "stock", "updated_at",
+          "category", "attributes"]
+
+CATEGORY = {"SH": "footwear", "AP": "apparel", "AC": "accessories"}
+ATTRS = {"SH200": "waterproof,trail", "SH600": "waterproof,trail", "SH500": "waterproof", "AP100": "moisture-wicking",
+         "AP700": "merino,organic", "AC100": "bpa-free,recycled", "AC500": "recycled"}
+
+
+ORG = "organic,non-gmo"
+GROCERY = {  # sku: (category, attributes)
+    "GR100": ("fruit", ORG), "GR110": ("fruit", ORG), "GR120": ("fruit", "non-gmo"), "GR130": ("fruit", ORG),
+    "GR140": ("fruit", "non-gmo"), "GR150": ("fruit", "local"), "GR200": ("vegetables", ORG),
+    "GR210": ("vegetables", ORG), "GR220": ("vegetables", "non-gmo"), "GR230": ("vegetables", "local"),
+    "GR300": ("dairy", "organic"), "GR310": ("dairy", "free-range,organic"), "GR400": ("bakery", "vegan"),
+    "GR410": ("bakery", ""), "GR500": ("pantry", "non-gmo,gluten-free"), "GR510": ("pantry", "non-gmo"),
+}
+
+
+def extra(sku: str) -> list:
+    if sku in GROCERY:
+        return list(GROCERY[sku])
+    return [CATEGORY.get(sku[:2], ""), ATTRS.get(sku, "")]
+
 
 STORES = {
     "store_a": ("Boston Running Co", "02115"),
     "store_b": ("Back Bay Sports", "02116"),
     "store_c": ("Cambridge Outfitters", "02139"),
+    "store_d": ("Green Grocer", "02118"),
 }
 
 # (sku, name, size, price, stock) clean-ish inventory per store
@@ -47,17 +70,27 @@ INVENTORY = {
         ("AC1100", "Headlamp", "", 32.0, 9), ("AC1200", "Wool Beanie", "", 21.0, 18),
         ("AC1300", "Daypack 20L", "", 55.0, 5), ("AC1400", "Trail Gaiters", "", 27.0, 0),
     ],
+    "store_d": [  # grocery: no sizes
+        ("GR100", "Organic Apples", "", 4.99, 12), ("GR110", "Organic Bananas", "", 2.49, 30),
+        ("GR120", "Seedless Grapes", "", 5.49, 9), ("GR130", "Organic Strawberries", "", 6.99, 0),
+        ("GR140", "Navel Oranges", "", 3.99, 20), ("GR150", "Local Pears", "", 3.49, 14),
+        ("GR200", "Organic Kale", "", 3.29, 11), ("GR210", "Organic Carrots", "", 2.79, 25),
+        ("GR220", "Roma Tomatoes", "", 2.99, 18), ("GR230", "Local Spinach", "", 3.99, 0),
+        ("GR300", "Organic Whole Milk", "", 5.29, 16), ("GR310", "Free-Range Eggs", "", 6.49, 22),
+        ("GR400", "Vegan Sourdough Loaf", "", 7.5, 6), ("GR410", "Blueberry Muffins 4-Pack", "", 8.0, 0),
+        ("GR500", "Non-GMO Corn Chips", "", 4.5, 40), ("GR510", "Non-GMO Popcorn Kernels", "", 3.75, 15),
+    ],
 }
 
 
 def build_rows(store_id: str, now: datetime) -> list[list]:
     name, zip_ = STORES[store_id]
     fresh = (now - timedelta(minutes=5)).isoformat(timespec="seconds")
-    rows = [[store_id, name, zip_, sku, n, size, price, "USD", stock, fresh]
+    rows = [[store_id, name, zip_, sku, n, size, price, "USD", stock, fresh, *extra(sku)]
             for sku, n, size, price, stock in INVENTORY[store_id]]
 
     def row(sku, n, size, price, currency, stock, ts):
-        return [store_id, name, zip_, sku, n, size, price, currency, stock, ts]
+        return [store_id, name, zip_, sku, n, size, price, currency, stock, ts, *extra(sku)]
 
     stale = (now - timedelta(days=3)).isoformat(timespec="seconds")
     # --- deliberately dirty rows ---
@@ -74,6 +107,13 @@ def build_rows(store_id: str, now: datetime) -> list[list]:
             row("BAD5", "Negative Stock Hat", "", 20.0, "USD", -3, fresh),           # negative stock
             row("BAD6", "Stale Old Stock Shoes", "9", 89.0, "USD", 5, stale),        # stale updated_at
             row("AP100", "Dri-Fit Running Shirt", "S", 36.0, "USD", 50, fresh),      # duplicate SKU+size
+        ]
+    elif store_id == "store_d":
+        rows += [
+            row("BAD10", "Negative Price Melon", "", -2.0, "USD", 5, fresh),        # negative price
+            row("BAD11", "Euro-ish Cheese", "", 9.0, "EURO", 5, fresh),              # invalid currency
+            row("GR100", "Organic Apples", "", 4.99, "USD", 70, fresh),              # duplicate SKU+size
+            row("GR900", "Old Peaches", "", 3.5, "USD", 8, stale),                   # stale updated_at
         ]
     else:
         rows += [

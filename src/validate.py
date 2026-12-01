@@ -7,7 +7,8 @@ import pandas as pd
 from .freshness import normalize_ts
 
 REQUIRED = ["store_id", "store_name", "sku", "name", "price", "currency", "stock", "updated_at"]
-COLUMNS = ["store_id", "store_name", "zip", "sku", "name", "size", "price", "currency", "stock", "updated_at"]
+COLUMNS = ["store_id", "store_name", "zip", "sku", "name", "size", "price", "currency", "stock", "updated_at",
+           "category", "attributes"]
 
 # Common ISO 4217 codes (enough for a prototype).
 CURRENCIES = {

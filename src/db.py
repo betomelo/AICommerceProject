@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS offers (
     price      REAL NOT NULL,
     currency   TEXT NOT NULL,
     stock      INTEGER NOT NULL,
+    category   TEXT NOT NULL DEFAULT '',
+    attributes TEXT NOT NULL DEFAULT '',   -- comma-separated tags, e.g. 'waterproof,vegan'
     updated_at TEXT NOT NULL            -- UTC ISO-8601, e.g. 2026-12-01T14:30:00+00:00
 );
 CREATE INDEX IF NOT EXISTS idx_offers_store ON offers(store_id);
