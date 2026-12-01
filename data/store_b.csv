@@ -1,0 +1,20 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at
+store_b,Back Bay Sports,02116,SH100,Nimbus Running Shoes,9,134.99,USD,2,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,SH100,Nimbus Running Shoes,10,134.99,USD,5,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,SH400,Road Racer Running Shoes,9,119.0,USD,4,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,SH400,Road Racer Running Shoes,8,119.0,USD,0,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,SH500,Hiking Boots,10,149.0,USD,3,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,SH500,Hiking Boots,11,149.0,USD,1,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AP100,Dri-Fit Running Shirt,S,36.0,USD,9,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AP400,Fleece Hoodie,L,64.0,USD,6,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AP500,Yoga Pants,M,52.0,USD,10,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AP600,Rain Jacket,L,95.0,USD,0,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AC100,Insulated Water Bottle,,24.0,USD,20,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AC600,Gym Duffel Bag,,45.0,USD,5,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AC700,Yoga Mat,,30.0,USD,11,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AC800,Fitness Tracker Band,,59.0,USD,4,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,AC900,Sport Sunglasses,,39.0,USD,7,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,BAD4,Fractional Stock Mat,,20.0,USD,2.5,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,BAD5,Negative Stock Hat,,20.0,USD,-3,2026-12-01T13:39:07+00:00
+store_b,Back Bay Sports,02116,BAD6,Stale Old Stock Shoes,9,89.0,USD,5,2026-11-28T13:44:07+00:00
+store_b,Back Bay Sports,02116,AP100,Dri-Fit Running Shirt,S,36.0,USD,50,2026-12-01T13:39:07+00:00

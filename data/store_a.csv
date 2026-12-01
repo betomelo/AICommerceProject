@@ -1,0 +1,20 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at
+store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,8,129.99,USD,4,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,9,129.99,USD,6,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,10,129.99,USD,0,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,SH200,Trail Blazer Running Shoes,9,99.5,USD,3,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,SH200,Trail Blazer Running Shoes,11,99.5,USD,2,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,SH300,Court Classic Sneakers,9,74.0,USD,5,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AP100,Dri-Fit Running Shirt,M,34.0,USD,12,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AP100,Dri-Fit Running Shirt,L,34.0,USD,0,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AP200,Windbreaker Jacket,M,89.0,USD,3,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AP300,Compression Tights,S,49.0,USD,7,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AC100,Insulated Water Bottle,,22.0,USD,30,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AC200,Running Cap,,18.0,USD,15,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AC300,Reflective Armband,,12.5,USD,0,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AC400,Sport Socks 3-Pack,L,16.0,USD,25,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,AC500,Hydration Belt,,28.0,USD,8,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,BAD1,Negative Price Socks,M,-5.0,USD,10,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,BAD2,No Currency Cap,,15.0,,10,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,BAD3,Fake Currency Belt,,20.0,XYZ,10,2026-12-01T13:39:07+00:00
+store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,9,129.99,USD,99,2026-12-01T13:39:07+00:00
