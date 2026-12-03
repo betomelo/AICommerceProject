@@ -157,7 +157,7 @@ def test_demo_queries(tmp_path):
     gf = {r["name"] for r in server.search_products("gluten-free", zip="02118")["results"]}
     assert {"Gluten-Free Bread", "Brown Rice"} <= gf
     kids = server.search_products("kids shoes")  # two kids sizes in stock -> asks size, never asks gender
-    assert kids["available_sizes"] == ["2", "3"] and "men or women" not in kids["clarifying_question"]
+    assert kids["available_sizes"] == ["2", "10", "11", "12", "13"] and "men or women" not in kids["clarifying_question"]
 
 
 def test_reset_wipes_orders_and_can_reload(tmp_path, monkeypatch):
@@ -172,3 +172,50 @@ def test_reset_wipes_orders_and_can_reload(tmp_path, monkeypatch):
     assert c.execute("SELECT COUNT(*) FROM validation_log").fetchone()[0] == 4  # fresh log: 4 uploads
     assert c.execute("SELECT COUNT(*) FROM offers").fetchone()[0] > 100
     assert c.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0
+
+
+# ---- regressions from the live debug session (retail-availability-debug.md) ----
+def test_empty_catalog_says_so_instead_of_blaming_the_query():
+    res = server.search_products("running shoes")
+    assert res["status"] == "catalog_empty" and not res["needs_clarification"]
+    assert "upload_catalog" in res["message"] and "couldn't find" not in str(res)
+
+
+def test_all_stale_catalog_says_so(upload):
+    from tests.conftest import ts
+    upload([make_row(updated_at=ts(minutes_ago=500))])
+    res = server.search_products("shoes")
+    assert res["status"] == "all_offers_stale" and "re-upload" in res["message"]
+
+
+def test_status_field_on_normal_replies(upload):
+    upload([make_row()])
+    assert server.search_products("shoes")["status"] == "ok"
+    assert server.search_products("sandals")["status"] == "needs_clarification"
+
+
+def test_sneakers_and_shoes_are_synonyms(upload):
+    upload([make_row(sku="A", name="Court Sneakers", size="9"), make_row(sku="B", name="Trail Shoes", size="9")])
+    assert {h["sku"] for h in hits("sneakers")} == {"A", "B"}
+    assert {h["sku"] for h in hits("shoes")} == {"A", "B"}
+
+
+def test_girl_boy_toddler_words_mean_kids(upload):
+    upload([make_row(sku="K", gender="kids"), make_row(sku="M", gender="men")])
+    for q, kw in [("shoes", {"gender": "girls"}), ("girl shoes", {}), ("boys shoes", {}), ("toddler shoes", {})]:
+        assert [h["sku"] for h in hits(q, **kw)] == ["K"], (q, kw)
+
+
+def test_gender_filter_with_no_such_gender_never_prints_blank_message(upload):
+    upload([make_row(sku="U", gender="unisex")])  # only adult unisex in stock, shopper wants kids
+    res = server.search_products("shoes", gender="girls")
+    assert res["needs_clarification"] and "for ." not in res["clarifying_question"]
+    assert "kids'" in res["clarifying_question"]
+
+
+def test_debug_session_scenario_size_12_girls_sneakers_boston(tmp_path):
+    list(load_samples(tmp_path))
+    res = server.search_products("sneakers", gender="girls", size="12", location="Boston, MA")
+    assert not res["needs_clarification"] and len(res["results"]) >= 2
+    assert all("kids'" in r["answer"] and "size 12" in r["answer"] for r in res["results"])
+    assert res["results"][0]["store_name"] == "Boston Running Co"

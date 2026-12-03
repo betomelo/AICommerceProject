@@ -10,9 +10,9 @@ from datetime import datetime, timezone
 from mcp.server.fastmcp import FastMCP
 
 from . import db
-from .attrs import GENDER_ALIASES, GENDER_LABEL, normalize_gender, raw_tokens, singular, size_key, tokens
+from .attrs import GENDER_ALIASES, GENDER_LABEL, normalize_gender, norm_word, raw_tokens, size_key, tokens
 from .geo import miles_between, resolve_location, zip_coords
-from .freshness import cutoff, is_fresh, normalize_ts, utcnow
+from .freshness import cutoff, freshness_minutes, is_fresh, normalize_ts, utcnow
 from .publish import publish
 from .validate import log_validation, read_csv, validate_rows
 
@@ -25,6 +25,8 @@ You help shoppers find products at local independent stores and order them.
   Pass the shopper's stated location as `location`; for "nearby" also set radius_miles (about 2).
 - R-ACC-01: only say an item is in stock if the tool reports it fresh and in stock. If a tool says
   an offer is stale/unconfirmed, say you cannot confirm availability.
+- If search_products returns status catalog_empty or all_offers_stale, tell the user the catalog is
+  unavailable and why (use `message`); do not ask the shopper to rephrase.
 - R-CLAR-01: if a tool returns needs_clarification, ask its clarifying_question and wait. Never invent results.
 - R-UX-01: every answer is one short, plain reply naming the store, price and stock status.
   Use the tool's `answer` text.
@@ -92,7 +94,8 @@ def _offer_view(r) -> dict:
 
 
 def _clarify(question: str, **extra) -> dict:
-    return {"results": [], "needs_clarification": True, "clarifying_question": question, **extra}
+    return {"results": [], "needs_clarification": True, "clarifying_question": question,
+            "status": "needs_clarification", **extra}
 
 
 @mcp.tool()
@@ -117,7 +120,7 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
         if not g:
             return _clarify("Is this for men, women, kids or unisex?")
         want.add(g)
-    terms = [singular(w) for w in words if w not in GENDER_ALIASES]
+    terms = [norm_word(w) for w in words if w not in GENDER_ALIASES]
     if not terms:
         return _clarify("What product are you looking for?")
 
@@ -125,6 +128,17 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
         return set(terms) <= tokens(f"{r['name']} {r['brand']} {r['category']} {r['attributes']} {r['color']}")
 
     conn = db.connect()
+    total = conn.execute("SELECT COUNT(*) FROM offers").fetchone()[0]
+    if total == 0:
+        return {"results": [], "needs_clarification": False, "clarifying_question": None,
+                "status": "catalog_empty",
+                "message": "No store catalog has been published yet, so there is nothing to search. "
+                           "A merchant must run upload_catalog first. This is not a problem with the query."}
+    if conn.execute("SELECT COUNT(*) FROM offers WHERE updated_at >= ?", (cutoff(),)).fetchone()[0] == 0:
+        return {"results": [], "needs_clarification": False, "clarifying_question": None,
+                "status": "all_offers_stale",
+                "message": f"All {total} published offers are older than {freshness_minutes()} minutes, so none "
+                           "can be confirmed. A merchant must re-upload the catalog or run update_stock."}
     sql = "SELECT * FROM offers WHERE 1=1"
     args: list = []
     if zip:
@@ -161,8 +175,13 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
         fits = [r for r in live if r["gender"] in ok]
         if not fits and live:
             have = sorted({r["gender"] for r in live if r["gender"] in GENDER_LABEL})
-            return _clarify(f"I only found this for {' and '.join(have)}. Want to see those?",
-                            available_genders=have)
+            wanted = " / ".join(GENDER_LABEL.get(g, g) for g in sorted(want))
+            if have:
+                return _clarify(f"I couldn't find that for {wanted} in stock, only for "
+                                f"{' and '.join(GENDER_LABEL[g] for g in have)}. Want to see those?",
+                                available_genders=have)
+            return _clarify(f"I couldn't find a {wanted} version in stock right now. "
+                            "Want me to look for something else?")
         live = fits
 
     if color:
@@ -213,7 +232,7 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
 
     results = [{**_offer_view(r), "answer": answer(r),
                 **({"distance_miles": dist[r["offer_id"]]} if r["offer_id"] in dist else {})} for r in live]
-    return {"results": results, "needs_clarification": False, "clarifying_question": None}
+    return {"results": results, "needs_clarification": False, "clarifying_question": None, "status": "ok"}
 
 
 @mcp.tool()

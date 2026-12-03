@@ -8,7 +8,7 @@ GENDER_ALIASES = {
     "men": "men", "mens": "men", "male": "men", "man": "men", "guys": "men",
     "women": "women", "womens": "women", "female": "women", "woman": "women", "ladies": "women",
     "kid": "kids", "kids": "kids", "child": "kids", "children": "kids", "youth": "kids",
-    "boys": "kids", "girls": "kids",
+    "boys": "kids", "girls": "kids", "boy": "kids", "girl": "kids", "toddler": "kids", "toddlers": "kids",
     "unisex": "unisex",
 }
 GENDER_LABEL = {"men": "men's", "women": "women's", "kids": "kids'"}  # unisex gets no label
@@ -25,8 +25,17 @@ def singular(word: str) -> str:
     return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
 
 
+SYNONYMS = {"sneaker": "shoe", "trainer": "shoe", "kick": "shoe", "tee": "shirt", "tshirt": "shirt"}
+
+
+def norm_word(word: str) -> str:
+    """Singular form, with a few retail synonyms folded together ("sneakers" == "shoes")."""
+    w = singular(word)
+    return SYNONYMS.get(w, w)
+
+
 def tokens(text: str) -> set[str]:
-    return {singular(t) for t in raw_tokens(text)}
+    return {norm_word(t) for t in raw_tokens(text)}
 
 
 def normalize_gender(value: str) -> str | None:

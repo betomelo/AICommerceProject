@@ -9,7 +9,7 @@ An MCP server that lets retail SMBs publish live product availability to AI chat
 python3.13 -m venv .venv && source .venv/bin/activate   # any 3.11+ works
 pip install -r requirements.txt                          # pins mcp<2 (FastMCP API)
 python -m src.sample_data      # regenerate sample CSVs with fresh timestamps
-pytest                         # 61 tests
+pytest                         # 68 tests
 python -m src.server           # stdio MCP server
 python -m src.reset            # wipe database + regenerate fresh CSVs (add --load to pre-publish all stores)
 npx @modelcontextprotocol/inspector .venv/bin/python -m src.server   # optional: MCP Inspector
@@ -43,9 +43,11 @@ Claude Desktop ignores `cwd`, so `PYTHONPATH` must point at the project folder. 
 vegetables, dairy, bakery, pantry with `organic`/`non-gmo`/`vegan`/`gluten-free`/`dairy-free` tags.
 Every store includes dirty rows (store_b also has an invalid gender, `robot`).
 
-**Matching rules:** whole words only (so "men" never matches "women"); unisex and non-gendered items fit men/women
+**Matching rules:** "sneakers"/"trainers" match "shoes"; "girl/boy/toddler" mean kids (kids shoes come in sizes 2 and 10-13); whole words only (so "men" never matches "women"); unisex and non-gendered items fit men/women
 searches; kids searches only return kids items. If size and/or gender is ambiguous the assistant gets one
 combined question, e.g. "What size do you need (in stock: 8, 9, 10) and is it for men or women?".
+
+**Empty or expired catalog:** `search_products` returns `status: catalog_empty` (nothing uploaded) or `all_offers_stale` with a `message`, instead of blaming the shopper's query. If chat searches return nothing, run `python -m src.reset --load` or upload the CSVs first.
 
 ## Tools
 | Tool | Plan module | What it does |
