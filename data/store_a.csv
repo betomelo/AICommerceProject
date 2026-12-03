@@ -1,20 +1,38 @@
-store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes
-store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,8,129.99,USD,4,2026-12-01T14:05:45+00:00,footwear,
-store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,9,129.99,USD,6,2026-12-01T14:05:45+00:00,footwear,
-store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,10,129.99,USD,0,2026-12-01T14:05:45+00:00,footwear,
-store_a,Boston Running Co,02115,SH200,Trail Blazer Running Shoes,9,99.5,USD,3,2026-12-01T14:05:45+00:00,footwear,"waterproof,trail"
-store_a,Boston Running Co,02115,SH200,Trail Blazer Running Shoes,11,99.5,USD,2,2026-12-01T14:05:45+00:00,footwear,"waterproof,trail"
-store_a,Boston Running Co,02115,SH300,Court Classic Sneakers,9,74.0,USD,5,2026-12-01T14:05:45+00:00,footwear,
-store_a,Boston Running Co,02115,AP100,Dri-Fit Running Shirt,M,34.0,USD,12,2026-12-01T14:05:45+00:00,apparel,moisture-wicking
-store_a,Boston Running Co,02115,AP100,Dri-Fit Running Shirt,L,34.0,USD,0,2026-12-01T14:05:45+00:00,apparel,moisture-wicking
-store_a,Boston Running Co,02115,AP200,Windbreaker Jacket,M,89.0,USD,3,2026-12-01T14:05:45+00:00,apparel,
-store_a,Boston Running Co,02115,AP300,Compression Tights,S,49.0,USD,7,2026-12-01T14:05:45+00:00,apparel,
-store_a,Boston Running Co,02115,AC100,Insulated Water Bottle,,22.0,USD,30,2026-12-01T14:05:45+00:00,accessories,"bpa-free,recycled"
-store_a,Boston Running Co,02115,AC200,Running Cap,,18.0,USD,15,2026-12-01T14:05:45+00:00,accessories,
-store_a,Boston Running Co,02115,AC300,Reflective Armband,,12.5,USD,0,2026-12-01T14:05:45+00:00,accessories,
-store_a,Boston Running Co,02115,AC400,Sport Socks 3-Pack,L,16.0,USD,25,2026-12-01T14:05:45+00:00,accessories,
-store_a,Boston Running Co,02115,AC500,Hydration Belt,,28.0,USD,8,2026-12-01T14:05:45+00:00,accessories,recycled
-store_a,Boston Running Co,02115,BAD1,Negative Price Socks,M,-5.0,USD,10,2026-12-01T14:05:45+00:00,,
-store_a,Boston Running Co,02115,BAD2,No Currency Cap,,15.0,,10,2026-12-01T14:05:45+00:00,,
-store_a,Boston Running Co,02115,BAD3,Fake Currency Belt,,20.0,XYZ,10,2026-12-01T14:05:45+00:00,,
-store_a,Boston Running Co,02115,SH100,Nimbus Running Shoes,9,129.99,USD,99,2026-12-01T14:05:45+00:00,footwear,
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_a,Boston Running Co,02115,SH100-BLU,Nimbus Running Shoes,7,129.99,USD,3,2026-12-03T23:26:28+00:00,footwear,running,blue,women,Nimbus
+store_a,Boston Running Co,02115,SH100-BLU,Nimbus Running Shoes,8,129.99,USD,4,2026-12-03T23:26:28+00:00,footwear,running,blue,women,Nimbus
+store_a,Boston Running Co,02115,SH100-BLU,Nimbus Running Shoes,9,129.99,USD,6,2026-12-03T23:26:28+00:00,footwear,running,blue,women,Nimbus
+store_a,Boston Running Co,02115,SH100-BLU,Nimbus Running Shoes,10,129.99,USD,0,2026-12-03T23:26:28+00:00,footwear,running,blue,women,Nimbus
+store_a,Boston Running Co,02115,SH100-BLK,Nimbus Running Shoes,9,129.99,USD,6,2026-12-03T23:26:28+00:00,footwear,running,black,men,Nimbus
+store_a,Boston Running Co,02115,SH100-BLK,Nimbus Running Shoes,10,129.99,USD,5,2026-12-03T23:26:28+00:00,footwear,running,black,men,Nimbus
+store_a,Boston Running Co,02115,SH100-BLK,Nimbus Running Shoes,11,129.99,USD,2,2026-12-03T23:26:28+00:00,footwear,running,black,men,Nimbus
+store_a,Boston Running Co,02115,SH100-BLK,Nimbus Running Shoes,12,129.99,USD,0,2026-12-03T23:26:28+00:00,footwear,running,black,men,Nimbus
+store_a,Boston Running Co,02115,SH200-GRN,Trail Blazer Running Shoes,9,99.5,USD,3,2026-12-03T23:26:28+00:00,footwear,"waterproof,trail",green,men,Trailhead
+store_a,Boston Running Co,02115,SH200-GRN,Trail Blazer Running Shoes,10,99.5,USD,4,2026-12-03T23:26:28+00:00,footwear,"waterproof,trail",green,men,Trailhead
+store_a,Boston Running Co,02115,SH200-GRN,Trail Blazer Running Shoes,11,99.5,USD,2,2026-12-03T23:26:28+00:00,footwear,"waterproof,trail",green,men,Trailhead
+store_a,Boston Running Co,02115,SH200-PNK,Trail Blazer Running Shoes,7,99.5,USD,2,2026-12-03T23:26:28+00:00,footwear,"waterproof,trail",pink,women,Trailhead
+store_a,Boston Running Co,02115,SH200-PNK,Trail Blazer Running Shoes,8,99.5,USD,3,2026-12-03T23:26:28+00:00,footwear,"waterproof,trail",pink,women,Trailhead
+store_a,Boston Running Co,02115,SH200-PNK,Trail Blazer Running Shoes,9,99.5,USD,4,2026-12-03T23:26:28+00:00,footwear,"waterproof,trail",pink,women,Trailhead
+store_a,Boston Running Co,02115,SH300-WHT,Court Classic Sneakers,8,74.0,USD,5,2026-12-03T23:26:28+00:00,footwear,,white,unisex,Courtline
+store_a,Boston Running Co,02115,SH300-WHT,Court Classic Sneakers,9,74.0,USD,5,2026-12-03T23:26:28+00:00,footwear,,white,unisex,Courtline
+store_a,Boston Running Co,02115,SH300-WHT,Court Classic Sneakers,10,74.0,USD,3,2026-12-03T23:26:28+00:00,footwear,,white,unisex,Courtline
+store_a,Boston Running Co,02115,AP100-RED,Dri-Fit Running Shirt,S,34.0,USD,6,2026-12-03T23:26:28+00:00,apparel,moisture-wicking,red,women,Nimbus
+store_a,Boston Running Co,02115,AP100-RED,Dri-Fit Running Shirt,M,34.0,USD,12,2026-12-03T23:26:28+00:00,apparel,moisture-wicking,red,women,Nimbus
+store_a,Boston Running Co,02115,AP100-RED,Dri-Fit Running Shirt,L,34.0,USD,0,2026-12-03T23:26:28+00:00,apparel,moisture-wicking,red,women,Nimbus
+store_a,Boston Running Co,02115,AP100-GRY,Dri-Fit Running Shirt,M,34.0,USD,10,2026-12-03T23:26:28+00:00,apparel,moisture-wicking,gray,men,Nimbus
+store_a,Boston Running Co,02115,AP100-GRY,Dri-Fit Running Shirt,L,34.0,USD,8,2026-12-03T23:26:28+00:00,apparel,moisture-wicking,gray,men,Nimbus
+store_a,Boston Running Co,02115,AP100-GRY,Dri-Fit Running Shirt,XL,34.0,USD,3,2026-12-03T23:26:28+00:00,apparel,moisture-wicking,gray,men,Nimbus
+store_a,Boston Running Co,02115,AP200-BLK,Windbreaker Jacket,M,89.0,USD,3,2026-12-03T23:26:28+00:00,apparel,wind-resistant,black,men,Trailhead
+store_a,Boston Running Co,02115,AP200-BLK,Windbreaker Jacket,L,89.0,USD,2,2026-12-03T23:26:28+00:00,apparel,wind-resistant,black,men,Trailhead
+store_a,Boston Running Co,02115,AP300-PRP,Compression Tights,S,49.0,USD,7,2026-12-03T23:26:28+00:00,apparel,,purple,women,Nimbus
+store_a,Boston Running Co,02115,AP300-PRP,Compression Tights,M,49.0,USD,5,2026-12-03T23:26:28+00:00,apparel,,purple,women,Nimbus
+store_a,Boston Running Co,02115,AC100-BLU,Insulated Water Bottle,,22.0,USD,30,2026-12-03T23:26:28+00:00,accessories,"bpa-free,recycled",blue,unisex,Hydra
+store_a,Boston Running Co,02115,AC200-BLK,Running Cap,,18.0,USD,15,2026-12-03T23:26:28+00:00,accessories,,black,unisex,Nimbus
+store_a,Boston Running Co,02115,AC300-YLW,Reflective Armband,,12.5,USD,0,2026-12-03T23:26:28+00:00,accessories,reflective,yellow,unisex,Lumen
+store_a,Boston Running Co,02115,AC400-WHT,Sport Socks 3-Pack,M,16.0,USD,25,2026-12-03T23:26:28+00:00,accessories,,white,unisex,Courtline
+store_a,Boston Running Co,02115,AC400-WHT,Sport Socks 3-Pack,L,16.0,USD,20,2026-12-03T23:26:28+00:00,accessories,,white,unisex,Courtline
+store_a,Boston Running Co,02115,AC500-GRY,Hydration Belt,,28.0,USD,8,2026-12-03T23:26:28+00:00,accessories,recycled,gray,unisex,Hydra
+store_a,Boston Running Co,02115,BAD1,Negative Price Socks,M,-5.0,USD,10,2026-12-03T23:26:28+00:00,,,,,
+store_a,Boston Running Co,02115,BAD2,No Currency Cap,,15.0,,10,2026-12-03T23:26:28+00:00,,,,,
+store_a,Boston Running Co,02115,BAD3,Fake Currency Belt,,20.0,XYZ,10,2026-12-03T23:26:28+00:00,,,,,
+store_a,Boston Running Co,02115,SH100-BLU,Nimbus Running Shoes,8,129.99,USD,99,2026-12-03T23:26:28+00:00,footwear,,blue,women,Nimbus

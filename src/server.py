@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from mcp.server.fastmcp import FastMCP
 
 from . import db
+from .attrs import GENDER_ALIASES, GENDER_LABEL, normalize_gender, raw_tokens, singular, size_key, tokens
 from .geo import miles_between, resolve_location, zip_coords
 from .freshness import cutoff, is_fresh, normalize_ts, utcnow
 from .publish import publish
@@ -19,7 +20,8 @@ FEE_RATE = 0.05
 
 INSTRUCTIONS = """\
 You help shoppers find products at local independent stores and order them.
-- Parse the shopper's message into query (item words), size, store, zip, location and call search_products.
+- Parse the shopper's message into query (item words), size, color, gender (men/women/kids), store, zip,
+  location and call search_products.
   Pass the shopper's stated location as `location`; for "nearby" also set radius_miles (about 2).
 - R-ACC-01: only say an item is in stock if the tool reports it fresh and in stock. If a tool says
   an offer is stale/unconfirmed, say you cannot confirm availability.
@@ -68,12 +70,23 @@ def _money(price: float, currency: str) -> str:
 
 
 def _label(r) -> str:
-    return r["name"] + (f" (size {r['size']})" if r["size"] else "")
+    name = r["name"]
+    if r["brand"] and r["brand"].lower() not in name.lower():
+        name = f"{r['brand']} {name}"
+    parts = []
+    if r["gender"] in GENDER_LABEL:
+        parts.append(GENDER_LABEL[r["gender"]])
+    if r["color"]:
+        parts.append(r["color"])
+    if r["size"]:
+        parts.append(f"size {r['size']}")
+    return name + (f" ({', '.join(parts)})" if parts else "")
 
 
 def _offer_view(r) -> dict:
     return {"offer_id": r["offer_id"], "store_id": r["store_id"], "store_name": r["store_name"],
-            "zip": r["zip"], "sku": r["sku"], "name": r["name"], "size": r["size"],
+            "zip": r["zip"], "sku": r["sku"], "name": r["name"], "brand": r["brand"],
+            "gender": r["gender"], "color": r["color"], "size": r["size"],
             "category": r["category"], "attributes": r["attributes"],
             "price": r["price"], "currency": r["currency"], "stock": r["stock"]}
 
@@ -85,21 +98,31 @@ def _clarify(question: str, **extra) -> dict:
 @mcp.tool()
 def search_products(query: str, size: str | None = None, store: str | None = None,
                     zip: str | None = None, location: str | None = None,
-                    radius_miles: float | None = None) -> dict:
-    """Search live offers by keywords (e.g. query='running shoes', size='9').
+                    radius_miles: float | None = None, color: str | None = None,
+                    gender: str | None = None) -> dict:
+    """Search live offers by keywords (e.g. query='running shoes', size='9', gender='women', color='blue').
 
-    Keywords match product name, category and attributes (e.g. 'waterproof'). Only fresh, in-stock
-    offers are returned. `store` matches store id or name; `zip` is exact. `location` (e.g. 'Boston, MA' or a zip; Greater Boston only, simulated) sorts
-    results nearest-first and adds distance; `radius_miles` limits how far to look ('nearby' ~ 2). If the request is
-    ambiguous or matches nothing, returns needs_clarification with a question to ask the shopper.
+    Keywords match whole words in name, brand, category, color and attributes (e.g. 'waterproof',
+    'non-gmo'). Gender words in the query ("women's", "male") also work as a filter; unisex and
+    non-gendered items match everyone. Only fresh, in-stock offers are returned. `store` matches
+    store id or name; `zip` is exact. `location` (e.g. 'Boston, MA' or a zip; Greater Boston only,
+    simulated) sorts results nearest-first and adds distance; `radius_miles` limits how far to look
+    ('nearby' ~ 2). If the request is ambiguous (size or gender missing) or matches nothing, returns
+    needs_clarification with a question to ask the shopper.
     """
-    terms = [t[:-1] if len(t) > 3 and t.endswith("s") else t for t in query.lower().replace("-", " ").split()]
+    words = raw_tokens(query)
+    want = {GENDER_ALIASES[w] for w in words if w in GENDER_ALIASES}
+    if gender:
+        g = normalize_gender(gender)
+        if not g:
+            return _clarify("Is this for men, women, kids or unisex?")
+        want.add(g)
+    terms = [singular(w) for w in words if w not in GENDER_ALIASES]
     if not terms:
         return _clarify("What product are you looking for?")
 
     def matches(r) -> bool:
-        hay = f"{r['name']} {r['category']} {r['attributes']}".lower().replace(",", " ").replace("-", " ")
-        return all(t in hay for t in terms)
+        return set(terms) <= tokens(f"{r['name']} {r['brand']} {r['category']} {r['attributes']} {r['color']}")
 
     conn = db.connect()
     sql = "SELECT * FROM offers WHERE 1=1"
@@ -133,18 +156,31 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
                                 "Want to widen the search?")
             live = near
 
+    if want:  # unisex items fit men/women; kids searches only match kids (or non-gendered) items
+        ok = ("kids", "") if "kids" in want else ("", "unisex", *want)
+        fits = [r for r in live if r["gender"] in ok]
+        if not fits and live:
+            have = sorted({r["gender"] for r in live if r["gender"] in GENDER_LABEL})
+            return _clarify(f"I only found this for {' and '.join(have)}. Want to see those?",
+                            available_genders=have)
+        live = fits
+
+    if color:
+        c = color.strip().lower()
+        colored = [r for r in live if r["color"] == c]
+        if not colored and live:
+            colors = sorted({r["color"] for r in live if r["color"]})
+            return _clarify(f"No {c} option in stock right now. Colors available: {', '.join(colors)}. "
+                            "Would one of those work?", available_colors=colors)
+        live = colored
+
     if size:
-        sized = [r for r in live if r["size"] == size.strip()]
+        sized = [r for r in live if r["size"] == size.strip().upper() or r["size"] == size.strip()]
         if not sized and live:
-            sizes = sorted({r["size"] for r in live if r["size"]})
+            sizes = sorted({r["size"] for r in live if r["size"]}, key=size_key)
             return _clarify(f"No size {size} in stock right now. Sizes available: {', '.join(sizes)}. "
                             "Would one of those work?", available_sizes=sizes)
         live = sized
-    else:
-        sizes = sorted({r["size"] for r in live if r["size"]})
-        if len(sizes) > 1:  # a sized item with no size given is ambiguous
-            return _clarify(f"What size do you need? Sizes in stock: {', '.join(sizes)}.",
-                            available_sizes=sizes)
 
     if not live:
         if candidates:
@@ -153,9 +189,25 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
         return _clarify(f"I couldn't find '{query}'. Can you describe it another way, or tell me the "
                         "category, size or store?")
 
+    # One combined question when size and/or gender is still ambiguous.
+    sizes = sorted({r["size"] for r in live if r["size"]}, key=size_key)
+    genders = sorted({r["gender"] for r in live if r["gender"] in ("men", "women")})
+    need_size = not size and len(sizes) > 1
+    need_gender = not want and len(genders) > 1
+    if need_size or need_gender:
+        asks = []
+        if need_size:
+            asks.append(f"what size do you need (in stock: {', '.join(sizes)})")
+        if need_gender:
+            asks.append("is it for men or women")
+        question = " and ".join(asks)
+        return _clarify(question[0].upper() + question[1:] + "?",
+                        **({"available_sizes": sizes} if need_size else {}),
+                        **({"available_genders": genders} if need_gender else {}))
+
     def answer(r) -> str:
         d = dist.get(r["offer_id"])
-        away = "" if d is None else (", under 0.1 miles away," if d < 0.1 else f", {d:g} miles away,")
+        away = "" if d is None else (", under 0.1 miles away," if d < 0.1 else f", {d:g} {'mile' if d == 1 else 'miles'} away,")
         return (f"{r['store_name']}{away} has {_label(r)} for "
                 f"{_money(r['price'], r['currency'])}. {r['stock']} in stock.")
 

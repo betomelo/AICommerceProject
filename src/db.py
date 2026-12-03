@@ -19,6 +19,9 @@ CREATE TABLE IF NOT EXISTS offers (
     stock      INTEGER NOT NULL,
     category   TEXT NOT NULL DEFAULT '',
     attributes TEXT NOT NULL DEFAULT '',   -- comma-separated tags, e.g. 'waterproof,vegan'
+    color      TEXT NOT NULL DEFAULT '',
+    gender     TEXT NOT NULL DEFAULT '',   -- men | women | kids | unisex | ''
+    brand      TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL            -- UTC ISO-8601, e.g. 2026-12-01T14:30:00+00:00
 );
 CREATE INDEX IF NOT EXISTS idx_offers_store ON offers(store_id);
@@ -45,6 +48,17 @@ CREATE TABLE IF NOT EXISTS orders (
 """
 
 
+OPTIONAL_COLUMNS = ["category", "attributes", "color", "gender", "brand"]
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after a database file was first created."""
+    have = {r["name"] for r in conn.execute("PRAGMA table_info(offers)")}
+    for col in OPTIONAL_COLUMNS:
+        if col not in have:
+            conn.execute(f"ALTER TABLE offers ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
+
+
 def connect() -> sqlite3.Connection:
     """New connection with schema ready. Autocommit mode; use explicit BEGIN for transactions."""
     path = os.environ.get("AICOMMERCE_DB", str(DEFAULT_DB))
@@ -52,4 +66,5 @@ def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(path, isolation_level=None)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn

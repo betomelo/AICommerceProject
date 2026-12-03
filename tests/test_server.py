@@ -84,7 +84,7 @@ def test_blank_query_asks_clarifying_question():
 def test_missing_size_asks_which_size(upload):
     upload([make_row(size="9"), make_row(size="10")])
     res = server.search_products("running shoes")
-    assert res["needs_clarification"] and res["available_sizes"] == ["10", "9"]
+    assert res["needs_clarification"] and res["available_sizes"] == ["9", "10"]
 
 
 def test_unavailable_size_offers_alternatives(upload):

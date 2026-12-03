@@ -9,8 +9,9 @@ An MCP server that lets retail SMBs publish live product availability to AI chat
 python3.13 -m venv .venv && source .venv/bin/activate   # any 3.11+ works
 pip install -r requirements.txt                          # pins mcp<2 (FastMCP API)
 python -m src.sample_data      # regenerate sample CSVs with fresh timestamps
-pytest                         # 43 tests
+pytest                         # 61 tests
 python -m src.server           # stdio MCP server
+python -m src.reset            # wipe database + regenerate fresh CSVs (add --load to pre-publish all stores)
 npx @modelcontextprotocol/inspector .venv/bin/python -m src.server   # optional: MCP Inspector
 ```
 Sample rows are stamped "now", so they expire after `FRESHNESS_MINUTES` (default 60).
@@ -25,23 +26,33 @@ Edit `claude_desktop_config.json` (Settings → Developer → Edit Config), then
     "retail-availability": {
       "command": "/Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject/.venv/bin/python",
       "args": ["-m", "src.server"],
-      "cwd": "/Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject",
-      "env": { "FRESHNESS_MINUTES": "60" }
+      "env": {
+        "PYTHONPATH": "/Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject",
+        "FRESHNESS_MINUTES": "60"
+      }
     }
   }
 }
 ```
-(If your client ignores `cwd`, use `"args": ["-m", "src.server"]` with `"env": {"PYTHONPATH": "/Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject"}`.)
+Claude Desktop ignores `cwd`, so `PYTHONPATH` must point at the project folder. Use your own absolute paths in `command` and `PYTHONPATH`.
 
 ## Sample stores
-`store_a`/`store_b`/`store_c`: shoes, apparel, accessories (sized). `store_d` Green Grocer (zip 02118): fruit, vegetables, dairy, bakery, pantry with `organic`/`non-gmo` attributes, no sizes.
+~30 rows each, with `color`, `gender` (men/women/kids/unisex) and `brand` columns on sized goods.
+`store_a` Boston Running Co (02115) and `store_b` Back Bay Sports (02116): shoes, apparel, accessories.
+`store_c` Cambridge Outfitters (02139): trail/outdoor gear incl. kids shoes. `store_d` Green Grocer (02118): fruit,
+vegetables, dairy, bakery, pantry with `organic`/`non-gmo`/`vegan`/`gluten-free`/`dairy-free` tags.
+Every store includes dirty rows (store_b also has an invalid gender, `robot`).
+
+**Matching rules:** whole words only (so "men" never matches "women"); unisex and non-gendered items fit men/women
+searches; kids searches only return kids items. If size and/or gender is ambiguous the assistant gets one
+combined question, e.g. "What size do you need (in stock: 8, 9, 10) and is it for men or women?".
 
 ## Tools
 | Tool | Plan module | What it does |
 |---|---|---|
 | `upload_catalog(store_id, csv_path)` | Validate + Publish | Validate, publish; returns `{store, status, items}` plus rejected rows with reasons |
 | `update_stock(store_id, sku, stock, size?)` | Sync Stock | Simulated stock update (stands in for a Shopify webhook); refreshes the offer's timestamp |
-| `search_products(query, size?, store?, zip?, location?, radius_miles?)` | Search | Fresh, in-stock offers matching name/category/attributes, nearest-first with `distance_miles` when `location` is given; each has a one-line `answer`. Returns `needs_clarification` + a question when ambiguous or empty |
+| `search_products(query, size?, color?, gender?, store?, zip?, location?, radius_miles?)` | Search | Fresh, in-stock offers matching whole words in name/brand/category/color/attributes ("women's", "male" etc. act as a gender filter), nearest-first with `distance_miles` when `location` is given; each has a one-line `answer`. Returns `needs_clarification` + a question when ambiguous or empty |
 | `get_stock(sku, store_id, size?)` | Sync Stock check | `in_stock` / `out_of_stock` / `unconfirmed` (stale) |
 | `place_order(offer_id, qty, idempotency_key)` | Checkout | Simulated order `ORD-001`…; duplicate key is blocked and points to the original order |
 
@@ -72,19 +83,23 @@ Edit `claude_desktop_config.json` (Settings → Developer → Edit Config), then
 `server.py` tools · `sample_data.py` CSV generator · `tests/` pytest.
 
 ## 2-minute demo script
-Run `python -m src.sample_data` first. In Claude Desktop (paths are relative to the repo; use absolute paths in chat):
+Run `python -m src.reset` first (fresh data, clean orders). In Claude Desktop use absolute paths in chat.
 
-1. **Upload dirty CSV.** *"Upload the catalog for store_a from /Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject/data/store_a.csv."*
-   → 15 published, 4 rejected: negative price, missing currency, invalid currency (XYZ), duplicate SKU+size.
-   Upload store_b, store_c and **store_d (Green Grocer, groceries)** too. store_b, store_c and store_d each have a stale row that is published but hidden.
+1. **Upload dirty CSV.** *"Upload the catalog for store_b from /…/data/store_b.csv."*
+   → 37 published, 4 rejected: non-integer stock, negative stock, duplicate SKU+size, **invalid gender `robot`**;
+   plus 1 stale row (published but hidden). Upload store_a, store_c and **store_d (Green Grocer)** too.
 2. **Show rejected rows.** *"Show me the rejected rows and why."*
-3. **Search.** *"Find running shoes."* → the assistant asks which size (R-CLAR-01). *"Size 9."* → offers from several stores, cheapest first; out-of-stock and stale ones are absent.
-4. **Check stock.** *"Is SH100 size 9 in stock at store_a?"* → stock count, fresh. Ask about store_b's stale SKU `BAD6` and it says it can't confirm.
-5. **Buy.** *"Buy 1 of the cheapest, idempotency key demo-001."* → `ORD-001`, total, 5% fee.
-6. **Retry.** *"Submit the same order again with key demo-001."* → blocked as a duplicate, original order id shown, stock decremented only once.
-7. **Grocery + location.** *"Do you have non GMO fruits nearby? I'm in Boston, MA."* → "Green Grocer, 1.6 miles away, has Organic Apples for $4.99. 12 in stock." (out-of-stock strawberries are skipped).
-8. **Sync stock.** *"Update stock for SH100 size 9 at store_a to 2."* → search shows the new count.
-9. *(Optional)* Set `FRESHNESS_MINUTES=1`, wait, and search again: everything expires and ordering is refused.
+3. **Clarifying question.** *"I want running shoes."* → one combined question about size and men/women.
+4. **Search with attributes + location.** *"Women's blue running shoes, size 8, I'm in Boston, MA."*
+   → Back Bay Sports (1 mile) $134.99, Boston Running Co (2.1 mi) $129.99, Cambridge Outfitters (2.3 mi) $109.00; out-of-stock and stale offers are absent.
+5. **Check stock.** *"Is SH100-BLU size 8 in stock at store_a?"* → count, fresh. Ask about store_b's stale `BAD6` and it says it can't confirm.
+6. **Buy.** *"Buy 1 of the cheapest, idempotency key demo-001."* → `ORD-001`, total, 5% fee.
+7. **Retry.** *"Submit the same order again with key demo-001."* → blocked as a duplicate, original order shown, stock decremented once.
+8. **Grocery.** *"Do you have vegan dairy-free options?"* → Green Grocer: Almond Milk $4.50. Also *"non GMO fruits nearby, I'm in Boston, MA"*.
+9. **Sync stock.** *"Update stock for SH100-BLU size 8 at store_a to 1."* → search shows the new count.
+10. *(Optional)* Set `FRESHNESS_MINUTES` to a very small number to show everything expiring and ordering refused.
+
+**Demo-day tip:** offers expire after `FRESHNESS_MINUTES` (default 60). For a long session set it to `1440` in the Claude Desktop config `env`.
 
 ## What works / what's faked
 **Works:** CSV validation (price, ISO currency, integer stock, required fields, duplicates) with a

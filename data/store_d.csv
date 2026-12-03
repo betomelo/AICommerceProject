@@ -1,21 +1,37 @@
-store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes
-store_d,Green Grocer,02118,GR100,Organic Apples,,4.99,USD,12,2026-12-01T14:05:45+00:00,fruit,"organic,non-gmo"
-store_d,Green Grocer,02118,GR110,Organic Bananas,,2.49,USD,30,2026-12-01T14:05:45+00:00,fruit,"organic,non-gmo"
-store_d,Green Grocer,02118,GR120,Seedless Grapes,,5.49,USD,9,2026-12-01T14:05:45+00:00,fruit,non-gmo
-store_d,Green Grocer,02118,GR130,Organic Strawberries,,6.99,USD,0,2026-12-01T14:05:45+00:00,fruit,"organic,non-gmo"
-store_d,Green Grocer,02118,GR140,Navel Oranges,,3.99,USD,20,2026-12-01T14:05:45+00:00,fruit,non-gmo
-store_d,Green Grocer,02118,GR150,Local Pears,,3.49,USD,14,2026-12-01T14:05:45+00:00,fruit,local
-store_d,Green Grocer,02118,GR200,Organic Kale,,3.29,USD,11,2026-12-01T14:05:45+00:00,vegetables,"organic,non-gmo"
-store_d,Green Grocer,02118,GR210,Organic Carrots,,2.79,USD,25,2026-12-01T14:05:45+00:00,vegetables,"organic,non-gmo"
-store_d,Green Grocer,02118,GR220,Roma Tomatoes,,2.99,USD,18,2026-12-01T14:05:45+00:00,vegetables,non-gmo
-store_d,Green Grocer,02118,GR230,Local Spinach,,3.99,USD,0,2026-12-01T14:05:45+00:00,vegetables,local
-store_d,Green Grocer,02118,GR300,Organic Whole Milk,,5.29,USD,16,2026-12-01T14:05:45+00:00,dairy,organic
-store_d,Green Grocer,02118,GR310,Free-Range Eggs,,6.49,USD,22,2026-12-01T14:05:45+00:00,dairy,"free-range,organic"
-store_d,Green Grocer,02118,GR400,Vegan Sourdough Loaf,,7.5,USD,6,2026-12-01T14:05:45+00:00,bakery,vegan
-store_d,Green Grocer,02118,GR410,Blueberry Muffins 4-Pack,,8.0,USD,0,2026-12-01T14:05:45+00:00,bakery,
-store_d,Green Grocer,02118,GR500,Non-GMO Corn Chips,,4.5,USD,40,2026-12-01T14:05:45+00:00,pantry,"non-gmo,gluten-free"
-store_d,Green Grocer,02118,GR510,Non-GMO Popcorn Kernels,,3.75,USD,15,2026-12-01T14:05:45+00:00,pantry,non-gmo
-store_d,Green Grocer,02118,BAD10,Negative Price Melon,,-2.0,USD,5,2026-12-01T14:05:45+00:00,,
-store_d,Green Grocer,02118,BAD11,Euro-ish Cheese,,9.0,EURO,5,2026-12-01T14:05:45+00:00,,
-store_d,Green Grocer,02118,GR100,Organic Apples,,4.99,USD,70,2026-12-01T14:05:45+00:00,fruit,"organic,non-gmo"
-store_d,Green Grocer,02118,GR900,Old Peaches,,3.5,USD,8,2026-11-28T14:10:45+00:00,,
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_d,Green Grocer,02118,GR100,Organic Apples,,4.99,USD,12,2026-12-03T23:26:28+00:00,fruit,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR110,Organic Bananas,,2.49,USD,30,2026-12-03T23:26:28+00:00,fruit,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR120,Seedless Grapes,,5.49,USD,9,2026-12-03T23:26:28+00:00,fruit,non-gmo,,,
+store_d,Green Grocer,02118,GR130,Organic Strawberries,,6.99,USD,0,2026-12-03T23:26:28+00:00,fruit,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR140,Navel Oranges,,3.99,USD,20,2026-12-03T23:26:28+00:00,fruit,non-gmo,,,
+store_d,Green Grocer,02118,GR150,Local Pears,,3.49,USD,14,2026-12-03T23:26:28+00:00,fruit,local,,,
+store_d,Green Grocer,02118,GR160,Organic Blueberries,,5.99,USD,8,2026-12-03T23:26:28+00:00,fruit,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR170,Hass Avocados,,1.99,USD,24,2026-12-03T23:26:28+00:00,fruit,non-gmo,,,
+store_d,Green Grocer,02118,GR180,Lemons,,0.99,USD,40,2026-12-03T23:26:28+00:00,fruit,non-gmo,,,
+store_d,Green Grocer,02118,GR190,Ripe Mangoes,,2.49,USD,10,2026-12-03T23:26:28+00:00,fruit,non-gmo,,,
+store_d,Green Grocer,02118,GR195,Local Watermelon,,6.5,USD,0,2026-12-03T23:26:28+00:00,fruit,local,,,
+store_d,Green Grocer,02118,GR200,Organic Kale,,3.29,USD,11,2026-12-03T23:26:28+00:00,vegetables,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR210,Organic Carrots,,2.79,USD,25,2026-12-03T23:26:28+00:00,vegetables,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR220,Roma Tomatoes,,2.99,USD,18,2026-12-03T23:26:28+00:00,vegetables,non-gmo,,,
+store_d,Green Grocer,02118,GR230,Local Spinach,,3.99,USD,0,2026-12-03T23:26:28+00:00,vegetables,local,,,
+store_d,Green Grocer,02118,GR240,Local Cucumbers,,1.5,USD,20,2026-12-03T23:26:28+00:00,vegetables,local,,,
+store_d,Green Grocer,02118,GR250,Bell Peppers,,2.5,USD,15,2026-12-03T23:26:28+00:00,vegetables,non-gmo,,,
+store_d,Green Grocer,02118,GR260,Organic Broccoli,,2.99,USD,12,2026-12-03T23:26:28+00:00,vegetables,"organic,non-gmo",,,
+store_d,Green Grocer,02118,GR300,Organic Whole Milk,,5.29,USD,16,2026-12-03T23:26:28+00:00,dairy,organic,,,
+store_d,Green Grocer,02118,GR310,Free-Range Eggs,,6.49,USD,22,2026-12-03T23:26:28+00:00,dairy,"free-range,organic",,,
+store_d,Green Grocer,02118,GR320,Greek Yogurt,,5.0,USD,9,2026-12-03T23:26:28+00:00,dairy,high-protein,,,
+store_d,Green Grocer,02118,GR330,Sharp Cheddar Cheese,,6.5,USD,7,2026-12-03T23:26:28+00:00,dairy,,,,
+store_d,Green Grocer,02118,GR340,Almond Milk,,4.5,USD,14,2026-12-03T23:26:28+00:00,dairy,"dairy-free,vegan,non-gmo",,,
+store_d,Green Grocer,02118,GR350,Oat Milk,,4.25,USD,0,2026-12-03T23:26:28+00:00,dairy,"dairy-free,vegan",,,
+store_d,Green Grocer,02118,GR400,Vegan Sourdough Loaf,,7.5,USD,6,2026-12-03T23:26:28+00:00,bakery,vegan,,,
+store_d,Green Grocer,02118,GR410,Blueberry Muffins 4-Pack,,8.0,USD,0,2026-12-03T23:26:28+00:00,bakery,,,,
+store_d,Green Grocer,02118,GR420,Gluten-Free Bread,,8.0,USD,5,2026-12-03T23:26:28+00:00,bakery,"gluten-free,vegan",,,
+store_d,Green Grocer,02118,GR500,Non-GMO Corn Chips,,4.5,USD,40,2026-12-03T23:26:28+00:00,pantry,"non-gmo,gluten-free",,,
+store_d,Green Grocer,02118,GR510,Non-GMO Popcorn Kernels,,3.75,USD,15,2026-12-03T23:26:28+00:00,pantry,non-gmo,,,
+store_d,Green Grocer,02118,GR520,Organic Tofu,,3.5,USD,13,2026-12-03T23:26:28+00:00,pantry,"organic,vegan,non-gmo",,,
+store_d,Green Grocer,02118,GR530,Brown Rice,,4.0,USD,20,2026-12-03T23:26:28+00:00,pantry,"gluten-free,organic",,,
+store_d,Green Grocer,02118,GR540,Roasted Almonds,,7.5,USD,10,2026-12-03T23:26:28+00:00,pantry,"non-gmo,gluten-free",,,
+store_d,Green Grocer,02118,BAD10,Negative Price Melon,,-2.0,USD,5,2026-12-03T23:26:28+00:00,,,,,
+store_d,Green Grocer,02118,BAD11,Euro-ish Cheese,,9.0,EURO,5,2026-12-03T23:26:28+00:00,,,,,
+store_d,Green Grocer,02118,GR100,Organic Apples,,4.99,USD,70,2026-12-03T23:26:28+00:00,,,,,
+store_d,Green Grocer,02118,GR900,Old Peaches,,3.5,USD,8,2026-11-30T23:31:28+00:00,fruit,non-gmo,,,

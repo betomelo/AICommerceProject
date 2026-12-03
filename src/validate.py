@@ -4,11 +4,12 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
+from .attrs import normalize_gender
 from .freshness import normalize_ts
 
 REQUIRED = ["store_id", "store_name", "sku", "name", "price", "currency", "stock", "updated_at"]
 COLUMNS = ["store_id", "store_name", "zip", "sku", "name", "size", "price", "currency", "stock", "updated_at",
-           "category", "attributes"]
+           "category", "attributes", "color", "gender", "brand"]
 
 # Common ISO 4217 codes (enough for a prototype).
 CURRENCIES = {
@@ -46,6 +47,8 @@ def _check(row: dict, store_id: str) -> str | None:
         return f"stock '{row['stock']}' is not an integer"
     if int(stock) < 0:
         return f"stock must be >= 0 (got {stock})"
+    if normalize_gender(row.get("gender", "")) is None:
+        return f"invalid gender '{row['gender']}' (use men, women, kids or unisex)"
     try:
         normalize_ts(row["updated_at"])
     except ValueError:
@@ -71,6 +74,8 @@ def validate_rows(rows: list[dict], store_id: str) -> dict:
             row["price"] = float(row["price"])
             row["stock"] = int(row["stock"])
             row["updated_at"] = normalize_ts(row["updated_at"])
+            row["gender"] = normalize_gender(row.get("gender", ""))
+            row["color"] = row.get("color", "").lower()
             clean.append(row)
     return {"clean_rows": clean, "rejected_rows": rejected}
 
