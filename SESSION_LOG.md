@@ -62,26 +62,47 @@ Brainstormed, then built:
    - Fixed a blank "I only found this for ." message.
    - Added kids sneakers and little-kid sizes 10-13.
 
-## 7. Git history (pushed to GitHub, `main`)
+## 7. Merchant portal (web)
+`src/web.py` (Starlette, run with `python -m src.web`, http://127.0.0.1:8000):
+- Merchant signup/login (scrypt hashes, server-side sessions, CSRF tokens). One account per store; `store_id` is generated from the store name.
+- Upload CSV, then review a validation report (valid vs rejected rows with reasons), then **Publish**. Publishing replaces that store's offers in the same SQLite DB the MCP server reads, so chat sees it immediately.
+- `store_id`/`store_name` in the CSV are overridden with the merchant's own, so one merchant can't publish into another store.
+- "Mark as confirmed now" (default on) sets `updated_at` to upload time so offers aren't hidden as stale.
+- New tables: `merchants` (with `address`), `sessions`, `uploads`. Tests in `tests/test_web.py` (84 total now).
+- Sample file for demos: `data/true_value_hardware.csv` (47 valid rows, 3 deliberately bad).
+
+## 8. Onshelf marketing site and onboarding
+Built with the frontend-design skill, in `site/` (plain HTML/CSS/vanilla JS, no build step), served by the same server:
+- `index.html`: dark, Apple-style home page. Hero is a sticky scroll-driven phone demo (`js/hero.js`); reduced-motion shows the final state.
+- `about.html`, and `get-started.html` (3 steps: create store, upload inventory, preview the shopper chat) with `js/get-started.js` doing client-side CSV parsing and row-level fix messages.
+- Shared `styles.css` with the design tokens; wordmark and SVG favicon.
+- New endpoints: `POST /api/signup` (JSON, stores street address), `GET /api/session` (CSRF), `GET /api/schema`. Step 2 reuses `/upload` and `/uploads/{id}/publish`. `/` now serves the home page.
+- Decisions: black text on the blue (white fails contrast); address must include a zip (needed for distance search); added an error red token.
+- Not done: email verification, password reset, HTTPS/secure cookies, restyling the old login/dashboard pages. The "0.4 mi" in the hero is demo copy.
+
+## 9. Git history (pushed to GitHub, `main`)
 | Commit | Summary |
 |---|---|
 | `41968b7` | Prototype 1: MCP server |
 | `5a35f0d` | Plan alignment, grocery store, simulated geolocation |
 | `3e80f61` | color/gender/brand, richer data, reset command |
 | `89b1c6e` | Empty-catalog replies, sneaker synonyms, kids sizes |
+| `a6c7ba6` | Merchant web portal for catalog upload |
+| `ba7b46d` | Onshelf marketing site and onboarding flow |
 
 - GitHub blocked the first push because of the private-email setting. Fixed by using the GitHub noreply address for this repo.
 - A pull showed no new teammate commits yet (as of the last check).
 
-## 8. Known limitations
-- Payments are simulated; no Shopify connector (CSV only); no auth.
+## 10. Known limitations
+- Payments are simulated; no Shopify connector (CSV only). Merchant auth exists but is basic (no email verification or reset).
 - ISO 4217 check uses a hardcoded list of ~24 currencies.
 - Location only works for the Greater Boston table in `geo.py`.
 - Unspecified searches (e.g. "running shoes") list kids sizes alongside adult sizes in the size question.
 - Offers expire after an hour by default; set `FRESHNESS_MINUTES` to `1440` in the Claude Desktop config for long demos.
 
-## 9. Demo-day checklist
+## 11. Demo-day checklist
 1. `python -m src.reset` (or `--load` to skip uploads).
 2. Fully quit and reopen Claude Desktop (Cmd+Q).
 3. Confirm `retail-availability` appears in the tools menu (Settings → Developer shows errors).
 4. Follow the 10-step demo script in `README.md`.
+5. For the merchant side, run `python -m src.web` and upload `data/true_value_hardware.csv` at `/get-started.html`.
