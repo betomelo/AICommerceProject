@@ -45,6 +45,36 @@ CREATE TABLE IF NOT EXISTS orders (
     status          TEXT NOT NULL,
     created_at      TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS merchants (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    email         TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    store_id      TEXT NOT NULL UNIQUE,
+    store_name    TEXT NOT NULL,
+    zip           TEXT NOT NULL DEFAULT '',
+    created_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    token       TEXT PRIMARY KEY,
+    merchant_id INTEGER NOT NULL,
+    csrf        TEXT NOT NULL,
+    expires_at  TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS uploads (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    merchant_id INTEGER NOT NULL,
+    filename    TEXT NOT NULL,
+    content     TEXT NOT NULL,
+    stamp_now   INTEGER NOT NULL DEFAULT 0,
+    status      TEXT NOT NULL,          -- pending | published | discarded
+    total       INTEGER NOT NULL DEFAULT 0,
+    clean       INTEGER NOT NULL DEFAULT 0,
+    rejected    INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT NOT NULL
+);
 """
 
 

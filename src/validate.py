@@ -18,8 +18,8 @@ CURRENCIES = {
 }
 
 
-def read_csv(path: str) -> list[dict]:
-    """Read everything as strings so we can judge bad values ourselves."""
+def read_csv(path) -> list[dict]:
+    """Read everything as strings so we can judge bad values ourselves. `path` may be a file-like object."""
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     for col in COLUMNS:
         if col not in df.columns:

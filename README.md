@@ -114,3 +114,16 @@ but hidden (not rejected).
 
 ## Next steps
 Shopify integration (OAuth + inventory webhooks) to replace CSV uploads; real payments; auth per store.
+
+## Merchant portal (web)
+
+```
+python -m src.web        # http://127.0.0.1:8000  (HOST / PORT env vars override)
+```
+
+Merchants sign up (one account per store; a unique `store_id` is generated), log in, upload a CSV, review the
+validation report (valid rows, rejected rows with reasons), then click **Publish**. Publishing replaces that
+store's catalog in the same SQLite database the MCP server reads, so the chat assistant sees it immediately.
+`store_id` / `store_name` in the CSV are overridden with the merchant's own, so a merchant can't publish to
+another store. "Mark as confirmed now" (default on) sets `updated_at` to the upload time so offers aren't hidden
+as stale. Passwords are scrypt-hashed; sessions are server-side with CSRF tokens. Tests: `tests/test_web.py`.
