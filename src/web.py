@@ -1,4 +1,4 @@
-"""Merchant portal. Run: python -m src.web  (http://127.0.0.1:8000)
+"""Merchant portal + marketing site. Run: python -m src.web  (http://127.0.0.1:8000)
 
 Merchants sign up / log in, upload a CSV, review the validation report, then publish. Publishing uses the
 same validate + publish code as the MCP `upload_catalog` tool, so the chat assistant sees the data at once.
@@ -11,23 +11,27 @@ import io
 import os
 import re
 import secrets
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from html import escape
 
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
-from starlette.routing import Route
+from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 from . import db
 from .freshness import freshness_minutes, is_fresh, utcnow
 from .publish import publish
 from .sample_data import HEADER
-from .validate import COLUMNS, log_validation, read_csv, validate_rows
+from .attrs import GENDER_ALIASES
+from .validate import COLUMNS, CURRENCIES, REQUIRED, log_validation, read_csv, validate_rows
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 SESSION_HOURS = 8
 COOKIE = "merchant_session"
+SITE_DIR = Path(__file__).resolve().parent.parent / "site"
 
 # ---------------------------------------------------------------- auth helpers
 
@@ -75,11 +79,16 @@ def current(request: Request, conn):
     return conn.execute("SELECT * FROM merchants WHERE id = ?", (s["merchant_id"],)).fetchone(), s
 
 
-def start_session(conn, merchant_id: int) -> Response:
+def _new_session(conn, merchant_id: int) -> tuple[str, str]:
     token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(16)
     exp = (utcnow() + timedelta(hours=SESSION_HOURS)).isoformat(timespec="seconds")
     conn.execute("DELETE FROM sessions WHERE expires_at <= ?", (_now(),))
     conn.execute("INSERT INTO sessions VALUES (?,?,?,?)", (token, merchant_id, csrf, exp))
+    return token, csrf
+
+
+def start_session(conn, merchant_id: int) -> Response:
+    token, _ = _new_session(conn, merchant_id)
     resp = RedirectResponse("/dashboard", status_code=303)
     resp.set_cookie(COOKIE, token, httponly=True, samesite="lax", max_age=SESSION_HOURS * 3600)
     return resp
@@ -177,12 +186,6 @@ def _csrf_ok(session, form) -> bool:
     return hmac.compare_digest(str(form.get("csrf", "")), session["csrf"])
 
 
-async def home(request: Request):
-    conn = db.connect()
-    m, _ = current(request, conn)
-    return _redirect("/dashboard" if m else "/login")
-
-
 async def login(request: Request):
     if request.method == "GET":
         return auth_page("login")
@@ -197,30 +200,69 @@ async def login(request: Request):
     return start_session(conn, m["id"])
 
 
+def create_merchant(conn, email: str, name: str, zip_: str, pw: str, address: str = ""):
+    """Validate and insert a merchant. Returns (error_field, error_message, merchant_id)."""
+    email, name, zip_, address = email.strip().lower(), name.strip(), zip_.strip(), address.strip()
+    if not name:
+        return "store_name", "Enter your store's name.", None
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return "email", "Enter a valid email address.", None
+    if len(pw) < 8:
+        return "password", "Password must be at least 8 characters.", None
+    if zip_ and not re.fullmatch(r"[0-9A-Za-z -]{3,10}", zip_):
+        return "zip", "Zip code looks invalid.", None
+    if conn.execute("SELECT 1 FROM merchants WHERE email = ?", (email,)).fetchone():
+        return "email", "An account with that email already exists. Log in instead.", None
+    cur = conn.execute("INSERT INTO merchants (email, password_hash, store_id, store_name, zip, address, created_at)"
+                       " VALUES (?,?,?,?,?,?,?)",
+                       (email, hash_password(pw), unique_store_id(conn, name), name, zip_, address[:200], _now()))
+    return None, "", cur.lastrowid
+
+
 async def signup(request: Request):
     if request.method == "GET":
         return auth_page("signup")
     f = await _form(request)
-    email, name = f.get("email", "").strip().lower(), f.get("store_name", "").strip()
-    zip_, pw = f.get("zip", "").strip(), f.get("password", "")
-    err = ""
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-        err = "Enter a valid email address."
-    elif not name:
-        err = "Store name is required."
-    elif len(pw) < 8:
-        err = "Password must be at least 8 characters."
-    elif zip_ and not re.fullmatch(r"[0-9A-Za-z -]{3,10}", zip_):
-        err = "Zip code looks invalid."
     conn = db.connect()
-    if not err and conn.execute("SELECT 1 FROM merchants WHERE email = ?", (email,)).fetchone():
-        err = "An account with that email already exists. Log in instead."
+    field, err, mid = create_merchant(conn, f.get("email", ""), f.get("store_name", ""), f.get("zip", ""),
+                                      f.get("password", ""))
     if err:
-        return auth_page("signup", err, email, name, zip_, status=400)
-    store_id = unique_store_id(conn, name)
-    cur = conn.execute("INSERT INTO merchants (email, password_hash, store_id, store_name, zip, created_at)"
-                       " VALUES (?,?,?,?,?,?)", (email, hash_password(pw), store_id, name, zip_, _now()))
-    return start_session(conn, cur.lastrowid)
+        return auth_page("signup", err, f.get("email", "").strip().lower(), f.get("store_name", "").strip(),
+                         f.get("zip", "").strip(), status=400)
+    return start_session(conn, mid)
+
+
+async def api_signup(request: Request):
+    """JSON signup used by the onboarding page. Sets the session cookie; returns field-level errors."""
+    try:
+        f = await request.json()
+        assert isinstance(f, dict)
+    except Exception:
+        return JSONResponse({"ok": False, "field": None, "error": "Send the form as JSON."}, status_code=400)
+    conn = db.connect()
+    s = lambda k: str(f.get(k, ""))
+    field, err, mid = create_merchant(conn, s("email"), s("store_name"), s("zip"), s("password"), s("address"))
+    if err:
+        return JSONResponse({"ok": False, "field": field, "error": err}, status_code=400)
+    resp = JSONResponse({"ok": True})
+    token, csrf = _new_session(conn, mid)
+    resp.set_cookie(COOKIE, token, httponly=True, samesite="lax", max_age=SESSION_HOURS * 3600)
+    return resp
+
+
+async def api_session(request: Request):
+    conn = db.connect()
+    m, s = current(request, conn)
+    if not m:
+        return JSONResponse({"ok": False}, status_code=401)
+    return JSONResponse({"ok": True, "csrf": s["csrf"], "store_name": m["store_name"], "store_id": m["store_id"]})
+
+
+async def api_schema(request: Request):
+    """CSV schema for the onboarding page, so its template and checks match the server."""
+    return JSONResponse({"columns": COLUMNS, "required": REQUIRED, "currencies": sorted(CURRENCIES),
+                         "genders": sorted(GENDER_ALIASES),
+                         "max_bytes": MAX_UPLOAD_BYTES, "freshness_minutes": freshness_minutes()})
 
 
 async def logout(request: Request):
@@ -428,7 +470,6 @@ async def publish_upload(request: Request):
 
 def create_app() -> Starlette:
     return Starlette(routes=[
-        Route("/", home),
         Route("/login", login, methods=["GET", "POST"]),
         Route("/signup", signup, methods=["GET", "POST"]),
         Route("/logout", logout, methods=["POST"]),
@@ -437,6 +478,11 @@ def create_app() -> Starlette:
         Route("/upload", upload, methods=["POST"]),
         Route("/uploads/{id}", review),
         Route("/uploads/{id}/publish", publish_upload, methods=["POST"]),
+        Route("/api/signup", api_signup, methods=["POST"]),
+        Route("/api/session", api_session),
+        Route("/api/schema", api_schema),
+        # Marketing site (site/): "/" -> index.html, plus about.html, get-started.html, styles.css, js/. Keep last.
+        Mount("/", StaticFiles(directory=SITE_DIR, html=True), name="site"),
     ])
 
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · Onshelf</title>
+<meta name="description" content="Create your store, upload your inventory, and go live in AI shopping chats.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="/js/get-started.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="wordmark" href="/" aria-label="Onshelf home">Onshelf</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="/about.html">About</a>
+    <a href="/login">Log in</a>
+    <a class="btn btn-sm" href="/get-started.html">Get started</a>
+  </nav>
+</div></header>
+<main id="main" class="gs">
+  <ol class="stepper" id="stepper" aria-label="Progress">
+    <li data-step="1" aria-current="step">Create your store</li>
+    <li data-step="2">Upload inventory</li>
+    <li data-step="3">You're on the shelf</li>
+  </ol>
+
+  <section class="panel" id="panel-1" aria-labelledby="h-1">
+    <h1 id="h-1" tabindex="-1">Create your store</h1>
+    <p class="secondary">One account per store. It takes a minute.</p>
+    <form id="form-store" novalidate>
+      <div class="field"><label for="store_name">Store name</label>
+        <input id="store_name" name="store_name" type="text" autocomplete="organization" aria-describedby="e-store_name">
+        <p class="error" id="e-store_name" role="alert"></p></div>
+      <div class="field"><label for="address">Street address</label>
+        <input id="address" name="address" type="text" autocomplete="street-address" placeholder="123 Newbury St, Boston, MA 02116" aria-describedby="h-address e-address">
+        <p class="hint" id="h-address">Include the zip code. It's how nearby shoppers find you.</p>
+        <p class="error" id="e-address" role="alert"></p></div>
+      <div class="field"><label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
+        <p class="error" id="e-email" role="alert"></p></div>
+      <div class="field"><label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="h-password e-password">
+        <p class="hint" id="h-password">At least 8 characters.</p>
+        <p class="error" id="e-password" role="alert"></p></div>
+      <p class="form-error" id="e-form" role="alert"></p>
+      <div class="form-actions"><button class="btn" type="submit" id="btn-continue">Continue</button>
+        <span class="secondary" style="font-size:15px">Already have an account? <a href="/login">Log in</a></span></div>
+    </form>
+  </section>
+
+  <section class="panel" id="panel-2" aria-labelledby="h-2" hidden>
+    <h1 id="h-2" tabindex="-1">Upload inventory</h1>
+    <p class="secondary">Drop in a CSV of what's on your shelves. You can replace it anytime.</p>
+    <div id="pick">
+      <div class="dropzone" id="dropzone">
+        <strong>Drag your CSV here</strong>
+        <p>or</p>
+        <button class="btn" type="button" id="btn-choose">Choose a CSV</button>
+      </div>
+      <input type="file" id="file" accept=".csv,text/csv" class="sr-only" tabindex="-1" aria-label="CSV file">
+      <a class="template-link" href="#" id="template-link" download="onshelf_inventory_template.csv">Download CSV template</a>
+      <p class="form-error" id="e-file" role="alert"></p>
+    </div>
+    <div id="review" hidden>
+      <div class="file-meta"><strong id="count" class="num"></strong><span class="name" id="filename"></span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">SKU</th><th scope="col">Product</th><th scope="col">Size</th><th scope="col" class="r">Price</th><th scope="col" class="r">Stock</th></tr></thead>
+        <tbody id="preview"></tbody></table></div>
+      <p class="hint" id="more"></p>
+      <div class="problems" id="problems" hidden><h2 id="problems-h"></h2><ul id="problems-list"></ul></div>
+      <p class="form-error" id="e-upload" role="alert"></p>
+      <div class="form-actions"><button class="btn" type="button" id="btn-upload">Upload inventory</button>
+        <button class="btn btn-quiet" type="button" id="btn-change">Choose a different file</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-3" aria-labelledby="h-3" hidden>
+    <h1 id="h-3" tabindex="-1">Inventory uploaded</h1>
+    <p class="secondary" id="done-summary"></p>
+    <div class="done-wrap" id="done-phone"><div class="phone" id="final-phone" role="img" aria-label="A phone showing an AI chat with your store and one of your products.">
+  <div class="phone-screen" aria-hidden="true">
+    <div class="chat-title">Shopping assistant</div>
+    <div class="msg-user"><span class="typed">Need size 9 trail runners near Back Bay today</span><span class="rest"></span></div>
+    <p class="msg-ai">Corner Run Co. has them in stock, 0.4 mi from you.</p>
+    <div class="store-card">
+      <div class="store-name">Corner Run Co.</div>
+      <div class="store-line"><span>Trail runner, size 9</span><span class="price">$129</span></div>
+      <span class="badge"><span><span class="count">3</span> in stock</span></span>
+      <div class="sold-note">Someone just bought a pair</div>
+    </div>
+    <div class="chat-input">Ask about anything nearby</div>
+  </div>
+</div></div>
+    <p class="done-note">This is how shoppers will see you.</p>
+    <div class="actions"><a class="btn" href="/dashboard">Go to dashboard</a></div>
+  </section>
+</main>
+<footer class="footer"><div class="footer-inner">
+  <div class="footer-brand"><a class="wordmark" href="/" aria-label="Onshelf home">Onshelf</a><span>Local stock, findable by AI.</span></div>
+  <div class="footer-links"><a href="/about.html">About</a><a href="/login">Log in</a><span>&copy; <span id="year">2026</span></span></div>
+</div></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

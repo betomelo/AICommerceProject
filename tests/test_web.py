@@ -133,3 +133,42 @@ def test_html_escaped(client):
 def test_template_download(client):
     r = client.get("/template.csv")
     assert r.text.startswith("store_id,store_name,zip,sku")
+
+
+# ---- marketing site + onboarding API ----
+
+def test_marketing_pages_served(client):
+    for path, text in [("/", "Be the answer"), ("/about.html", "Your shelves"), ("/get-started.html", "Create your store"),
+                       ("/styles.css", "--accent"), ("/js/hero.js", "render"), ("/favicon.svg", "svg")]:
+        r = client.get(path)
+        assert r.status_code == 200 and text in r.text, path
+    assert client.get("/login").status_code == 200  # app routes still win over the static mount
+
+
+def test_api_signup_session_schema_and_full_flow(client):
+    body = {"store_name": "Corner Run Co.", "address": "1 Main St, Boston, MA 02116", "zip": "02116",
+            "email": "o@corner.com", "password": "password123"}
+    assert client.get("/api/session").status_code == 401
+    r = client.post("/api/signup", json=body)
+    assert r.status_code == 200 and r.json()["ok"]
+    sess = client.get("/api/session").json()
+    assert sess["ok"] and sess["csrf"]
+    row = db.connect().execute("SELECT address, zip FROM merchants").fetchone()
+    assert row["address"].startswith("1 Main St") and row["zip"] == "02116"
+    schema = client.get("/api/schema").json()
+    assert "price" in schema["columns"] and "USD" in schema["currencies"] and "men" in schema["genders"]
+    # the same two calls the onboarding page makes
+    r = client.post("/upload", data={"csrf": sess["csrf"], "stamp_now": "1"}, files={"file": ("c.csv", GOOD)})
+    r = client.post(r.headers["location"] + "/publish", data={"csrf": sess["csrf"]})
+    assert r.headers["location"] == "/dashboard?published=2"
+
+
+def test_api_signup_errors(client):
+    ok = {"store_name": "S", "email": "a@b.co", "password": "password123"}
+    assert client.post("/api/signup", json={**ok, "email": "nope"}).json()["field"] == "email"
+    assert client.post("/api/signup", json={**ok, "password": "x"}).json()["field"] == "password"
+    assert client.post("/api/signup", json={**ok, "store_name": " "}).json()["field"] == "store_name"
+    assert client.post("/api/signup", content="not json").status_code == 400
+    assert client.post("/api/signup", json=ok).status_code == 200
+    r = client.post("/api/signup", json=ok)
+    assert r.status_code == 400 and r.json()["field"] == "email"

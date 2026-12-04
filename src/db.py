@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS merchants (
     store_id      TEXT NOT NULL UNIQUE,
     store_name    TEXT NOT NULL,
     zip           TEXT NOT NULL DEFAULT '',
+    address       TEXT NOT NULL DEFAULT '',
     created_at    TEXT NOT NULL
 );
 
@@ -87,6 +88,8 @@ def _migrate(conn: sqlite3.Connection) -> None:
     for col in OPTIONAL_COLUMNS:
         if col not in have:
             conn.execute(f"ALTER TABLE offers ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
+    if "address" not in {r["name"] for r in conn.execute("PRAGMA table_info(merchants)")}:
+        conn.execute("ALTER TABLE merchants ADD COLUMN address TEXT NOT NULL DEFAULT ''")
 
 
 def connect() -> sqlite3.Connection:

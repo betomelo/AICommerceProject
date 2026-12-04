@@ -127,3 +127,9 @@ store's catalog in the same SQLite database the MCP server reads, so the chat as
 `store_id` / `store_name` in the CSV are overridden with the merchant's own, so a merchant can't publish to
 another store. "Mark as confirmed now" (default on) sets `updated_at` to the upload time so offers aren't hidden
 as stale. Passwords are scrypt-hashed; sessions are server-side with CSRF tokens. Tests: `tests/test_web.py`.
+
+### Marketing site and onboarding (`site/`)
+
+Plain HTML/CSS/JS, no build step, served by the same server (`/`, `/about.html`, `/get-started.html`).
+Get started creates the store via `POST /api/signup`, then reuses `/upload` and `/uploads/{id}/publish`.
+Helper endpoints: `GET /api/session` (CSRF token) and `GET /api/schema` (CSV columns, currencies).
