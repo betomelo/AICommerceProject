@@ -1,4 +1,7 @@
-"""Merchant portal + marketing site. Run: python -m src.web  (http://127.0.0.1:8000)
+"""Merchant portal, shopper checkout and marketing site. Run: python -m src.web  (http://127.0.0.1:8000)
+
+Shoppers arrive at /checkout/<token> from the chat assistant's link (create_checkout in server.py) and place
+in-store pickup orders; orders show up on the merchant dashboard.
 
 Merchants sign up / log in, upload a CSV, review the validation report, then publish. Publishing uses the
 same validate + publish code as the MCP `upload_catalog` tool, so the chat assistant sees the data at once.
@@ -14,6 +17,7 @@ import secrets
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from html import escape
+from urllib.parse import quote
 
 from starlette.applications import Starlette
 from starlette.requests import Request
@@ -21,11 +25,12 @@ from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, R
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from . import db
+from . import db, orders
+from .orders import money
 from .freshness import freshness_minutes, is_fresh, utcnow
 from .publish import publish
 from .sample_data import HEADER
-from .attrs import GENDER_ALIASES
+from .attrs import GENDER_ALIASES, GENDER_LABEL
 from .validate import COLUMNS, CURRENCIES, REQUIRED, log_validation, read_csv, validate_rows
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
@@ -95,80 +100,77 @@ def start_session(conn, merchant_id: int) -> Response:
 
 
 # ---------------------------------------------------------------- html
+# Every page uses the marketing site's stylesheet (site/styles.css), header and footer, so the merchant
+# dashboard and the shopper checkout look like one product with the onboarding flow.
 
-CSS = """
-:root{--ink:#1b2430;--muted:#5d6b7c;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0f766e;--brand-d:#0b5a54;--bad:#b42318;--ok:#067647;--warn:#b54708}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
-header{background:#fff;border-bottom:1px solid var(--line)}
-.bar{max-width:960px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:700;color:var(--brand);text-decoration:none;font-size:18px}
-main{max-width:960px;margin:28px auto;padding:0 20px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px}
-.sub{color:var(--muted);margin:0 0 18px}
-label{display:block;font-weight:600;margin:14px 0 4px}
-input[type=text],input[type=email],input[type=password],input[type=file]{width:100%;padding:10px 12px;border:1px solid #c7d0dc;border-radius:8px;font:inherit;background:#fff}
-input:focus,button:focus-visible,a:focus-visible{outline:3px solid #99d5cf;outline-offset:1px}
-.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--brand-d)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid #c7d0dc}.btn.ghost:hover{background:var(--bg)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:14px}.check input{margin-top:5px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.stat{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
-.stat b{display:block;font-size:26px;line-height:1.2}.stat span{color:var(--muted);font-size:14px}
-.msg{padding:10px 14px;border-radius:8px;margin-bottom:16px}.msg.err{background:#fef3f2;color:var(--bad);border:1px solid #fecdca}
-.msg.ok{background:#ecfdf3;color:var(--ok);border:1px solid #abefc6}.msg.warn{background:#fffaeb;color:var(--warn);border:1px solid #fedf89}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:13px}.scroll{overflow-x:auto}
-.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
-.tag.ok{background:#ecfdf3;color:var(--ok)}.tag.warn{background:#fffaeb;color:var(--warn)}.tag.bad{background:#fef3f2;color:var(--bad)}
-a{color:var(--brand)}small,.muted{color:var(--muted)}form.inline{display:inline}
-.link{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
-"""
+PUBLIC_NAV = ('<a href="/about.html">About</a><a href="/login">Log in</a>'
+              '<a class="btn btn-sm" href="/get-started.html">Get started</a>')
+FOOTER = ('<footer class="footer"><div class="footer-inner"><div class="footer-brand">'
+          '<a class="wordmark" href="/" aria-label="Onshelf home">Onshelf</a><span>Local stock, findable by AI.</span></div>'
+          '{links}</div></footer>')
+FOOTER_LINKS = '<div class="footer-links"><a href="/about.html">About</a><a href="/get-started.html">Get started</a></div>'
 
 
-def page(title: str, body: str, merchant=None, csrf: str = "", status: int = 200) -> HTMLResponse:
-    nav = ""
-    if merchant:
-        nav = (f'<span class="muted">{escape(merchant["store_name"])} · {escape(merchant["email"])}</span>'
-               f'<form class="inline" method="post" action="/logout">'
-               f'<input type="hidden" name="csrf" value="{escape(csrf)}">'
-               f'<button class="link" type="submit">Log out</button></form>')
+def page(title: str, body: str, merchant=None, csrf: str = "", status: int = 200, *, nav: str | None = None,
+         main_class: str = "app", shopper: bool = False, script: str = "") -> HTMLResponse:
+    if nav is None:
+        nav = PUBLIC_NAV
+        if merchant:
+            nav = (f'<span class="nav-store">{escape(merchant["store_name"])}</span>'
+                   f'<form class="inline" method="post" action="/logout">{csrf_field(csrf)}'
+                   f'<button class="link-btn" type="submit">Log out</button></form>')
+    head_extra = '<meta name="robots" content="noindex">' if shopper else ""
+    scripts = f'<script src="{script}" defer></script>' if script else ""
     html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{escape(title)} · Merchant Portal</title><style>{CSS}</style></head><body>'
-            f'<header><div class="bar"><a class="logo" href="/">Merchant Portal</a><div>{nav}</div></div></header>'
-            f'<main>{body}</main></body></html>')
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{escape(title)} · Onshelf</title><meta name="theme-color" content="#000000">{head_extra}'
+            f'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">'
+            f'{scripts}</head><body><a class="skip" href="#main">Skip to content</a>'
+            f'<header class="nav"><div class="nav-inner"><a class="wordmark" href="/" aria-label="Onshelf home">Onshelf</a>'
+            f'<nav class="nav-links" aria-label="Main">{nav}</nav></div></header>'
+            f'<main id="main" class="{main_class}">{body}</main>'
+            + FOOTER.format(links="" if shopper else FOOTER_LINKS) + '</body></html>')
     return HTMLResponse(html, status_code=status)
 
 
 def msg(kind: str, text: str) -> str:
-    return f'<div class="msg {kind}" role="alert">{escape(text)}</div>' if text else ""
+    return f'<div class="notice {kind}" role="alert">{escape(text)}</div>' if text else ""
 
 
 def csrf_field(csrf: str) -> str:
     return f'<input type="hidden" name="csrf" value="{escape(csrf)}">'
 
 
+def _field(name: str, label: str, type_: str = "text", value: str = "", hint: str = "", **attrs) -> str:
+    extra = "".join(f' {k.rstrip("_").replace("_", "-")}="{escape(str(v))}"' if v is not True
+                    else f' {k.rstrip("_").replace("_", "-")}' for k, v in attrs.items())
+    hint_html = f'<p class="hint" id="h-{name}">{escape(hint)}</p>' if hint else ""
+    described = f' aria-describedby="h-{name}"' if hint else ""
+    return (f'<div class="field"><label for="{name}">{label}</label>'
+            f'<input id="{name}" name="{name}" type="{type_}" value="{escape(value)}"{described}{extra}>{hint_html}</div>')
+
+
 def auth_page(mode: str, error: str = "", email: str = "", store_name: str = "", zip_: str = "", status=200):
     login = mode == "login"
-    extra = "" if login else (
-        f'<label for="store_name">Store name</label>'
-        f'<input type="text" id="store_name" name="store_name" required maxlength="80" value="{escape(store_name)}">'
-        f'<label for="zip">Store zip code</label>'
-        f'<input type="text" id="zip" name="zip" inputmode="numeric" maxlength="10" value="{escape(zip_)}">')
-    pw_hint = "" if login else '<small>At least 8 characters.</small>'
-    other = ('No account? <a href="/signup">Create one</a>' if login
-             else 'Already registered? <a href="/login">Log in</a>')
-    body = (f'<div class="card" style="max-width:460px;margin:auto"><h1>{"Merchant log in" if login else "Create your merchant account"}</h1>'
-            f'<p class="sub">{"Upload your catalog so shoppers can find your stock." if login else "One account per store."}</p>'
-            f'{msg("err", error)}<form method="post" action="/{mode}">{extra}'
-            f'<label for="email">Email</label><input type="email" id="email" name="email" required value="{escape(email)}">'
-            f'<label for="password">Password</label><input type="password" id="password" name="password" required'
-            f'{"" if login else " minlength=8"} autocomplete="{"current-password" if login else "new-password"}">{pw_hint}'
-            f'<div class="row"><button class="btn" type="submit">{"Log in" if login else "Create account"}</button>'
-            f'<span class="muted">{other}</span></div></form></div>')
-    return page("Log in" if login else "Sign up", body, status=status)
+    fields = "" if login else (
+        _field("store_name", "Store name", value=store_name, required=True, maxlength=80, autocomplete="organization")
+        + _field("zip", "Store zip code", value=zip_, inputmode="numeric", maxlength=10, autocomplete="postal-code",
+                 hint="It's how nearby shoppers find you."))
+    fields += _field("email", "Email", "email", email, required=True, autocomplete="email")
+    fields += (_field("password", "Password", "password", required=True, autocomplete="current-password") if login
+               else _field("password", "Password", "password", required=True, minlength=8,
+                           autocomplete="new-password", hint="At least 8 characters."))
+    other = ('New to Onshelf? <a href="/get-started.html">Get started</a>' if login
+             else 'Already have an account? <a href="/login">Log in</a>')
+    title = "Log in to your store" if login else "Create your store"
+    sub = ("See your orders and keep your inventory current." if login
+           else "One account per store. It takes a minute.")
+    body = (f'<h1 class="page-title">{title}</h1><p class="page-sub">{sub}</p>'
+            f'<form method="post" action="/{mode}">{fields}'
+            + (f'<p class="form-error" role="alert">{escape(error)}</p>' if error else "")
+            + f'<div class="form-actions"><button class="btn" type="submit">{"Log in" if login else "Create store"}</button>'
+            f'<span class="secondary" style="font-size:15px">{other}</span></div></form>')
+    return page("Log in" if login else "Create your store", body, status=status, main_class="app narrow")
 
 
 # ---------------------------------------------------------------- handlers
@@ -275,8 +277,50 @@ async def logout(request: Request):
     return resp
 
 
-def _status_tag(updated_at: str) -> str:
-    return '<span class="tag ok">live</span>' if is_fresh(updated_at) else '<span class="tag warn">expired</span>'
+def _status_tag(o) -> str:
+    if not is_fresh(o["updated_at"]):
+        return '<span class="tag expired">Expired</span>'
+    return '<span class="tag live">Live</span>' if o["stock"] > 0 else '<span class="tag done">Sold out</span>'
+
+
+def _when(ts: str) -> str:
+    """'2026-12-06T14:03:00+00:00' -> 'Dec 6, 14:03 UTC'."""
+    try:
+        d = datetime.fromisoformat(ts)
+        return f"{d:%b} {d.day}, {d:%H:%M} UTC"
+    except ValueError:
+        return ts
+
+
+def _item_label(i) -> str:
+    bits = ", ".join(x for x in (i["color"], f"size {i['size']}" if i["size"] else "") if x)
+    return f'{i["qty"]} × {escape(i["name"])}' + (f' <span class="secondary">({escape(bits)})</span>' if bits else "")
+
+
+def _orders_block(store_orders, csrf: str) -> str:
+    if not store_orders:
+        return ('<section class="block" aria-labelledby="h-orders"><div class="block-head"><h2 id="h-orders">Orders</h2>'
+                '</div><p class="empty">No orders yet. When a shopper places a pickup order from chat, it shows up here '
+                'with everything you need to set aside.</p></section>')
+    rows = []
+    for o in store_orders:
+        waiting = o["status"] == "confirmed"
+        action = (f'<form method="post" action="/orders/{escape(o["order_id"])}/picked-up">{csrf_field(csrf)}'
+                  f'<button class="btn btn-sm" type="submit">Mark picked up</button></form>' if waiting
+                  else f'<small>{escape(_when(o["picked_up_at"]))}</small>' if o["picked_up_at"] else "")
+        tag = '<span class="tag waiting">Waiting for pickup</span>' if waiting else '<span class="tag done">Picked up</span>'
+        items = "<br>".join(_item_label(i) for i in o["items"])
+        rows.append(f'<tr{"" if waiting else " class=dim"}><td><strong>{escape(o["order_id"])}</strong></td>'
+                    f'<td>{escape(_when(o["created_at"]))}</td><td class="wrap">{items}</td>'
+                    f'<td class="r">{money(o["total"], o["currency"])}<small>{money(o["fee"], o["currency"])} fee</small></td>'
+                    f'<td>{tag}</td><td>{action}</td></tr>')
+    waiting_n = sum(1 for o in store_orders if o["status"] == "confirmed")
+    return (f'<section class="block" aria-labelledby="h-orders"><div class="block-head"><h2 id="h-orders">Orders</h2>'
+            f'<p>{waiting_n} waiting for pickup</p></div><div class="table-wrap"><table><thead><tr>'
+            f'<th scope="col">Order</th><th scope="col">Placed</th><th scope="col">Items</th>'
+            f'<th scope="col" class="r">Total</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th>'
+            f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            f'<p class="footnote">Shoppers pay you at the counter. Onshelf records a 5% fee per order.</p></section>')
 
 
 async def dashboard(request: Request):
@@ -288,47 +332,86 @@ async def dashboard(request: Request):
     offers = conn.execute("SELECT * FROM offers WHERE store_id = ? ORDER BY name, size", (m["store_id"],)).fetchall()
     live = sum(1 for o in offers if is_fresh(o["updated_at"]) and o["stock"] > 0)
     expired = sum(1 for o in offers if not is_fresh(o["updated_at"]))
+    my_orders = orders.store_orders(conn, m["store_id"])
+    waiting = sum(1 for o in my_orders if o["status"] == "confirmed")
     pending = conn.execute("SELECT id FROM uploads WHERE merchant_id = ? AND status = 'pending' ORDER BY id DESC LIMIT 1",
                            (m["id"],)).fetchone()
     err = request.query_params.get("error", "")
     notice = ""
     if flash:
-        notice = msg("ok", f"Published {int(flash) if flash.isdigit() else ''} items. They are now searchable in chat.")
+        notice = msg("ok", f"Published {int(flash) if flash.isdigit() else ''} items. Shoppers can find them in chat now.")
+    if request.query_params.get("picked_up"):
+        notice += msg("ok", f"Marked {request.query_params['picked_up'][:20]} as picked up.")
     if pending:
-        notice += (f'<div class="msg warn">You have an upload waiting for review. '
+        notice += (f'<div class="notice warn">You have an upload waiting for review. '
                    f'<a href="/uploads/{pending["id"]}">Review it</a></div>')
+
+    if offers:
+        headline = f'{len(offers)} item{"s" if len(offers) != 1 else ""} on the shelf'
+        parts = [f"<b>{live}</b> live in chat right now."]
+        if expired:
+            parts.append(f"<b>{expired}</b> expired and hidden from shoppers.")
+        if waiting:
+            parts.append(f'<b>{waiting}</b> order{"s" if waiting != 1 else ""} waiting for pickup.')
+        sub = " ".join(parts)
+    else:
+        headline = "Your shelf is empty"
+        sub = "Upload a CSV of your inventory and shoppers can find it in chat."
+    hero = (f'<p class="shelf-store">{escape(m["store_name"])}, store ID {escape(m["store_id"])}</p>'
+            f'<h1 class="shelf-line">{headline}</h1><p class="shelf-sub">{sub}</p>{notice}{msg("err", err)}')
+
+    upload_block = (
+        f'<section class="block" aria-labelledby="h-upload"><div class="block-head"><h2 id="h-upload">Update inventory</h2>'
+        f'<p>Publishing replaces your current catalog.</p></div>'
+        f'<form method="post" action="/upload" enctype="multipart/form-data" id="upload-form">{csrf_field(s["csrf"])}'
+        f'<input type="file" id="file" name="file" accept=".csv,text/csv" class="sr-only" required>'
+        f'<label class="dropzone" for="file" id="dropzone"><strong id="drop-title">Drag your CSV here</strong>'
+        f'<p id="drop-sub">or choose a file. You\'ll see what passed before anything goes live.</p>'
+        f'<span class="btn">Choose a CSV</span></label>'
+        f'<label class="check"><input type="checkbox" name="stamp_now" value="1" checked>'
+        f'<span>Mark these prices and stock as confirmed now. Shoppers don\'t see items older than '
+        f'{freshness_minutes()} minutes, so leave this on unless your file has accurate <code>updated_at</code> times.</span></label>'
+        f'<div class="form-actions"><button class="btn" type="submit">Check file</button>'
+        f'<a href="/template.csv">Download CSV template</a></div></form></section>')
+
     rows = "".join(
         f'<tr><td>{escape(o["sku"])}</td><td>{escape(o["name"])}</td><td>{escape(o["size"])}</td>'
-        f'<td>{escape(o["color"])}</td><td>{escape(o["gender"])}</td><td>{o["price"]:.2f} {escape(o["currency"])}</td>'
-        f'<td>{o["stock"]}</td><td>{_status_tag(o["updated_at"])}</td></tr>' for o in offers[:200])
-    table = (f'<div class="scroll"><table><thead><tr><th>SKU</th><th>Name</th><th>Size</th><th>Color</th><th>For</th>'
-             f'<th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table></div>'
-             + (f'<p class="muted">Showing first 200 of {len(offers)}.</p>' if len(offers) > 200 else "")
-             if offers else '<p class="muted">Nothing published yet. Upload a CSV above to get started.</p>')
+        f'<td>{escape(o["color"])}</td><td>{escape(o["gender"])}</td><td class="r">{money(o["price"], o["currency"])}</td>'
+        f'<td class="r">{o["stock"]}</td><td>{_status_tag(o)}</td></tr>' for o in offers[:200])
+    table = (f'<div class="table-wrap"><table><thead><tr><th scope="col">SKU</th><th scope="col">Product</th>'
+             f'<th scope="col">Size</th><th scope="col">Color</th><th scope="col">For</th><th scope="col" class="r">Price</th>'
+             f'<th scope="col" class="r">Stock</th><th scope="col">Status</th></tr></thead><tbody>{rows}</tbody></table></div>'
+             + (f'<p class="footnote">Showing the first 200 of {len(offers)}.</p>' if len(offers) > 200 else "")
+             if offers else '<p class="empty">Nothing published yet. Upload a CSV above to get started.</p>')
+    catalog_block = (f'<section class="block" aria-labelledby="h-catalog"><div class="block-head">'
+                     f'<h2 id="h-catalog">Your catalog</h2><p>Expired items reappear when you upload fresh stock.</p></div>'
+                     f'{table}</section>')
+
     hist = conn.execute("SELECT * FROM uploads WHERE merchant_id = ? AND status != 'pending' ORDER BY id DESC LIMIT 8",
                         (m["id"],)).fetchall()
     hrows = "".join(
-        f'<tr><td>{escape(h["created_at"][:16].replace("T", " "))} UTC</td><td>{escape(h["filename"])}</td>'
-        f'<td>{h["clean"]} / {h["total"]}</td><td>{h["rejected"]}</td><td>{escape(h["status"])}</td></tr>' for h in hist)
-    history = (f'<div class="card"><h2>Recent uploads</h2><div class="scroll"><table><thead><tr><th>When</th><th>File</th>'
-               f'<th>Valid / total</th><th>Rejected</th><th>Status</th></tr></thead><tbody>{hrows}</tbody></table></div></div>'
-               if hist else "")
-    body = (f'<h1>{escape(m["store_name"])}</h1><p class="sub">Store ID <code>{escape(m["store_id"])}</code></p>'
-            f'{notice}{msg("err", err)}'
-            f'<div class="stats"><div class="stat"><b>{len(offers)}</b><span>items published</span></div>'
-            f'<div class="stat"><b>{live}</b><span>live &amp; in stock</span></div>'
-            f'<div class="stat"><b>{expired}</b><span>expired (hidden from shoppers)</span></div></div>'
-            f'<div class="card"><h2>Upload a catalog</h2>'
-            f'<p class="sub">Upload a CSV of your products. You will see a validation report before anything goes live. '
-            f'Publishing replaces your previous catalog. <a href="/template.csv">Download a template</a></p>'
-            f'<form method="post" action="/upload" enctype="multipart/form-data">{csrf_field(s["csrf"])}'
-            f'<label for="file">CSV file</label><input type="file" id="file" name="file" accept=".csv,text/csv" required>'
-            f'<label class="check"><input type="checkbox" name="stamp_now" value="1" checked>'
-            f'<span>Mark these prices and stock as confirmed now. Offers older than {freshness_minutes()} minutes are '
-            f'hidden from shoppers, so leave this on unless your file has accurate <code>updated_at</code> times.</span></label>'
-            f'<div class="row"><button class="btn" type="submit">Validate file</button></div></form></div>'
-            f'<div class="card"><h2>Your live catalog</h2>{table}</div>{history}')
-    return page("Dashboard", body, m, s["csrf"])
+        f'<tr><td>{escape(_when(h["created_at"]))}</td><td>{escape(h["filename"])}</td>'
+        f'<td class="r">{h["clean"]} of {h["total"]}</td><td class="r">{h["rejected"]}</td>'
+        f'<td>{escape(h["status"].capitalize())}</td></tr>' for h in hist)
+    history = (f'<section class="block" aria-labelledby="h-history"><div class="block-head"><h2 id="h-history">Recent uploads</h2>'
+               f'</div><div class="table-wrap"><table><thead><tr><th scope="col">When</th><th scope="col">File</th>'
+               f'<th scope="col" class="r">Valid</th><th scope="col" class="r">Skipped</th><th scope="col">Status</th></tr></thead>'
+               f'<tbody>{hrows}</tbody></table></div></section>' if hist else "")
+    body = hero + _orders_block(my_orders, s["csrf"]) + upload_block + catalog_block + history
+    return page("Dashboard", body, m, s["csrf"], script="/js/dashboard.js")
+
+
+async def picked_up(request: Request):
+    conn = db.connect()
+    m, s = current(request, conn)
+    if not m:
+        return _redirect("/login")
+    if not _csrf_ok(s, await _form(request)):
+        return PlainTextResponse("Invalid request token. Reload the page and try again.", status_code=403)
+    oid = request.path_params["order_id"]
+    if not orders.mark_picked_up(conn, m["store_id"], oid):
+        return _redirect("/dashboard?error=That+order+isn%27t+waiting+for+pickup.")
+    return _redirect(f"/dashboard?picked_up={quote(oid)}")
 
 
 def _template() -> str:
@@ -385,7 +468,8 @@ async def upload(request: Request):
     try:
         rows, result = _prepare(content, m, stamp)
     except ValueError as e:
-        return page("Upload", f'<h1>Upload problem</h1>{msg("err", str(e))}<a class="btn ghost" href="/dashboard">Back</a>',
+        return page("Upload", f'<h1 class="page-title">This file can\'t be read</h1>{msg("err", str(e))}'
+                    '<div class="form-actions"><a class="btn" href="/dashboard">Back to dashboard</a></div>',
                     m, s["csrf"], 400)
     conn.execute("UPDATE uploads SET status = 'discarded' WHERE merchant_id = ? AND status = 'pending'", (m["id"],))
     cur = conn.execute(
@@ -409,43 +493,46 @@ async def review(request: Request):
         return _redirect("/login")
     u = _get_upload(conn, m, request.path_params["id"])
     if not u:
-        return page("Not found", '<h1>Upload not found</h1><a class="btn ghost" href="/dashboard">Back</a>', m, s["csrf"], 404)
+        return page("Not found", '<h1 class="page-title">Upload not found</h1><p class="page-sub">It may belong to '
+                    'another account or have been replaced by a newer upload.</p>'
+                    '<a class="btn" href="/dashboard">Back to dashboard</a>', m, s["csrf"], 404)
     rows, result = _prepare(u["content"], m, bool(u["stamp_now"]))
     clean, rej = result["clean_rows"], result["rejected_rows"]
     pending = u["status"] == "pending"
-    rej_rows = "".join(f'<tr><td>{r["row"]}</td><td>{escape(r["sku"])}</td><td>{escape(r["reason"])}</td></tr>'
-                       for r in rej[:100])
-    rej_html = (f'<div class="card"><h2>Rows that will be skipped</h2>'
-                f'<p class="sub">Fix these in your file and upload again, or publish without them.</p>'
-                f'<div class="scroll"><table><thead><tr><th>CSV row</th><th>SKU</th><th>Problem</th></tr></thead>'
-                f'<tbody>{rej_rows}</tbody></table></div>'
-                + (f'<p class="muted">Showing first 100 of {len(rej)}.</p>' if len(rej) > 100 else "") + '</div>'
-                if rej else "")
     prev = "".join(
         f'<tr><td>{escape(r["sku"])}</td><td>{escape(r["name"])}</td><td>{escape(r["size"])}</td>'
-        f'<td>{r["price"]:.2f} {escape(r["currency"])}</td><td>{r["stock"]}</td></tr>' for r in clean[:15])
-    prev_html = (f'<div class="card"><h2>Preview of valid rows</h2><div class="scroll"><table><thead><tr><th>SKU</th>'
-                 f'<th>Name</th><th>Size</th><th>Price</th><th>Stock</th></tr></thead><tbody>{prev}</tbody></table></div>'
-                 + (f'<p class="muted">Showing first 15 of {len(clean)}.</p>' if len(clean) > 15 else "") + '</div>'
+        f'<td class="r">{money(r["price"], r["currency"])}</td><td class="r">{r["stock"]}</td></tr>' for r in clean[:15])
+    prev_html = (f'<div class="table-wrap"><table><thead><tr><th scope="col">SKU</th><th scope="col">Product</th>'
+                 f'<th scope="col">Size</th><th scope="col" class="r">Price</th><th scope="col" class="r">Stock</th></tr></thead>'
+                 f'<tbody>{prev}</tbody></table></div>'
+                 + (f'<p class="hint">Showing the first 15 of {len(clean)}.</p>' if len(clean) > 15 else "")
                  if clean else "")
+    rej_items = "".join(f'<li>Row {r["row"]}{", " + escape(r["sku"]) if r["sku"] else ""}: '
+                        f'<span>{escape(r["reason"])}</span></li>' for r in rej[:100])
+    rej_html = (f'<div class="problems"><h2>{len(rej)} row{"s" if len(rej) != 1 else ""} will be skipped</h2>'
+                f'<p class="hint">Fix these in your file and upload it again, or publish without them.</p>'
+                f'<ul>{rej_items}</ul>'
+                + (f'<p class="hint">Showing the first 100 of {len(rej)}.</p>' if len(rej) > 100 else "") + '</div>'
+                if rej else "")
     stale = sum(1 for r in clean if not is_fresh(r["updated_at"]))
-    warn = msg("warn", f"{stale} valid rows have an updated_at older than {freshness_minutes()} minutes and would be "
-                       "hidden from shoppers. Go back and tick 'Mark as confirmed now' to avoid this.") if stale else ""
+    warn = msg("warn", f"{stale} valid rows have an updated_at older than {freshness_minutes()} minutes, so shoppers "
+                       "won't see them. Upload again with 'Mark as confirmed now' ticked to fix this.") if stale else ""
     if pending and clean:
-        actions = (f'<form method="post" action="/uploads/{u["id"]}/publish" class="row">{csrf_field(s["csrf"])}'
+        actions = (f'<form method="post" action="/uploads/{u["id"]}/publish" class="form-actions">{csrf_field(s["csrf"])}'
                    f'<button class="btn" type="submit">Publish {len(clean)} items</button>'
-                   f'<a class="btn ghost" href="/dashboard">Cancel</a></form>'
-                   f'<p class="muted">This replaces your {escape(m["store_name"])} catalog.</p>')
+                   f'<a class="btn btn-quiet" href="/dashboard">Cancel</a></form>'
+                   f'<p class="footnote">This replaces your {escape(m["store_name"])} catalog.</p>')
     elif pending:
-        actions = '<div class="msg err">No valid rows to publish.</div><a class="btn ghost" href="/dashboard">Back</a>'
+        actions = ('<p class="form-error">No rows can be published. Fix the file and upload it again.</p>'
+                   '<div class="form-actions"><a class="btn" href="/dashboard">Back to dashboard</a></div>')
     else:
-        actions = f'<p class="muted">This upload was {escape(u["status"])}.</p><a class="btn ghost" href="/dashboard">Back</a>'
-    body = (f'<h1>Review: {escape(u["filename"])}</h1><p class="sub">Nothing is live until you publish.</p>'
-            f'<div class="stats"><div class="stat"><b>{len(rows)}</b><span>rows read</span></div>'
-            f'<div class="stat"><b style="color:var(--ok)">{len(clean)}</b><span>valid</span></div>'
-            f'<div class="stat"><b style="color:{"var(--bad)" if rej else "inherit"}">{len(rej)}</b><span>rejected</span></div></div>'
+        actions = (f'<p class="footnote">This upload was {escape(u["status"])}.</p>'
+                   '<div class="form-actions"><a class="btn" href="/dashboard">Back to dashboard</a></div>')
+    body = (f'<h1 class="page-title">Review {escape(u["filename"])}</h1>'
+            f'<p class="page-sub">Nothing is live until you publish.</p>'
+            f'<div class="file-meta"><strong class="num">{len(clean)} of {len(rows)} rows ready</strong></div>'
             f'{warn}{prev_html}{rej_html}{actions}')
-    return page("Review upload", body, m, s["csrf"])
+    return page("Review upload", body, m, s["csrf"], main_class="app narrow")
 
 
 async def publish_upload(request: Request):
@@ -468,6 +555,154 @@ async def publish_upload(request: Request):
     return _redirect(f"/dashboard?published={n}")
 
 
+# ---------------------------------------------------------------- shopper checkout (link from chat)
+
+TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{10,64}")
+
+
+def _product_name(ln) -> str:
+    name = ln["name"]
+    if ln["brand"] and ln["brand"].lower() not in name.lower():
+        name = f'{ln["brand"]} {name}'
+    return name
+
+
+def _product_meta(ln) -> str:
+    return ", ".join(x for x in (GENDER_LABEL.get(ln["gender"], ""), ln["color"],
+                                 f'size {ln["size"]}' if ln["size"] else "") if x)
+
+
+def _line_html(token: str, ln, editable: bool) -> str:
+    name, meta, q = _product_name(ln), _product_meta(ln), ln["qty"]
+    each = f'<span>{money(ln["price"], ln["currency"])} each</span>' if q > 1 else ""
+    badge = (f'<span class="badge"><span><span class="num">{ln["stock"]}</span> in stock</span></span>'
+             if ln["stock"] and not ln["problem"] else "<span></span>")
+    if editable:
+        at_max = ln["stock"] is not None and q >= ln["stock"]
+        control = (f'<form class="qty-form" method="post" action="/checkout/{token}/items">'
+                   f'<input type="hidden" name="offer_id" value="{escape(ln["offer_id"])}">'
+                   f'<div class="qty" role="group" aria-label="Quantity of {escape(name)}">'
+                   f'<button type="submit" name="qty" value="{q - 1}" aria-label="{"Remove" if q == 1 else "One fewer"}">&minus;</button>'
+                   f'<output class="num">{q}</output>'
+                   f'<button type="submit" name="qty" value="{q + 1}" aria-label="One more"{" disabled" if at_max else ""}>+</button>'
+                   f'</div><button class="btn btn-quiet btn-sm" type="submit" name="qty" value="0">Remove</button></form>')
+    else:
+        control = f'<span class="secondary">Qty {q}</span>'
+    problem = f'<p class="line-problem">{escape(ln["problem"])}</p>' if ln["problem"] else ""
+    return (f'<li class="line{" blocked" if ln["problem"] else ""}"><div><div class="line-name">{escape(name)}</div>'
+            f'<div class="line-meta">{escape(meta)}</div></div>'
+            f'<div class="line-price">{money(ln["line_total"], ln["currency"])}{each}</div>{problem}'
+            f'<div class="line-foot">{badge}{control}</div></li>')
+
+
+def _pass_html(o, arrive: bool) -> str:
+    items = "".join(
+        f'<li><span>{i["qty"]} × {escape(i["name"])}'
+        f'{" (" + escape(", ".join(x for x in (i["color"], "size " + i["size"] if i["size"] else "") if x)) + ")" if (i["color"] or i["size"]) else ""}'
+        f'</span><span>{money(i["line_total"], o["currency"])}</span></li>' for i in o["items"])
+    status = ' <span class="tag done">Picked up</span>' if o["status"] == "picked_up" else ""
+    return (f'<article class="pass{" arrive" if arrive else ""}" aria-labelledby="p-{escape(o["order_id"])}">'
+            f'<p class="pass-label">Pickup order{status}</p>'
+            f'<p class="pass-code" id="p-{escape(o["order_id"])}">{escape(o["order_id"])}</p>'
+            f'<p class="pass-store">{escape(o["store_name"])}</p><p class="pass-addr">{escape(o["address"])}</p>'
+            f'<ul class="pass-items">{items}</ul>'
+            f'<div class="pass-total"><span>Pay at pickup</span><span>{money(o["total"], o["currency"])}</span></div></article>')
+
+
+def _shop_page(title: str, body: str, status: int = 200) -> HTMLResponse:
+    return page(title, body, status=status, nav="", main_class="co", shopper=True)
+
+
+def _checkout_missing() -> HTMLResponse:
+    return _shop_page("Checkout not found", '<h1 class="page-title">Checkout not found</h1><p class="page-sub">Check '
+                      'that you opened the whole link from your chat, or ask the shopping assistant for a new one.</p>', 404)
+
+
+async def checkout_page(request: Request):
+    token = request.path_params["token"]
+    if not TOKEN_RE.fullmatch(token):
+        return _checkout_missing()
+    conn = db.connect()
+    cart = orders.get_cart(conn, token)
+    if cart is None:
+        return _checkout_missing()
+    q = request.query_params
+    error = q.get("error", "")[:300]
+
+    if cart["status"] == "completed":
+        placed = bool(q.get("placed"))
+        n = len(cart["orders"])
+        if placed:
+            title = "Order placed"
+            sub = ("Show the order number at the counter and pay when you pick up." if n == 1 else
+                   f"Your cart became {n} orders, one for each store. Show each number at its counter and pay there.")
+        else:
+            title = "You already placed this order"
+            sub = "Here are your pickup orders. Show the number at the counter and pay when you pick up."
+        dup = msg("ok", "This cart was already ordered, so no second order was placed.") if q.get("dup") else ""
+        body = (f'<h1 class="page-title">{title}</h1><p class="page-sub">{sub}</p>{dup}'
+                f'<div class="passes">{"".join(_pass_html(o, placed) for o in cart["orders"])}</div>'
+                f'<p class="footnote">Keep this page open, or come back to the same link anytime.</p>')
+        return _shop_page(title, body)
+
+    if cart["status"] == "expired":
+        return _shop_page("Checkout expired", '<h1 class="page-title">This checkout link expired</h1>'
+                          f'<p class="page-sub">Links last {orders.cart_minutes()} minutes so stock stays accurate. '
+                          'Nothing was ordered. Ask the shopping assistant for a new link.</p>', 410)
+
+    if not cart["item_count"]:
+        return _shop_page("Your cart is empty", f'<h1 class="page-title">Your cart is empty</h1>{msg("err", error)}'
+                          '<p class="page-sub">Ask the shopping assistant to add items, then open the link it sends.</p>')
+
+    groups = cart["stores"]
+    sections = "".join(
+        f'<section class="pickup" aria-labelledby="s-{i}"><div class="pickup-head"><div>'
+        f'<h2 id="s-{i}">Pick up at {escape(g["store_name"])}</h2><p class="addr">{escape(g["address"])}</p></div>'
+        f'<span class="num">{money(g["subtotal"], g["currency"])}</span></div>'
+        f'<ul class="lines">{"".join(_line_html(token, ln, True) for ln in g["lines"])}</ul></section>'
+        for i, g in enumerate(groups))
+    blocked = any(ln["problem"] for g in groups for ln in g["lines"])
+    warn = msg("warn", "Some items can't be ordered right now. Remove them or lower the quantity to continue.") if blocked else ""
+    n = cart["item_count"]
+    count = f'{n} item{"s" if n != 1 else ""}' + (f", {len(groups)} pickups" if len(groups) > 1 else "")
+    note = ("Each store gets its own order. " if len(groups) > 1 else "") + \
+        "You pay at the counter. No account or card needed."
+    summary = (f'<div class="co-summary"><div class="co-summary-inner"><div class="co-total"><span>Total, {count}</span>'
+               f'<strong>{money(cart["total"], cart["currency"])}</strong></div>'
+               f'<form method="post" action="/checkout/{token}/order" onsubmit="this.querySelector(\'button\').disabled=true">'
+               f'<button class="btn" type="submit"{"" if cart["can_order"] else " disabled"}>Place pickup order</button>'
+               f'</form></div><p class="pay-note">{note}</p></div>')
+    body = (f'<h1 class="page-title">Your pickup order</h1>'
+            f'<p class="page-sub" style="margin-bottom:0">Check your items, then place the order.</p>'
+            f'{msg("err", error)}{warn}{sections}{summary}')
+    return _shop_page("Checkout", body)
+
+
+async def checkout_items(request: Request):
+    token = request.path_params["token"]
+    if not TOKEN_RE.fullmatch(token):
+        return _checkout_missing()
+    f = await _form(request)
+    try:
+        qty = int(f.get("qty", ""))
+    except ValueError:
+        return _redirect(f"/checkout/{token}?error=" + quote("Choose a quantity."))
+    err = orders.set_qty(db.connect(), token, str(f.get("offer_id", "")), qty)
+    return _redirect(f"/checkout/{token}" + (f"?error={quote(err)}" if err else ""))
+
+
+async def checkout_order(request: Request):
+    token = request.path_params["token"]
+    if not TOKEN_RE.fullmatch(token):
+        return _checkout_missing()
+    res = orders.place_orders(db.connect(), token)
+    if res["ok"]:
+        return _redirect(f"/checkout/{token}?placed=1")
+    if res["duplicate"]:
+        return _redirect(f"/checkout/{token}?dup=1")
+    return _redirect(f"/checkout/{token}?error={quote(res['error'])}")
+
+
 def create_app() -> Starlette:
     return Starlette(routes=[
         Route("/login", login, methods=["GET", "POST"]),
@@ -478,6 +713,10 @@ def create_app() -> Starlette:
         Route("/upload", upload, methods=["POST"]),
         Route("/uploads/{id}", review),
         Route("/uploads/{id}/publish", publish_upload, methods=["POST"]),
+        Route("/orders/{order_id}/picked-up", picked_up, methods=["POST"]),
+        Route("/checkout/{token}", checkout_page),
+        Route("/checkout/{token}/items", checkout_items, methods=["POST"]),
+        Route("/checkout/{token}/order", checkout_order, methods=["POST"]),
         Route("/api/signup", api_signup, methods=["POST"]),
         Route("/api/session", api_session),
         Route("/api/schema", api_schema),

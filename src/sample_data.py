@@ -17,6 +17,13 @@ STORES = {
     "store_c": ("Cambridge Outfitters", "02139"),
     "store_d": ("Green Grocer", "02118"),
 }
+# Demo pickup addresses (made up). Merchants who sign up on the web portal use the address they enter.
+STORE_ADDRESSES = {
+    "store_a": "120 Huntington Ave, Boston, MA 02115",
+    "store_b": "310 Newbury St, Boston, MA 02116",
+    "store_c": "45 Mass Ave, Cambridge, MA 02139",
+    "store_d": "580 Tremont St, Boston, MA 02118",
+}
 
 
 # Sized/colored products:

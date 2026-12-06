@@ -8,6 +8,7 @@
   --in-stock: #30D158;
   --rule: #2C2C2E;
   --error: #FF6B63;
+  --warn: #FFD60A;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --nav-h: 56px;
 }
@@ -205,6 +206,95 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
 .done-wrap .phone { height: min(70vh, 560px); }
 .done-note { text-align: center; margin: 0 0 28px; }
 
+/* ---------- app pages: merchant dashboard (server-rendered by src/web.py) ---------- */
+.inline { display: inline; }
+.nav-store { color: var(--text-secondary); font-size: 15px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--text-secondary); cursor: pointer; }
+.link-btn:hover { color: var(--text); }
+.app { max-width: 1100px; margin: auto; padding: 56px 22px 0; }
+.app.narrow { max-width: 600px; }
+.page-title { font-size: clamp(32px, 5vw, 44px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 12px; }
+.page-sub { color: var(--text-secondary); margin-bottom: 36px; }
+.shelf-store { color: var(--text-secondary); font-size: 17px; }
+.shelf-line { font-size: clamp(44px, 7.5vw, 80px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; margin: 6px 0 16px; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.shelf-sub { color: var(--text-secondary); font-size: 21px; max-width: 40em; }
+.shelf-sub b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.block { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 28px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.block-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
+.block-head p { color: var(--text-secondary); font-size: 15px; }
+.empty { color: var(--text-secondary); font-size: 17px; padding: 8px 0; }
+.notice { padding: 14px 18px; border-radius: 14px; font-size: 16px; margin-top: 24px; }
+.notice.ok { background: rgba(48, 209, 88, 0.12); color: var(--in-stock); }
+.notice.warn { background: rgba(255, 214, 10, 0.10); color: var(--warn); }
+.notice.err { background: rgba(255, 107, 99, 0.12); color: var(--error); }
+.notice a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 980px; white-space: nowrap; }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tag.live { background: rgba(48, 209, 88, 0.16); color: var(--in-stock); }
+.tag.expired { background: rgba(255, 214, 10, 0.14); color: var(--warn); }
+.tag.waiting { background: rgba(41, 151, 255, 0.16); color: var(--accent); }
+.tag.done { background: var(--surface); color: var(--text-secondary); }
+td.wrap { white-space: normal; min-width: 14em; }
+.app td.r, .app th.r { padding-right: 28px; }
+td small, .cell-note { display: block; color: var(--text-secondary); font-size: 13px; }
+tr.dim td { color: var(--text-secondary); }
+label.dropzone { display: block; }
+.sr-only:focus-visible + .dropzone { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dropzone .btn { pointer-events: none; }
+.check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--text-secondary); margin-top: 20px; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+.check code { color: var(--text); font-family: inherit; }
+.footnote { color: var(--text-secondary); font-size: 14px; margin-top: 14px; }
+
+/* ---------- shopper checkout (reached from the chat link) ---------- */
+.co { max-width: 640px; margin: auto; padding: 48px 22px 0; }
+.pickup { margin-top: 44px; }
+.pickup-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--rule); padding-top: 20px; margin-bottom: 16px; }
+.pickup-head h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.pickup-head .addr { color: var(--text-secondary); font-size: 15px; margin-top: 2px; }
+.pickup-head .num { color: var(--text-secondary); font-size: 17px; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.line { background: var(--surface); border-radius: 18px; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+.line-name { font-weight: 600; font-size: 17px; line-height: 1.3; }
+.line-meta { color: var(--text-secondary); font-size: 15px; }
+.line-price { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.line-price span { display: block; color: var(--text-secondary); font-weight: 400; font-size: 13px; }
+.line-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.line-foot .badge { margin-top: 0; }
+.line-problem { grid-column: 1 / -1; color: var(--warn); font-size: 14px; margin-top: 6px; }
+.line.blocked .line-name, .line.blocked .line-price { color: var(--text-secondary); }
+.qty-form { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.qty { display: inline-flex; align-items: center; border: 1px solid #3A3A3C; border-radius: 980px; }
+.qty button { background: none; border: 0; color: var(--text); width: 40px; height: 38px; font: 400 20px/1 var(--font); cursor: pointer; border-radius: 980px; }
+.qty button:hover:not(:disabled) { background: var(--rule); }
+.qty button:disabled { color: #48484A; cursor: not-allowed; }
+.qty output { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; font-size: 16px; }
+.co-summary {
+  position: sticky; bottom: 0; margin-top: 40px; padding: 16px 0 20px; border-top: 1px solid var(--rule);
+  background: rgba(0, 0, 0, 0.82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.co-summary-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.co-total span { display: block; color: var(--text-secondary); font-size: 15px; }
+.co-total strong { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pay-note { color: var(--text-secondary); font-size: 14px; margin-top: 10px; }
+
+/* the pickup pass: the one bold moment. The order number is what the shopper shows at the counter. */
+.passes { display: grid; gap: 20px; margin-top: 32px; }
+.pass { background: var(--surface); border-radius: 28px; padding: 28px 26px 24px; }
+.pass-label { color: var(--text-secondary); font-size: 15px; }
+.pass-code { font-size: clamp(64px, 18vw, 112px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; margin: 8px 0 22px; font-variant-numeric: tabular-nums; }
+.pass-store { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.pass-addr { color: var(--text-secondary); font-size: 16px; }
+.pass-items { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid #3A3A3C; }
+.pass-items li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #3A3A3C; font-size: 15px; }
+.pass-items li span:last-child { font-variant-numeric: tabular-nums; }
+.pass-total { display: flex; justify-content: space-between; padding-top: 14px; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
+.pass.arrive { animation: pass-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pass.arrive:nth-child(2) { animation-delay: 0.12s; }
+.pass.arrive:nth-child(3) { animation-delay: 0.24s; }
+@keyframes pass-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+
 /* ---------- small screens ---------- */
 @media (max-width: 700px) {
   body { font-size: 17px; }
@@ -229,6 +319,10 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   .about-head { padding-top: 72px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .dropzone { padding: 40px 16px; }
+  .app, .co { padding-top: 36px; }
+  .block { margin-top: 56px; }
+  .shelf-sub { font-size: 18px; }
+  .pass { padding: 24px 20px 20px; border-radius: 24px; }
 }
 
 /* ---------- reduced motion: no sticky sequence, final chat state shown ---------- */
@@ -240,6 +334,7 @@ td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; padding-righ
   .phone, .store-card, .msg-ai, .msg-user, .sold-note { transform: none !important; }
   .panel { transition: none; }
   .badge.tick { animation: none; }
+  .pass.arrive { animation: none; }
 }
 [hidden] { display: none !important; }
 .problems .hint { margin: 0 0 14px; }

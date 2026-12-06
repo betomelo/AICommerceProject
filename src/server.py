@@ -1,22 +1,19 @@
 """FastMCP server. Run: python -m src.server (stdio).
 
 Plan modules -> code: Validate (validate.py) · Publish (publish.py) · Sync Stock (freshness.py +
-update_stock) · Search (search_products) · Checkout (place_order). Parse and Answer are done by the
+update_stock) · Search (search_products) · Checkout (create_checkout -> web checkout page, orders.py). Parse and Answer are done by the
 chat client's LLM, steered by INSTRUCTIONS below and by the structured replies of each tool.
 """
-import uuid
 from datetime import datetime, timezone
 
 from mcp.server.fastmcp import FastMCP
 
-from . import db
+from . import db, orders
 from .attrs import GENDER_ALIASES, GENDER_LABEL, normalize_gender, norm_word, raw_tokens, size_key, tokens
 from .geo import miles_between, resolve_location, zip_coords
 from .freshness import cutoff, freshness_minutes, is_fresh, normalize_ts, utcnow
 from .publish import publish
 from .validate import log_validation, read_csv, validate_rows
-
-FEE_RATE = 0.05
 
 INSTRUCTIONS = """\
 You help shoppers find products at local independent stores and order them.
@@ -30,8 +27,13 @@ You help shoppers find products at local independent stores and order them.
 - R-CLAR-01: if a tool returns needs_clarification, ask its clarifying_question and wait. Never invent results.
 - R-UX-01: every answer is one short, plain reply naming the store, price and stock status.
   Use the tool's `answer` text.
-- R-DUP-01: when ordering, generate one idempotency_key per purchase attempt and reuse it on retries.
-  If place_order reports a duplicate, say the order was blocked as a duplicate and give the original order id.
+- Checkout happens on the Onshelf website, never in chat. When the shopper wants to buy, call
+  create_checkout with every item they want (offer_id + qty; items may come from different stores) and
+  share `checkout_url` as a clickable link. To add more items before they order, call add_to_checkout
+  with the same checkout_id. Orders are for in-store pickup; payment is at the counter.
+- Never say an order is placed until get_checkout_status reports status completed; then give the order
+  id(s) and pickup store(s). R-DUP-01: a checkout can only be ordered once; reopening the link shows the
+  original order, never a second one.
 - R-PRIV-01: never ask for or store personal identifiers.
 """
 
@@ -281,59 +283,82 @@ def update_stock(store_id: str, sku: str, stock: int, size: str | None = None) -
     return {"ok": True, "store_id": store_id, "sku": sku, "stock": stock, "offers_updated": updated}
 
 
-def _order_view(o) -> dict:
-    return {"order_id": o["order_id"], "offer_id": o["offer_id"], "qty": o["qty"],
-            "total": o["total"], "fee": o["fee"], "status": o["status"]}
+def _cart_view(cart: dict) -> dict:
+    items = [{"offer_id": ln["offer_id"], "store_name": g["store_name"], "item": _label(ln), "qty": ln["qty"],
+              "price": ln["price"], "line_total": ln["line_total"], "problem": ln["problem"]}
+             for g in cart["stores"] for ln in g["lines"]]
+    view = {"checkout_id": cart["token"], "checkout_url": orders.checkout_url(cart["token"]),
+            "status": cart["status"], "expires_at": cart["expires_at"], "items": items,
+            "item_count": cart["item_count"], "total": cart["total"],
+            "pickup_stores": [{"store_name": g["store_name"], "address": g["address"]} for g in cart["stores"]]}
+    if cart["orders"]:
+        view["orders"] = [{"order_id": o["order_id"], "store_name": o["store_name"], "address": o["address"],
+                           "total": o["total"], "status": o["status"],
+                           "items": [{"name": i["name"], "size": i["size"], "qty": i["qty"]} for i in o["items"]]}
+                          for o in cart["orders"]]
+    return view
+
+
+def _cart_answer(cart: dict) -> str:
+    n, stores = cart["item_count"], len(cart["stores"])
+    where = cart["stores"][0]["store_name"] if stores == 1 else f"{stores} stores"
+    return (f"Your cart has {n} item{'s' if n != 1 else ''} from {where} "
+            f"({orders.money(cart['total'], cart['currency'])}). Review it and place your pickup order here: "
+            f"{orders.checkout_url(cart['token'])}")
+
+
+def _cart_errors(errors: list[dict]) -> dict:
+    detail = "; ".join(f"{e['offer_id']}: {e['error']}" if e["offer_id"] else e["error"] for e in errors)
+    return {"ok": False, "errors": errors, "error": f"Could not build the checkout: {detail}"}
 
 
 @mcp.tool()
-def place_order(offer_id: str, qty: int, idempotency_key: str) -> dict:
-    """Place a simulated order. Reusing an idempotency_key is blocked as a duplicate (nothing re-charged)
-    and the original order is returned."""
-    if qty < 1:
-        return {"ok": False, "error": "qty must be >= 1"}
-    if not idempotency_key.strip():
-        return {"ok": False, "error": "idempotency_key is required"}
+def create_checkout(items: list[dict]) -> dict:
+    """Start a checkout for the shopper and get a link to the Onshelf checkout page.
+
+    items: [{"offer_id": "store_a:SH100-BLU:8", "qty": 1}, ...] using offer_ids from search_products.
+    Items may come from several stores; each store becomes its own in-store pickup order. Every item must
+    be fresh and in stock, otherwise nothing is created and `errors` says which item failed and why.
+    The shopper places the order on the website; nothing is ordered by this call.
+    """
     conn = db.connect()
-    conn.execute("BEGIN IMMEDIATE")  # one write transaction: check + decrement + insert
-    try:
-        existing = conn.execute("SELECT * FROM orders WHERE idempotency_key = ?",
-                                (idempotency_key,)).fetchone()
-        if existing:
-            conn.execute("ROLLBACK")
-            return {"ok": False, "duplicate": True, "order_id": existing["order_id"],
-                    "error": f"Duplicate order blocked: already placed as {existing['order_id']}. "
-                             "Nothing was charged again.",
-                    "original_order": _order_view(existing)}
-        offer = conn.execute("SELECT * FROM offers WHERE offer_id = ?", (offer_id,)).fetchone()
-        error = None
-        if offer is None:
-            error = "offer not found"
-        elif not is_fresh(offer["updated_at"]):
-            error = "offer is expired (stale data)"
-        elif offer["stock"] <= 0:
-            error = "out of stock"
-        elif qty > offer["stock"]:
-            error = f"only {offer['stock']} in stock"
-        if error:
-            conn.execute("ROLLBACK")
-            return {"ok": False, "error": error}
-        total = round(offer["price"] * qty, 2)
-        n = conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0] + 1
-        order_id = f"ORD-{n:03d}"
-        conn.execute("UPDATE offers SET stock = stock - ? WHERE offer_id = ?", (qty, offer_id))
-        conn.execute(
-            "INSERT INTO orders (order_id, offer_id, qty, total, fee, idempotency_key, status, created_at)"
-            " VALUES (?,?,?,?,?,?,?,?)",
-            (order_id, offer_id, qty, total, round(total * FEE_RATE, 2), idempotency_key,
-             "confirmed", datetime.now(timezone.utc).isoformat(timespec="seconds")))
-        conn.execute("COMMIT")
-    except Exception:
-        conn.execute("ROLLBACK")
-        raise
-    order = conn.execute("SELECT * FROM orders WHERE order_id = ?", (order_id,)).fetchone()
-    return {"ok": True, "duplicate": False, **_order_view(order),
-            "message": "Order confirmed (payment simulated)."}
+    token, errors = orders.create_cart(conn, items)
+    if errors:
+        return _cart_errors(errors)
+    cart = orders.get_cart(conn, token)
+    return {"ok": True, **_cart_view(cart), "answer": _cart_answer(cart)}
+
+
+@mcp.tool()
+def add_to_checkout(checkout_id: str, items: list[dict]) -> dict:
+    """Add items to an open checkout (same shape as create_checkout; quantities add up).
+    Use this when the shopper wants more items before ordering, and share the same link again."""
+    conn = db.connect()
+    errors = orders.add_items(conn, checkout_id, items)
+    if errors:
+        return _cart_errors(errors)
+    cart = orders.get_cart(conn, checkout_id)
+    return {"ok": True, **_cart_view(cart), "answer": _cart_answer(cart)}
+
+
+@mcp.tool()
+def get_checkout_status(checkout_id: str) -> dict:
+    """Whether the shopper has placed the order: status open | completed | expired.
+    When completed, `orders` lists each pickup order id, store and address."""
+    conn = db.connect()
+    cart = orders.get_cart(conn, checkout_id)
+    if cart is None:
+        return {"ok": False, "error": "checkout not found"}
+    view = _cart_view(cart)
+    if cart["status"] == "completed":
+        answer = "Order placed. " + " ".join(
+            f"{o['order_id']}: pick up at {o['store_name']}, {o['address']}, pay "
+            f"{orders.money(o['total'], o['currency'])} at the counter." for o in cart["orders"])
+    elif cart["status"] == "expired":
+        answer = "That checkout link expired before an order was placed. I can start a new one."
+    else:
+        answer = "The order hasn't been placed yet. " + _cart_answer(cart)
+    return {"ok": True, **view, "answer": answer}
 
 
 def main() -> None:

@@ -80,7 +80,31 @@ Built with the frontend-design skill, in `site/` (plain HTML/CSS/vanilla JS, no 
 - Decisions: black text on the blue (white fails contrast); address must include a zip (needed for distance search); added an error red token.
 - Not done: email verification, password reset, HTTPS/secure cookies, restyling the old login/dashboard pages. The "0.4 mi" in the hero is demo copy.
 
-## 9. Git history (pushed to GitHub, `main`)
+## 9. Dashboard restyle and web checkout (Dec 6)
+Decisions (from the plan review): restyle the existing server-rendered pages rather than rebuild them in JS; **all orders go
+through the website** (`place_order` removed from chat); in-store pickup with **no personal details** for now (may revisit);
+orders shown on the merchant dashboard; **multi-item cart**.
+- **Look and feel:** `src/web.py` dropped its own teal CSS and now uses `site/styles.css`, the Onshelf header and footer.
+  Login, signup, dashboard, upload review and error pages restyled. Dashboard headline is a sentence ("37 items on the
+  shelf") instead of stat tiles; drag-and-drop upload box (`site/js/dashboard.js`, works without JS). New amber `--warn` token.
+- **Checkout:** new `src/orders.py` holds the cart and order rules for both chat and web. MCP tools `create_checkout`,
+  `add_to_checkout`, `get_checkout_status` replace `place_order`. Shoppers open `/checkout/<token>`, adjust quantities,
+  and place the order; a cart spanning stores becomes one order per store (each is a pickup). The confirmation is a
+  "pickup pass" with a large order number. Payment is at the counter.
+- **Schema:** new `carts`, `cart_items`, `order_items`; `orders` is now per store per cart (`cart_token`, `store_id`,
+  `currency`, `picked_up_at`). An old single-item `orders` table is renamed to `orders_legacy` automatically.
+- **Dashboard orders:** list with items, total, 5% fee, status; **Mark picked up** (CSRF-protected, own store only).
+- Demo store pickup addresses live in `sample_data.STORE_ADDRESSES` (made up).
+- Also fixed: catalog showed "Live" for sold-out items (now "Sold out").
+- New env vars: `ONSHELF_BASE_URL` (where links point), `CART_MINUTES` (link lifetime, default 120).
+- Tests: 90 (new `tests/test_checkout.py`; old `place_order` tests rewritten for carts).
+- Demo now needs **both** `python -m src.server` (via Claude Desktop) and `python -m src.web` running.
+- Demo setup tested end to end on Dec 6: Claude Desktop config `env` now has `FRESHNESS_MINUTES=1440` and
+  `ONSHELF_BASE_URL=http://127.0.0.1:8000`; run the web server with the same `FRESHNESS_MINUTES` so chat and checkout agree
+  on what's fresh. A demo merchant login tied to `store_b` (Back Bay Sports) was added by hand so chat orders show on a
+  dashboard (`reset` wipes it). Gotcha: an old `src.web` process from Dec 4 was still holding port 8000 with stale code.
+
+## 10. Git history (pushed to GitHub, `main`)
 | Commit | Summary |
 |---|---|
 | `41968b7` | Prototype 1: MCP server |
@@ -89,20 +113,22 @@ Built with the frontend-design skill, in `site/` (plain HTML/CSS/vanilla JS, no 
 | `89b1c6e` | Empty-catalog replies, sneaker synonyms, kids sizes |
 | `a6c7ba6` | Merchant web portal for catalog upload |
 | `ba7b46d` | Onshelf marketing site and onboarding flow |
+| `206f1dc` | Session log update |
+| (this push) | Dashboard restyle, web checkout with multi-item carts, dashboard orders |
 
 - GitHub blocked the first push because of the private-email setting. Fixed by using the GitHub noreply address for this repo.
 - A pull showed no new teammate commits yet (as of the last check).
 
-## 10. Known limitations
-- Payments are simulated; no Shopify connector (CSV only). Merchant auth exists but is basic (no email verification or reset).
+## 11. Known limitations
+- Payments are not taken (pay at pickup); no Shopify connector (CSV only). Checkout links work for anyone who has the link (no shopper accounts). Merchant auth exists but is basic (no email verification or reset).
 - ISO 4217 check uses a hardcoded list of ~24 currencies.
 - Location only works for the Greater Boston table in `geo.py`.
 - Unspecified searches (e.g. "running shoes") list kids sizes alongside adult sizes in the size question.
 - Offers expire after an hour by default; set `FRESHNESS_MINUTES` to `1440` in the Claude Desktop config for long demos.
 
-## 11. Demo-day checklist
+## 12. Demo-day checklist
 1. `python -m src.reset` (or `--load` to skip uploads).
-2. Fully quit and reopen Claude Desktop (Cmd+Q).
+2. Start `python -m src.web` (checkout links and the merchant dashboard need it). Fully quit and reopen Claude Desktop (Cmd+Q).
 3. Confirm `retail-availability` appears in the tools menu (Settings → Developer shows errors).
 4. Follow the 10-step demo script in `README.md`.
 5. For the merchant side, run `python -m src.web` and upload `data/true_value_hardware.csv` at `/get-started.html`.

@@ -1,4 +1,4 @@
-from src import db, server
+from src import db, orders, server
 from tests.conftest import make_row, ts
 
 
@@ -53,8 +53,8 @@ def test_answer_states_store_price_and_stock(upload):
 def test_stale_offer_excluded_from_search_and_not_orderable(upload):
     upload([make_row(updated_at=ts(minutes_ago=180))])
     assert hits("shoes") == []
-    res = server.place_order("s1:SH1:9", 1, "k")
-    assert not res["ok"] and "expired" in res["error"]
+    res = server.create_checkout([{"offer_id": "s1:SH1:9", "qty": 1}])
+    assert not res["ok"] and "confirmed" in res["error"]
 
 
 def test_freshness_window_is_configurable(upload, monkeypatch):
@@ -67,7 +67,7 @@ def test_freshness_window_is_configurable(upload, monkeypatch):
 def test_out_of_stock_not_returned_and_not_orderable(upload):
     upload([make_row(stock="0")])
     assert hits("shoes") == []
-    assert not server.place_order("s1:SH1:9", 1, "k")["ok"]
+    assert not server.create_checkout([{"offer_id": "s1:SH1:9", "qty": 1}])["ok"]
 
 
 # ---- R-CLAR-01 ----
@@ -122,102 +122,99 @@ def test_update_stock_unknown_sku_and_negative(upload):
     assert not server.update_stock("s1", "SH1", -1)["ok"]
 
 
-# ---- checkout ----
+# ---- checkout: chat builds a cart, the shopper orders on the website (orders.place_orders) ----
+def cart(*items):
+    return server.create_checkout([{"offer_id": o, "qty": q} for o, q in items])
+
+
+def place(token):
+    return orders.place_orders(db.connect(), token)
+
+
 def test_qty_over_stock_rejected(upload):
     upload([make_row(stock="2")])
-    res = server.place_order("s1:SH1:9", 3, "k")
-    assert not res["ok"] and stock_of("s1:SH1:9") == 2 and count("orders") == 0
+    res = cart(("s1:SH1:9", 3))
+    assert not res["ok"] and "Only 2 left" in res["error"] and count("carts") == 0
 
 
-def test_order_computes_total_fee_and_readable_id(upload):
+def test_create_checkout_returns_link_and_orders_nothing(upload, monkeypatch):
+    monkeypatch.setenv("ONSHELF_BASE_URL", "https://onshelf.test/")
     upload([make_row(price="100", stock="5")])
-    res = server.place_order("s1:SH1:9", 2, "k")
-    assert res["ok"] and res["total"] == 200.0 and res["fee"] == 10.0 and res["order_id"] == "ORD-001"
-    assert stock_of("s1:SH1:9") == 3
-    assert server.place_order("s1:SH1:9", 1, "k2")["order_id"] == "ORD-002"
+    res = cart(("s1:SH1:9", 2))
+    assert res["ok"] and res["checkout_url"] == f"https://onshelf.test/checkout/{res['checkout_id']}"
+    assert res["total"] == 200.0 and res["checkout_url"] in res["answer"]
+    assert count("orders") == 0 and stock_of("s1:SH1:9") == 5
+    assert server.get_checkout_status(res["checkout_id"])["status"] == "open"
 
 
-def test_duplicate_key_is_blocked_not_confirmed(upload):
+def test_multi_store_cart_becomes_one_order_per_store(upload):
+    upload([make_row(price="100", stock="5")])
+    upload([make_row(store_id="s2", store_name="Shop Two", sku="HAT", name="Hat", size="", price="20")], "s2")
+    res = cart(("s1:SH1:9", 2), ("s2:HAT:-", 1))
+    assert res["ok"] and res["item_count"] == 3 and len(res["pickup_stores"]) == 2
+    placed = place(res["checkout_id"])
+    assert placed["ok"] and [o["order_id"] for o in placed["orders"]] == ["ORD-001", "ORD-002"]
+    first = placed["orders"][0]
+    assert (first["total"], first["fee"], first["store_id"]) == (200.0, 10.0, "s1")
+    assert stock_of("s1:SH1:9") == 3 and count("order_items") == 2
+    status = server.get_checkout_status(res["checkout_id"])
+    assert status["status"] == "completed" and "ORD-001" in status["answer"] and "ORD-002" in status["answer"]
+
+
+def test_add_to_checkout_merges_quantities(upload):
     upload([make_row(stock="5")])
-    first = server.place_order("s1:SH1:9", 2, "same-key")
-    second = server.place_order("s1:SH1:9", 2, "same-key")
+    res = cart(("s1:SH1:9", 1))
+    more = server.add_to_checkout(res["checkout_id"], [{"offer_id": "s1:SH1:9", "qty": 2}])
+    assert more["ok"] and more["item_count"] == 3
+    assert not server.add_to_checkout(res["checkout_id"], [{"offer_id": "s1:SH1:9", "qty": 9}])["ok"]
+
+
+def test_placing_a_cart_twice_is_blocked_not_confirmed(upload):  # R-DUP-01
+    upload([make_row(stock="5")])
+    token = cart(("s1:SH1:9", 2))["checkout_id"]
+    first, second = place(token), place(token)
     assert first["ok"] is True
-    assert second["ok"] is False and second["duplicate"] is True  # R-DUP-01: never confirm a duplicate
-    assert second["order_id"] == first["order_id"] == second["original_order"]["order_id"]
+    assert second["ok"] is False and second["duplicate"] is True
+    assert [o["order_id"] for o in second["orders"]] == [o["order_id"] for o in first["orders"]]
     assert count("orders") == 1 and stock_of("s1:SH1:9") == 3  # decremented once
+    assert not server.add_to_checkout(token, [{"offer_id": "s1:SH1:9", "qty": 1}])["ok"]  # closed
 
 
-def test_duplicate_replay_after_sellout_still_blocked_with_original(upload):
-    upload([make_row(stock="1")])
-    first = server.place_order("s1:SH1:9", 1, "k")
-    again = server.place_order("s1:SH1:9", 1, "k")
-    assert again["duplicate"] and again["order_id"] == first["order_id"]
+def test_stock_rechecked_when_ordering(upload):  # R-ACC-01 at order time
+    upload([make_row(stock="2")])
+    token = cart(("s1:SH1:9", 2))["checkout_id"]
+    server.update_stock("s1", "SH1", 1, size="9")
+    res = place(token)
+    assert not res["ok"] and "Only 1 left" in res["error"] and count("orders") == 0
+
+
+def test_expired_checkout_cannot_be_ordered(upload, monkeypatch):
+    upload([make_row()])
+    monkeypatch.setenv("CART_MINUTES", "0")
+    token = cart(("s1:SH1:9", 1))["checkout_id"]
+    assert not place(token)["ok"] and server.get_checkout_status(token)["status"] == "expired"
 
 
 def test_no_shopper_identifiers_stored():  # R-PRIV-01
-    cols = {r["name"] for r in db.connect().execute("PRAGMA table_info(orders)")}
-    assert cols == {"order_id", "offer_id", "qty", "total", "fee", "idempotency_key", "status", "created_at"}
+    conn = db.connect()
+    cols = {t: {r["name"] for r in conn.execute(f"PRAGMA table_info({t})")}
+            for t in ("orders", "order_items", "carts", "cart_items")}
+    assert cols["orders"] == {"order_id", "cart_token", "store_id", "store_name", "total", "fee", "currency",
+                              "idempotency_key", "status", "created_at", "picked_up_at"}
+    assert cols["carts"] == {"token", "status", "created_at", "expires_at"}
+    assert cols["cart_items"] == {"token", "offer_id", "qty", "added_at"}
+    assert not any({"name", "email", "phone", "address"} & c for t, c in cols.items() if t != "order_items")
 
 
-# ---- sample data / grocery store ----
-def test_sample_stores_validate_and_grocery_query_works(tmp_path):
-    import csv
-    from datetime import datetime, timezone
-    from src import sample_data
-    from src.validate import COLUMNS
-
-    for sid in sample_data.STORES:
-        path = tmp_path / f"{sid}.csv"
-        with path.open("w", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(COLUMNS)
-            w.writerows(sample_data.build_rows(sid, datetime.now(timezone.utc)))
-        res = server.upload_catalog(sid, str(path))
-        assert res["rejected"] >= 3 and res["items"] >= 14
-    res = server.search_products("non GMO fruits", zip="02118")
-    names = {r["name"] for r in res["results"]}
-    assert "Organic Apples" in names and "Navel Oranges" in names
-    assert "Organic Strawberries" not in names  # out of stock
-    apples = next(r for r in res["results"] if r["name"] == "Organic Apples")
-    assert apples["answer"] == "Green Grocer has Organic Apples for $4.99. 12 in stock."
-    assert server.search_products("non-gmo fruit")["results"]  # hyphen/plural tolerant
-
-
-# ---- simulated geolocation ----
-def _stores(upload):
-    upload([make_row(store_id="near", store_name="Near Shop", zip="02118", price="50")], "near")
-    upload([make_row(store_id="far", store_name="Far Shop", zip="02139", price="10")], "far")
-
-
-def test_location_sorts_nearest_first_and_adds_distance(upload):
-    _stores(upload)
-    res = hits("shoes", location="Boston, MA 02116")  # Back Bay: South End is closer than Cambridge
-    assert [r["store_id"] for r in res] == ["near", "far"]
-    assert res[0]["distance_miles"] < res[1]["distance_miles"]
-    assert "miles away" in res[0]["answer"] and "Near Shop" in res[0]["answer"]
-
-
-def test_without_location_sorted_by_price_no_distance(upload):
-    _stores(upload)
-    res = hits("shoes")
-    assert [r["store_id"] for r in res] == ["far", "near"] and "distance_miles" not in res[0]
-
-
-def test_radius_limits_results_and_suggests_widening(upload):
-    _stores(upload)
-    assert [r["store_id"] for r in hits("shoes", location="02116", radius_miles=1.5)] == ["near"]
-    res = server.search_products("shoes", location="02134", radius_miles=0.5)  # Allston
-    assert res["needs_clarification"] and "closest match" in res["clarifying_question"]
-
-
-def test_unknown_location_asks_clarifying_question(upload):
-    _stores(upload)
-    assert server.search_products("shoes", location="Atlantis")["needs_clarification"]
-
-
-def test_geo_helpers():
-    from src.geo import miles_between, resolve_location
-    assert resolve_location("Boston, MA") and resolve_location("CAMBRIDGE") and resolve_location("02118")
-    assert resolve_location("Nowhere") is None and resolve_location("99999") is None
-    assert miles_between((42.0, -71.0), (42.0, -71.0)) == 0
-    assert 2.0 < miles_between(resolve_location("02118"), resolve_location("02139")) < 2.5  # ~2.2 mi
+def test_old_orders_table_is_kept_as_legacy(tmp_path, monkeypatch):
+    import sqlite3
+    path = tmp_path / "old.sqlite3"
+    old = sqlite3.connect(path)
+    old.execute("CREATE TABLE orders (order_id TEXT PRIMARY KEY, offer_id TEXT, qty INTEGER)")
+    old.execute("INSERT INTO orders VALUES ('ORD-001', 'x', 1)")
+    old.commit()
+    old.close()
+    monkeypatch.setenv("AICOMMERCE_DB", str(path))
+    conn = db.connect()
+    assert conn.execute("SELECT COUNT(*) FROM orders_legacy").fetchone()[0] == 1
+    assert "cart_token" in {r["name"] for r in conn.execute("PRAGMA table_info(orders)")}

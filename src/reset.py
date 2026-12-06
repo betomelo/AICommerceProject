@@ -1,6 +1,6 @@
 """Reset demo state: python -m src.reset [--load]
 
-Deletes the SQLite database (offers, orders, validation log) and regenerates the sample CSVs with
+Deletes the SQLite database (offers, carts, orders, merchants, validation log) and regenerates the sample CSVs with
 fresh timestamps. With --load it also publishes all four stores so you can skip the upload step.
 """
 import os
