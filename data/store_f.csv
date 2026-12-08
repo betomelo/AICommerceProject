@@ -1,0 +1,38 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_f,Hearth & Home Goods,02134,HK100-BLK,Nonstick Frying Pan,8 in,29.99,USD,6,2026-12-08T04:32:41+00:00,cookware,"nonstick,dishwasher-safe",black,,Hearthline
+store_f,Hearth & Home Goods,02134,HK100-BLK,Nonstick Frying Pan,10 in,29.99,USD,8,2026-12-08T04:32:41+00:00,cookware,"nonstick,dishwasher-safe",black,,Hearthline
+store_f,Hearth & Home Goods,02134,HK100-BLK,Nonstick Frying Pan,12 in,29.99,USD,4,2026-12-08T04:32:41+00:00,cookware,"nonstick,dishwasher-safe",black,,Hearthline
+store_f,Hearth & Home Goods,02134,HK110-BLK,Cast Iron Skillet 12 in,,39.99,USD,7,2026-12-08T04:32:41+00:00,cookware,pre-seasoned,black,,Hearthline
+store_f,Hearth & Home Goods,02134,HK120-SLV,Stainless Steel Pot Set 5-Piece,,119.0,USD,3,2026-12-08T04:32:41+00:00,cookware,"dishwasher-safe,induction",silver,,Hearthline
+store_f,Hearth & Home Goods,02134,HK130-SLV,Chef's Knife 8 in,,49.0,USD,5,2026-12-08T04:32:41+00:00,kitchen-tools,stainless-steel,silver,,Hearthline
+store_f,Hearth & Home Goods,02134,HK140-BRN,Bamboo Cutting Board,,22.0,USD,10,2026-12-08T04:32:41+00:00,kitchen-tools,bamboo,brown,,Hearthline
+store_f,Hearth & Home Goods,02134,HK200-BLK,12-Cup Coffee Maker,,59.99,USD,6,2026-12-08T04:32:41+00:00,small-appliances,programmable,black,,Hearthline
+store_f,Hearth & Home Goods,02134,HK210-SLV,Electric Kettle,,34.99,USD,9,2026-12-08T04:32:41+00:00,small-appliances,auto-shutoff,silver,,Hearthline
+store_f,Hearth & Home Goods,02134,HK220-RED,Countertop Blender,,79.0,USD,0,2026-12-08T04:32:41+00:00,small-appliances,,red,,Hearthline
+store_f,Hearth & Home Goods,02134,HK230-BLK,Air Fryer 5 qt,,89.99,USD,4,2026-12-08T04:32:41+00:00,small-appliances,dishwasher-safe,black,,Hearthline
+store_f,Hearth & Home Goods,02134,HK240-WHT,2-Slice Toaster,,29.99,USD,8,2026-12-08T04:32:41+00:00,small-appliances,,white,,Hearthline
+store_f,Hearth & Home Goods,02134,HK300-WHT,Cotton Sheet Set,Twin,69.0,USD,4,2026-12-08T04:32:41+00:00,bedding,"organic,cotton",white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK300-WHT,Cotton Sheet Set,Full,69.0,USD,5,2026-12-08T04:32:41+00:00,bedding,"organic,cotton",white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK300-WHT,Cotton Sheet Set,Queen,69.0,USD,7,2026-12-08T04:32:41+00:00,bedding,"organic,cotton",white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK300-WHT,Cotton Sheet Set,King,69.0,USD,2,2026-12-08T04:32:41+00:00,bedding,"organic,cotton",white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK300-GRY,Cotton Sheet Set,Queen,69.0,USD,5,2026-12-08T04:32:41+00:00,bedding,"organic,cotton",gray,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK300-GRY,Cotton Sheet Set,King,69.0,USD,0,2026-12-08T04:32:41+00:00,bedding,"organic,cotton",gray,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK310-WHT,Down Alternative Comforter,Full/Queen,89.0,USD,4,2026-12-08T04:32:41+00:00,bedding,hypoallergenic,white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK310-WHT,Down Alternative Comforter,King,89.0,USD,3,2026-12-08T04:32:41+00:00,bedding,hypoallergenic,white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK320-WHT,Memory Foam Pillow,Standard,39.0,USD,10,2026-12-08T04:32:41+00:00,bedding,hypoallergenic,white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK320-WHT,Memory Foam Pillow,King,39.0,USD,6,2026-12-08T04:32:41+00:00,bedding,hypoallergenic,white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK400-BLU,Bath Towel Set 6-Piece,,45.0,USD,7,2026-12-08T04:32:41+00:00,bath,"cotton,quick-dry",blue,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK410-WHT,Shower Curtain,,19.99,USD,9,2026-12-08T04:32:41+00:00,bath,water-resistant,white,,Cozyknit
+store_f,Hearth & Home Goods,02134,HK500-GRY,Fabric Storage Bins 3-Pack,,24.99,USD,12,2026-12-08T04:32:41+00:00,storage,collapsible,gray,,Nestwell
+store_f,Hearth & Home Goods,02134,HK510-CLR,Food Storage Containers 10-Pack,,27.99,USD,15,2026-12-08T04:32:41+00:00,storage,"bpa-free,dishwasher-safe",clear,,Nestwell
+store_f,Hearth & Home Goods,02134,HK600,All-Purpose Cleaner,,4.99,USD,30,2026-12-08T04:32:41+00:00,cleaning,"plant-based,eco-friendly",,,Kleenly
+store_f,Hearth & Home Goods,02134,HK610,Dish Soap,,3.49,USD,25,2026-12-08T04:32:41+00:00,cleaning,plant-based,,,Kleenly
+store_f,Hearth & Home Goods,02134,HK620,Laundry Detergent,64 loads,14.99,USD,10,2026-12-08T04:32:41+00:00,cleaning,"free-and-clear,hypoallergenic",,,Kleenly
+store_f,Hearth & Home Goods,02134,HK620,Laundry Detergent,128 loads,14.99,USD,6,2026-12-08T04:32:41+00:00,cleaning,"free-and-clear,hypoallergenic",,,Kleenly
+store_f,Hearth & Home Goods,02134,HK630,Paper Towels 6-Roll,,9.99,USD,20,2026-12-08T04:32:41+00:00,cleaning,,,,Kleenly
+store_f,Hearth & Home Goods,02134,HK700-WHT,Soy Scented Candle,,18.0,USD,14,2026-12-08T04:32:41+00:00,decor,soy,white,,Nestwell
+store_f,Hearth & Home Goods,02134,HK710-GRN,Fleece Throw Blanket,,34.0,USD,8,2026-12-08T04:32:41+00:00,decor,fleece,green,,Cozyknit
+store_f,Hearth & Home Goods,02134,BAD-F1,Mispriced Nonstick Frying Pan,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_f,Hearth & Home Goods,02134,BAD-F2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_f,Hearth & Home Goods,02134,BAD-F3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_f,Hearth & Home Goods,02134,OLD-F4,Old Listing Nonstick Frying Pan,,15.0,USD,3,2026-12-05T04:37:41+00:00,cookware,"nonstick,dishwasher-safe",black,,Hearthline

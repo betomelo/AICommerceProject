@@ -1,0 +1,32 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_i,Paws & Pantry Pet Supply,02144,PT100,Grain-Free Dog Food,5 lb,54.99,USD,8,2026-12-08T04:32:41+00:00,dog-food,"grain-free,high-protein",,,Wagwell
+store_i,Paws & Pantry Pet Supply,02144,PT100,Grain-Free Dog Food,15 lb,54.99,USD,6,2026-12-08T04:32:41+00:00,dog-food,"grain-free,high-protein",,,Wagwell
+store_i,Paws & Pantry Pet Supply,02144,PT100,Grain-Free Dog Food,30 lb,54.99,USD,3,2026-12-08T04:32:41+00:00,dog-food,"grain-free,high-protein",,,Wagwell
+store_i,Paws & Pantry Pet Supply,02144,PT110,Puppy Food Chicken Recipe,5 lb,39.99,USD,6,2026-12-08T04:32:41+00:00,dog-food,,,,Wagwell
+store_i,Paws & Pantry Pet Supply,02144,PT110,Puppy Food Chicken Recipe,15 lb,39.99,USD,0,2026-12-08T04:32:41+00:00,dog-food,,,,Wagwell
+store_i,Paws & Pantry Pet Supply,02144,PT120,Natural Dog Treats,,8.99,USD,20,2026-12-08T04:32:41+00:00,dog-treats,natural,,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT130,Dog Dental Chews,Small,14.99,USD,8,2026-12-08T04:32:41+00:00,dog-treats,,,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT130,Dog Dental Chews,Large,14.99,USD,6,2026-12-08T04:32:41+00:00,dog-treats,,,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT140-RED,Dog Leash 6 ft,,19.99,USD,10,2026-12-08T04:32:41+00:00,dog-supplies,reflective,red,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT150-BLU,No-Pull Dog Harness,S,29.99,USD,4,2026-12-08T04:32:41+00:00,dog-supplies,"no-pull,reflective",blue,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT150-BLU,No-Pull Dog Harness,M,29.99,USD,5,2026-12-08T04:32:41+00:00,dog-supplies,"no-pull,reflective",blue,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT150-BLU,No-Pull Dog Harness,L,29.99,USD,3,2026-12-08T04:32:41+00:00,dog-supplies,"no-pull,reflective",blue,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT160-GRY,Orthopedic Dog Bed,M,59.0,USD,3,2026-12-08T04:32:41+00:00,dog-supplies,washable,gray,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT160-GRY,Orthopedic Dog Bed,L,59.0,USD,2,2026-12-08T04:32:41+00:00,dog-supplies,washable,gray,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT170-YLW,Squeaky Dog Toy,,9.99,USD,18,2026-12-08T04:32:41+00:00,pet-toys,,yellow,,Barkside
+store_i,Paws & Pantry Pet Supply,02144,PT200,Indoor Cat Food,3 lb,32.99,USD,7,2026-12-08T04:32:41+00:00,cat-food,grain-free,,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT200,Indoor Cat Food,7 lb,32.99,USD,5,2026-12-08T04:32:41+00:00,cat-food,grain-free,,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT210,Wet Cat Food 12-Pack,,18.99,USD,14,2026-12-08T04:32:41+00:00,cat-food,,,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT220,Clumping Cat Litter,20 lb,17.99,USD,10,2026-12-08T04:32:41+00:00,cat-supplies,"unscented,low-dust",,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT220,Clumping Cat Litter,40 lb,17.99,USD,4,2026-12-08T04:32:41+00:00,cat-supplies,"unscented,low-dust",,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT230-BEI,Cat Scratching Post,,34.99,USD,4,2026-12-08T04:32:41+00:00,cat-supplies,,beige,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT240,Feather Wand Cat Toy,,6.99,USD,15,2026-12-08T04:32:41+00:00,pet-toys,,multicolor,,Whisker Co
+store_i,Paws & Pantry Pet Supply,02144,PT300,10-Gallon Aquarium Kit,,69.99,USD,2,2026-12-08T04:32:41+00:00,fish,,,,Reefside
+store_i,Paws & Pantry Pet Supply,02144,PT310,Tropical Fish Flakes,,5.99,USD,12,2026-12-08T04:32:41+00:00,fish,,,,Reefside
+store_i,Paws & Pantry Pet Supply,02144,PT400,Small Animal Bedding,,12.99,USD,9,2026-12-08T04:32:41+00:00,small-animal,paper-based,,,Burrow
+store_i,Paws & Pantry Pet Supply,02144,PT410,Wild Bird Seed Mix,,11.99,USD,0,2026-12-08T04:32:41+00:00,birds,,,,Burrow
+store_i,Paws & Pantry Pet Supply,02144,PT420,Hamster Cage,,44.99,USD,3,2026-12-08T04:32:41+00:00,small-animal,,,,Burrow
+store_i,Paws & Pantry Pet Supply,02144,BAD-I1,Mispriced Grain-Free Dog Food,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_i,Paws & Pantry Pet Supply,02144,BAD-I2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_i,Paws & Pantry Pet Supply,02144,BAD-I3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_i,Paws & Pantry Pet Supply,02144,OLD-I4,Old Listing Grain-Free Dog Food,,15.0,USD,3,2026-12-05T04:37:41+00:00,dog-food,"grain-free,high-protein",,,Wagwell

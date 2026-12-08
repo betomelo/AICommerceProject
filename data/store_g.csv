@@ -1,0 +1,37 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_g,Little Wonders Toys & Baby,02446,TY100,Building Brick Set 500 pcs,,39.99,USD,9,2026-12-08T04:32:41+00:00,toys,ages-6-plus,multicolor,kids,Brickton
+store_g,Little Wonders Toys & Baby,02446,TY110,Space Station Building Set,,79.99,USD,4,2026-12-08T04:32:41+00:00,toys,ages-8-plus,gray,kids,Brickton
+store_g,Little Wonders Toys & Baby,02446,TY200,Plush Teddy Bear,,19.99,USD,15,2026-12-08T04:32:41+00:00,toys,washable,brown,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,TY210,Wooden Dollhouse,,89.0,USD,2,2026-12-08T04:32:41+00:00,toys,wooden,pink,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,TY220,Remote Control Car,,34.99,USD,7,2026-12-08T04:32:41+00:00,toys,"rechargeable,ages-6-plus",red,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,TY230,Wooden Train Set,,49.0,USD,0,2026-12-08T04:32:41+00:00,toys,wooden,multicolor,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,TY240,Kids Art Kit,,24.99,USD,10,2026-12-08T04:32:41+00:00,arts-and-crafts,"washable,non-toxic",multicolor,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,TY300,Family Board Game,,29.99,USD,8,2026-12-08T04:32:41+00:00,games,2-6-players,,,Puzzlewood
+store_g,Little Wonders Toys & Baby,02446,TY310,Party Card Game,,12.99,USD,20,2026-12-08T04:32:41+00:00,games,,,,Puzzlewood
+store_g,Little Wonders Toys & Baby,02446,TY320,Jigsaw Puzzle,500 pcs,17.99,USD,6,2026-12-08T04:32:41+00:00,puzzles,,multicolor,,Puzzlewood
+store_g,Little Wonders Toys & Baby,02446,TY320,Jigsaw Puzzle,1000 pcs,17.99,USD,5,2026-12-08T04:32:41+00:00,puzzles,,multicolor,,Puzzlewood
+store_g,Little Wonders Toys & Baby,02446,TY400-BLU,Kids Bike Helmet,S,29.99,USD,5,2026-12-08T04:32:41+00:00,outdoor-play,adjustable,blue,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,TY400-BLU,Kids Bike Helmet,M,29.99,USD,4,2026-12-08T04:32:41+00:00,outdoor-play,adjustable,blue,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,TY410-GRN,Kick Scooter,,59.0,USD,3,2026-12-08T04:32:41+00:00,outdoor-play,foldable,green,kids,Playwell
+store_g,Little Wonders Toys & Baby,02446,BB100,Diapers,Newborn,24.99,USD,8,2026-12-08T04:32:41+00:00,baby,"hypoallergenic,fragrance-free",,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB100,Diapers,1,24.99,USD,10,2026-12-08T04:32:41+00:00,baby,"hypoallergenic,fragrance-free",,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB100,Diapers,2,24.99,USD,9,2026-12-08T04:32:41+00:00,baby,"hypoallergenic,fragrance-free",,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB100,Diapers,3,24.99,USD,0,2026-12-08T04:32:41+00:00,baby,"hypoallergenic,fragrance-free",,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB110,Baby Wipes 3-Pack,,9.99,USD,25,2026-12-08T04:32:41+00:00,baby,"fragrance-free,plant-based",,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB120,Baby Bottles 3-Pack,,21.99,USD,12,2026-12-08T04:32:41+00:00,baby,bpa-free,clear,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB130,Video Baby Monitor,,89.0,USD,3,2026-12-08T04:32:41+00:00,baby,"wifi,night-vision",white,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB140,Lightweight Stroller,,249.0,USD,2,2026-12-08T04:32:41+00:00,baby,"foldable,lightweight",gray,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,BB150,Infant Car Seat,,179.0,USD,0,2026-12-08T04:32:41+00:00,baby,,black,,Bloom Baby
+store_g,Little Wonders Toys & Baby,02446,KC100-BLU,Kids Pajama Set,2T,22.0,USD,4,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",blue,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC100-BLU,Kids Pajama Set,3T,22.0,USD,5,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",blue,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC100-BLU,Kids Pajama Set,4T,22.0,USD,3,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",blue,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC100-BLU,Kids Pajama Set,5T,22.0,USD,0,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",blue,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC100-PNK,Kids Pajama Set,2T,22.0,USD,3,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",pink,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC100-PNK,Kids Pajama Set,3T,22.0,USD,4,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",pink,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC100-PNK,Kids Pajama Set,4T,22.0,USD,4,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",pink,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC200-YLW,Kids Rain Jacket,4T,38.0,USD,3,2026-12-08T04:32:41+00:00,kids-clothing,waterproof,yellow,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,KC200-YLW,Kids Rain Jacket,5T,38.0,USD,2,2026-12-08T04:32:41+00:00,kids-clothing,waterproof,yellow,kids,Snugglebug
+store_g,Little Wonders Toys & Baby,02446,BAD-G1,Mispriced Building Brick Set 500 pcs,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_g,Little Wonders Toys & Baby,02446,BAD-G2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_g,Little Wonders Toys & Baby,02446,BAD-G3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_g,Little Wonders Toys & Baby,02446,OLD-G4,Old Listing Building Brick Set 500 pcs,,15.0,USD,3,2026-12-05T04:37:41+00:00,toys,ages-6-plus,multicolor,kids,Brickton

@@ -175,6 +175,8 @@ def search_products(query: str, size: str | None = None, store: str | None = Non
     if want:  # unisex items fit men/women; kids searches only match kids (or non-gendered) items
         ok = ("kids", "") if "kids" in want else ("", "unisex", *want)
         fits = [r for r in live if r["gender"] in ok]
+        if "kids" in want and any(r["gender"] == "kids" for r in fits):
+            fits = [r for r in fits if r["gender"] == "kids"]  # "toys for my daughter" skips cat toys
         if not fits and live:
             have = sorted({r["gender"] for r in live if r["gender"] in GENDER_LABEL})
             wanted = " / ".join(GENDER_LABEL.get(g, g) for g in sorted(want))

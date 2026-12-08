@@ -7,6 +7,8 @@ import csv
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import sample_catalog
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 HEADER = ["store_id", "store_name", "zip", "sku", "name", "size", "price", "currency", "stock", "updated_at",
           "category", "attributes", "color", "gender", "brand"]
@@ -24,6 +26,10 @@ STORE_ADDRESSES = {
     "store_c": "45 Mass Ave, Cambridge, MA 02139",
     "store_d": "580 Tremont St, Boston, MA 02118",
 }
+# Eight more departments (electronics, home, toys and baby, health and beauty, pets, books and office,
+# auto and garden, fashion) live in sample_catalog.py.
+STORES.update(sample_catalog.STORES)
+STORE_ADDRESSES.update(sample_catalog.ADDRESSES)
 
 
 # Sized/colored products:
@@ -81,6 +87,7 @@ PRODUCTS = {
         ("AC1300-BLU", "Daypack 20L", "Trailhead", "unisex", "blue", 55.0, {"": 5}, "accessories", "recycled"),
         ("AC1400-GRN", "Trail Gaiters", "Trailhead", "unisex", "green", 27.0, {"": 0}, "accessories", "waterproof"),
     ],
+    **sample_catalog.PRODUCTS,
 }
 
 # Grocery (no size/color/gender): (sku, name, price, stock, category, attributes)
@@ -159,13 +166,33 @@ def build_rows(store_id: str, now: datetime) -> list[list]:
             row("BAD9", "Stale Trail Shoes", "10", 99.0, "USD", 3, stale, "footwear", "", "brown", "men", "Trailhead"),  # stale
             row("", "Missing SKU Item", "", 10.0, "USD", 1, fresh),                                     # missing required field
         ]
-    else:
+    elif store_id == "store_d":
         rows += [
             row("BAD10", "Negative Price Melon", "", -2.0, "USD", 5, fresh),                            # negative price
             row("BAD11", "Euro-ish Cheese", "", 9.0, "EURO", 5, fresh),                                 # invalid currency
             row("GR100", "Organic Apples", "", 4.99, "USD", 70, fresh),                                 # duplicate SKU+size
             row("GR900", "Old Peaches", "", 3.5, "USD", 8, stale, "fruit", "non-gmo"),                  # stale updated_at
         ]
+    else:
+        rows += sample_catalog.dirty_rows(row, store_id, fresh, stale)
+    return rows
+
+
+def build_demo_upload(now: datetime) -> list[list]:
+    """Catalog for the live web-portal upload demo (not preloaded). The portal overrides store_id/store_name."""
+    d = sample_catalog.DEMO_UPLOAD
+    fresh = (now - timedelta(minutes=5)).isoformat(timespec="seconds")
+
+    def row(sku, n, size, price, currency, stock, ts, category="", attrs="", color="", gender="", brand=""):
+        return [d["store_id"], d["store_name"], d["zip"], sku, n, size, price, currency, stock, ts,
+                category, attrs, color, gender, brand]
+
+    rows = []
+    for sku, n, brand, gender, color, price, sizes, cat, attrs in d["products"]:
+        rows += [row(sku, n, size, price, "USD", stock, fresh, cat, attrs, color, gender, brand)
+                 for size, stock in sizes.items()]
+    rows[6:6] = sample_catalog.demo_upload_dirty(row, fresh)[:2]   # mix the bad rows in, like a real export
+    rows += sample_catalog.demo_upload_dirty(row, fresh)[2:]
     return rows
 
 
@@ -179,6 +206,12 @@ def main() -> None:
             w.writerow(HEADER)
             w.writerows(build_rows(store_id, now))
         print(f"wrote {path}")
+    path = DATA / sample_catalog.DEMO_UPLOAD["file"]
+    with path.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(HEADER)
+        w.writerows(build_demo_upload(now))
+    print(f"wrote {path} (for the live upload demo; not preloaded)")
 
 
 if __name__ == "__main__":

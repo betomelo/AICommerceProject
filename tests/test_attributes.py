@@ -46,6 +46,14 @@ def test_kids_only_match_kids(upload):
     assert [h["sku"] for h in hits("men shoes")] == ["M"]
 
 
+def test_kids_search_prefers_kids_items_over_non_gendered(upload):
+    upload([make_row(sku="K", name="Plush Toy", gender="kids", size=""),
+            make_row(sku="C", name="Cat Toy", gender="", size="")])
+    assert [r["sku"] for r in server.search_products("toy", gender="kids")["results"]] == ["K"]
+    upload([make_row(sku="B", name="Water Bottle", gender="", size="")])
+    assert [r["sku"] for r in server.search_products("water bottle", gender="kids")["results"]] == ["B"]
+
+
 def test_adult_unisex_never_matches_kids_search(upload):
     upload([make_row(sku="U", gender="unisex"), make_row(sku="K", gender="kids")])
     assert [h["sku"] for h in hits("kids shoes")] == ["K"]
@@ -169,8 +177,8 @@ def test_reset_wipes_orders_and_can_reload(tmp_path, monkeypatch):
     conn.close()
     reset.main(["--load"])
     c = db.connect()
-    assert c.execute("SELECT COUNT(*) FROM validation_log").fetchone()[0] == 4  # fresh log: 4 uploads
-    assert c.execute("SELECT COUNT(*) FROM offers").fetchone()[0] > 100
+    assert c.execute("SELECT COUNT(*) FROM validation_log").fetchone()[0] == len(sample_data.STORES)  # fresh log
+    assert c.execute("SELECT COUNT(*) FROM offers").fetchone()[0] > 300
     assert c.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 0
 
 

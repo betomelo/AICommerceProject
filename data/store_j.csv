@@ -1,0 +1,36 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_j,Beacon Page Books & Office,02108,BK100,Midnight at the Harbor (novel),Paperback,17.99,USD,6,2026-12-08T04:32:41+00:00,books,"fiction,mystery",,,Harbor Lane Press
+store_j,Beacon Page Books & Office,02108,BK100,Midnight at the Harbor (novel),Hardcover,17.99,USD,3,2026-12-08T04:32:41+00:00,books,"fiction,mystery",,,Harbor Lane Press
+store_j,Beacon Page Books & Office,02108,BK110,The Last Orchard (novel),Paperback,16.99,USD,5,2026-12-08T04:32:41+00:00,books,fiction,,,Harbor Lane Press
+store_j,Beacon Page Books & Office,02108,BK120,Backyard Birds of New England,,24.99,USD,4,2026-12-08T04:32:41+00:00,books,"nonfiction,nature",,,Commonwealth Books
+store_j,Beacon Page Books & Office,02108,BK130,Thirty-Minute Weeknight Dinners,,29.99,USD,5,2026-12-08T04:32:41+00:00,books,cookbook,,,Commonwealth Books
+store_j,Beacon Page Books & Office,02108,BK140,Python Programming for Beginners,,39.99,USD,3,2026-12-08T04:32:41+00:00,books,"nonfiction,textbook",,,Commonwealth Books
+store_j,Beacon Page Books & Office,02108,BK150,Boston on Foot: A Walking Guide,,15.99,USD,0,2026-12-08T04:32:41+00:00,books,travel,,,Commonwealth Books
+store_j,Beacon Page Books & Office,02108,BK200,The Little Fox Who Couldn't Sleep,,12.99,USD,8,2026-12-08T04:32:41+00:00,books,picture-book,,kids,Puddle Books
+store_j,Beacon Page Books & Office,02108,BK210,Space Explorers Activity Book,,9.99,USD,10,2026-12-08T04:32:41+00:00,books,activity-book,,kids,Puddle Books
+store_j,Beacon Page Books & Office,02108,OF100-BLU,Spiral Notebook,College Ruled,3.49,USD,40,2026-12-08T04:32:41+00:00,school-supplies,,blue,,Notely
+store_j,Beacon Page Books & Office,02108,OF100-BLU,Spiral Notebook,Wide Ruled,3.49,USD,25,2026-12-08T04:32:41+00:00,school-supplies,,blue,,Notely
+store_j,Beacon Page Books & Office,02108,OF110,Gel Pens 12-Pack,,11.99,USD,20,2026-12-08T04:32:41+00:00,school-supplies,,multicolor,,Inkwell
+store_j,Beacon Page Books & Office,02108,OF120,No. 2 Pencils 24-Pack,,5.99,USD,30,2026-12-08T04:32:41+00:00,school-supplies,,yellow,,Inkwell
+store_j,Beacon Page Books & Office,02108,OF130,Highlighters 6-Pack,,6.49,USD,18,2026-12-08T04:32:41+00:00,school-supplies,,multicolor,,Inkwell
+store_j,Beacon Page Books & Office,02108,OF140-NVY,Laptop Backpack,,44.99,USD,7,2026-12-08T04:32:41+00:00,school-supplies,water-resistant,navy,,Deskmate
+store_j,Beacon Page Books & Office,02108,OF150-BLK,Scientific Calculator,,19.99,USD,9,2026-12-08T04:32:41+00:00,school-supplies,,black,,Deskmate
+store_j,Beacon Page Books & Office,02108,OF200,Printer Paper 500 Sheets,,8.99,USD,25,2026-12-08T04:32:41+00:00,office-supplies,recycled,white,,Notely
+store_j,Beacon Page Books & Office,02108,OF210-BLK,Mesh Desk Organizer,,22.0,USD,6,2026-12-08T04:32:41+00:00,office-supplies,,black,,Deskmate
+store_j,Beacon Page Books & Office,02108,OF220-YLW,Sticky Notes 12-Pack,,9.49,USD,0,2026-12-08T04:32:41+00:00,office-supplies,,yellow,,Notely
+store_j,Beacon Page Books & Office,02108,OF230-BLK,Ergonomic Office Chair,,189.0,USD,2,2026-12-08T04:32:41+00:00,office-furniture,"adjustable,lumbar-support",black,,Deskmate
+store_j,Beacon Page Books & Office,02108,OF240-WHT,LED Desk Lamp,,34.99,USD,5,2026-12-08T04:32:41+00:00,office-furniture,"dimmable,usb-charging",white,,Deskmate
+store_j,Beacon Page Books & Office,02108,AR100,Watercolor Paint Set,,18.99,USD,8,2026-12-08T04:32:41+00:00,art-supplies,non-toxic,multicolor,,Inkwell
+store_j,Beacon Page Books & Office,02108,AR110,Sketchbook,9x12 in,12.99,USD,10,2026-12-08T04:32:41+00:00,art-supplies,acid-free,,,Notely
+store_j,Beacon Page Books & Office,02108,AR110,Sketchbook,5x8 in,12.99,USD,12,2026-12-08T04:32:41+00:00,art-supplies,acid-free,,,Notely
+store_j,Beacon Page Books & Office,02108,AR120,Colored Pencils 48-Pack,,14.99,USD,9,2026-12-08T04:32:41+00:00,art-supplies,non-toxic,multicolor,,Inkwell
+store_j,Beacon Page Books & Office,02108,OF250,2027 Weekly Planner,Pocket,16.99,USD,6,2026-12-08T04:32:41+00:00,office-supplies,,,,Notely
+store_j,Beacon Page Books & Office,02108,OF250,2027 Weekly Planner,Desk,16.99,USD,4,2026-12-08T04:32:41+00:00,office-supplies,,,,Notely
+store_j,Beacon Page Books & Office,02108,OF260-BLK,3-Ring Binder,1 in,6.99,USD,15,2026-12-08T04:32:41+00:00,school-supplies,,black,,Deskmate
+store_j,Beacon Page Books & Office,02108,OF260-BLK,3-Ring Binder,2 in,6.99,USD,10,2026-12-08T04:32:41+00:00,school-supplies,,black,,Deskmate
+store_j,Beacon Page Books & Office,02108,OF270,Glue Sticks 6-Pack,,4.99,USD,22,2026-12-08T04:32:41+00:00,school-supplies,"washable,non-toxic",,,Inkwell
+store_j,Beacon Page Books & Office,02108,BK220,Dinosaur Facts for Curious Kids,,11.99,USD,6,2026-12-08T04:32:41+00:00,books,nonfiction,,kids,Puddle Books
+store_j,Beacon Page Books & Office,02108,BAD-J1,Mispriced Midnight at the Harbor (novel),,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_j,Beacon Page Books & Office,02108,BAD-J2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_j,Beacon Page Books & Office,02108,BAD-J3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_j,Beacon Page Books & Office,02108,OLD-J4,Old Listing Midnight at the Harbor (novel),,15.0,USD,3,2026-12-05T04:37:41+00:00,books,"fiction,mystery",,,Harbor Lane Press

@@ -1,0 +1,34 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-CTY-BLU,Commuter Bike,S,549.0,USD,2,2026-12-08T04:32:41+00:00,bikes,"7-speed,fenders",blue,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-CTY-BLU,Commuter Bike,M,549.0,USD,3,2026-12-08T04:32:41+00:00,bikes,"7-speed,fenders",blue,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-CTY-BLU,Commuter Bike,L,549.0,USD,1,2026-12-08T04:32:41+00:00,bikes,"7-speed,fenders",blue,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-RD-RED,Road Bike,52 cm,1199.0,USD,1,2026-12-08T04:32:41+00:00,bikes,"carbon-fork,lightweight",red,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-RD-RED,Road Bike,54 cm,1199.0,USD,2,2026-12-08T04:32:41+00:00,bikes,"carbon-fork,lightweight",red,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-RD-RED,Road Bike,56 cm,1199.0,USD,1,2026-12-08T04:32:41+00:00,bikes,"carbon-fork,lightweight",red,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,LK-200,Folding Lock,,-45.0,USD,3,2026-12-08T04:32:41+00:00,locks,,black,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,TL-100,Multi-Tool,,22.0,US$,7,2026-12-08T04:32:41+00:00,tools,,silver,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-EL-BLK,Electric Bike,M,1899.0,USD,1,2026-12-08T04:32:41+00:00,bikes,"electric,pedal-assist",black,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-EL-BLK,Electric Bike,L,1899.0,USD,1,2026-12-08T04:32:41+00:00,bikes,"electric,pedal-assist",black,unisex,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BK-KID-GRN,Kids Bike 20 in,,249.0,USD,3,2026-12-08T04:32:41+00:00,bikes,training-wheels,green,kids,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,HL-100-WHT,Bike Helmet,S,59.0,USD,3,2026-12-08T04:32:41+00:00,helmets,"mips,adjustable",white,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,HL-100-WHT,Bike Helmet,M,59.0,USD,5,2026-12-08T04:32:41+00:00,helmets,"mips,adjustable",white,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,HL-100-WHT,Bike Helmet,L,59.0,USD,4,2026-12-08T04:32:41+00:00,helmets,"mips,adjustable",white,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,HL-110-BLK,Bike Helmet,M,59.0,USD,4,2026-12-08T04:32:41+00:00,helmets,"mips,adjustable",black,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,HL-110-BLK,Bike Helmet,L,59.0,USD,3,2026-12-08T04:32:41+00:00,helmets,"mips,adjustable",black,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,LK-100,Heavy-Duty U-Lock,,49.0,USD,8,2026-12-08T04:32:41+00:00,locks,anti-theft,black,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,LT-100,Rechargeable Bike Light Set,,39.0,USD,10,2026-12-08T04:32:41+00:00,lights,"usb-c,rechargeable",black,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,TB-100,Inner Tube,700x25c,8.99,USD,20,2026-12-08T04:32:41+00:00,parts,,,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,TB-100,Inner Tube,26 in,8.99,USD,12,2026-12-08T04:32:41+00:00,parts,,,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,PM-100,Floor Pump,,34.99,USD,6,2026-12-08T04:32:41+00:00,tools,gauge,silver,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,BG-100,Waterproof Pannier Bag,,69.0,USD,4,2026-12-08T04:32:41+00:00,bags,waterproof,black,,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,GL-100,Cycling Gloves,S,24.0,USD,4,2026-12-08T04:32:41+00:00,apparel,padded,black,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,GL-100,Cycling Gloves,M,24.0,USD,6,2026-12-08T04:32:41+00:00,apparel,padded,black,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,GL-100,Cycling Gloves,L,24.0,USD,5,2026-12-08T04:32:41+00:00,apparel,padded,black,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,JR-100-YLW,Cycling Rain Jacket,S,89.0,USD,2,2026-12-08T04:32:41+00:00,apparel,"waterproof,reflective",yellow,women,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,JR-100-YLW,Cycling Rain Jacket,M,89.0,USD,3,2026-12-08T04:32:41+00:00,apparel,"waterproof,reflective",yellow,women,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,JR-110-ORG,Cycling Rain Jacket,M,89.0,USD,3,2026-12-08T04:32:41+00:00,apparel,"waterproof,reflective",orange,men,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,JR-110-ORG,Cycling Rain Jacket,L,89.0,USD,2,2026-12-08T04:32:41+00:00,apparel,"waterproof,reflective",orange,men,Spokehaus
+store_fenway_cycle_works,Fenway Cycle Works,02215,BC-100,Water Bottle Cage,,12.0,USD,15,2026-12-08T04:32:41+00:00,accessories,,black,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,SD-100,Saddle Cover,,18.0,USD,a few,2026-12-08T04:32:41+00:00,parts,,black,,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,HL-100-WHT,Bike Helmet,M,59.0,USD,9,2026-12-08T04:32:41+00:00,helmets,,white,unisex,Ridewell
+store_fenway_cycle_works,Fenway Cycle Works,02215,JR-120,Cycling Vest,M,49.0,USD,2,2026-12-08T04:32:41+00:00,apparel,,green,everyone,Spokehaus

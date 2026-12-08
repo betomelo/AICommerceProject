@@ -1,0 +1,45 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_l,Brattle Street Threads,02138,FA100-BLU,Slim Fit Jeans,30x32,59.0,USD,4,2026-12-08T04:32:41+00:00,clothing,stretch,blue,men,Denimco
+store_l,Brattle Street Threads,02138,FA100-BLU,Slim Fit Jeans,32x32,59.0,USD,6,2026-12-08T04:32:41+00:00,clothing,stretch,blue,men,Denimco
+store_l,Brattle Street Threads,02138,FA100-BLU,Slim Fit Jeans,34x32,59.0,USD,5,2026-12-08T04:32:41+00:00,clothing,stretch,blue,men,Denimco
+store_l,Brattle Street Threads,02138,FA100-BLU,Slim Fit Jeans,36x32,59.0,USD,0,2026-12-08T04:32:41+00:00,clothing,stretch,blue,men,Denimco
+store_l,Brattle Street Threads,02138,FA110-BLU,High-Rise Jeans,26,64.0,USD,3,2026-12-08T04:32:41+00:00,clothing,stretch,blue,women,Denimco
+store_l,Brattle Street Threads,02138,FA110-BLU,High-Rise Jeans,28,64.0,USD,5,2026-12-08T04:32:41+00:00,clothing,stretch,blue,women,Denimco
+store_l,Brattle Street Threads,02138,FA110-BLU,High-Rise Jeans,30,64.0,USD,4,2026-12-08T04:32:41+00:00,clothing,stretch,blue,women,Denimco
+store_l,Brattle Street Threads,02138,FA120-BLK,Skinny Jeans,26,64.0,USD,2,2026-12-08T04:32:41+00:00,clothing,stretch,black,women,Denimco
+store_l,Brattle Street Threads,02138,FA120-BLK,Skinny Jeans,28,64.0,USD,3,2026-12-08T04:32:41+00:00,clothing,stretch,black,women,Denimco
+store_l,Brattle Street Threads,02138,FA200-GRN,Wrap Dress,XS,78.0,USD,2,2026-12-08T04:32:41+00:00,clothing,,green,women,Loomwell
+store_l,Brattle Street Threads,02138,FA200-GRN,Wrap Dress,S,78.0,USD,4,2026-12-08T04:32:41+00:00,clothing,,green,women,Loomwell
+store_l,Brattle Street Threads,02138,FA200-GRN,Wrap Dress,M,78.0,USD,3,2026-12-08T04:32:41+00:00,clothing,,green,women,Loomwell
+store_l,Brattle Street Threads,02138,FA200-GRN,Wrap Dress,L,78.0,USD,0,2026-12-08T04:32:41+00:00,clothing,,green,women,Loomwell
+store_l,Brattle Street Threads,02138,FA210-BLK,Little Black Dress,S,88.0,USD,3,2026-12-08T04:32:41+00:00,clothing,,black,women,Loomwell
+store_l,Brattle Street Threads,02138,FA210-BLK,Little Black Dress,M,88.0,USD,3,2026-12-08T04:32:41+00:00,clothing,,black,women,Loomwell
+store_l,Brattle Street Threads,02138,FA300-WHT,Crewneck Sweater,S,68.0,USD,4,2026-12-08T04:32:41+00:00,clothing,merino,white,unisex,Oakrow
+store_l,Brattle Street Threads,02138,FA300-WHT,Crewneck Sweater,M,68.0,USD,6,2026-12-08T04:32:41+00:00,clothing,merino,white,unisex,Oakrow
+store_l,Brattle Street Threads,02138,FA300-WHT,Crewneck Sweater,L,68.0,USD,5,2026-12-08T04:32:41+00:00,clothing,merino,white,unisex,Oakrow
+store_l,Brattle Street Threads,02138,FA310-RED,Flannel Shirt,M,48.0,USD,5,2026-12-08T04:32:41+00:00,clothing,cotton,red,men,Oakrow
+store_l,Brattle Street Threads,02138,FA310-RED,Flannel Shirt,L,48.0,USD,6,2026-12-08T04:32:41+00:00,clothing,cotton,red,men,Oakrow
+store_l,Brattle Street Threads,02138,FA310-RED,Flannel Shirt,XL,48.0,USD,3,2026-12-08T04:32:41+00:00,clothing,cotton,red,men,Oakrow
+store_l,Brattle Street Threads,02138,FA320-WHT,Linen Button-Down Shirt,S,54.0,USD,4,2026-12-08T04:32:41+00:00,clothing,linen,white,women,Oakrow
+store_l,Brattle Street Threads,02138,FA320-WHT,Linen Button-Down Shirt,M,54.0,USD,4,2026-12-08T04:32:41+00:00,clothing,linen,white,women,Oakrow
+store_l,Brattle Street Threads,02138,FA400-NVY,Wool Peacoat,M,189.0,USD,2,2026-12-08T04:32:41+00:00,outerwear,wool,navy,men,Oakrow
+store_l,Brattle Street Threads,02138,FA400-NVY,Wool Peacoat,L,189.0,USD,3,2026-12-08T04:32:41+00:00,outerwear,wool,navy,men,Oakrow
+store_l,Brattle Street Threads,02138,FA410-BLK,Quilted Jacket,S,129.0,USD,3,2026-12-08T04:32:41+00:00,outerwear,insulated,black,women,Oakrow
+store_l,Brattle Street Threads,02138,FA410-BLK,Quilted Jacket,M,129.0,USD,2,2026-12-08T04:32:41+00:00,outerwear,insulated,black,women,Oakrow
+store_l,Brattle Street Threads,02138,FA500-YLW,Kids Graphic T-Shirt,XS,16.0,USD,5,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",yellow,kids,Loomwell
+store_l,Brattle Street Threads,02138,FA500-YLW,Kids Graphic T-Shirt,S,16.0,USD,6,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",yellow,kids,Loomwell
+store_l,Brattle Street Threads,02138,FA500-YLW,Kids Graphic T-Shirt,M,16.0,USD,4,2026-12-08T04:32:41+00:00,kids-clothing,"organic,cotton",yellow,kids,Loomwell
+store_l,Brattle Street Threads,02138,FA510-BLU,Kids Denim Jacket,S,42.0,USD,3,2026-12-08T04:32:41+00:00,kids-clothing,,blue,kids,Denimco
+store_l,Brattle Street Threads,02138,FA510-BLU,Kids Denim Jacket,M,42.0,USD,2,2026-12-08T04:32:41+00:00,kids-clothing,,blue,kids,Denimco
+store_l,Brattle Street Threads,02138,FA600-BRN,Leather Belt,S,35.0,USD,4,2026-12-08T04:32:41+00:00,accessories,genuine-leather,brown,unisex,Oakrow
+store_l,Brattle Street Threads,02138,FA600-BRN,Leather Belt,M,35.0,USD,6,2026-12-08T04:32:41+00:00,accessories,genuine-leather,brown,unisex,Oakrow
+store_l,Brattle Street Threads,02138,FA600-BRN,Leather Belt,L,35.0,USD,5,2026-12-08T04:32:41+00:00,accessories,genuine-leather,brown,unisex,Oakrow
+store_l,Brattle Street Threads,02138,FA610-BEI,Canvas Tote Bag,,28.0,USD,10,2026-12-08T04:32:41+00:00,accessories,recycled,beige,,Loomwell
+store_l,Brattle Street Threads,02138,FA620-BLK,Crossbody Bag,,72.0,USD,4,2026-12-08T04:32:41+00:00,accessories,faux-leather,black,women,Loomwell
+store_l,Brattle Street Threads,02138,FA700-SLV,Sterling Silver Hoop Earrings,,45.0,USD,8,2026-12-08T04:32:41+00:00,jewelry,"hypoallergenic,sterling-silver",silver,women,Oakrow
+store_l,Brattle Street Threads,02138,FA710-GLD,Gold Pendant Necklace,,65.0,USD,5,2026-12-08T04:32:41+00:00,jewelry,gold-plated,gold,women,Oakrow
+store_l,Brattle Street Threads,02138,FA720-SLV,Classic Analog Watch,,129.0,USD,3,2026-12-08T04:32:41+00:00,watches,water-resistant,silver,unisex,Oakrow
+store_l,Brattle Street Threads,02138,BAD-L1,Mispriced Slim Fit Jeans,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_l,Brattle Street Threads,02138,BAD-L2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_l,Brattle Street Threads,02138,BAD-L3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_l,Brattle Street Threads,02138,OLD-L4,Old Listing Slim Fit Jeans,,15.0,USD,3,2026-12-05T04:37:41+00:00,clothing,stretch,blue,men,Denimco

@@ -40,14 +40,26 @@ Edit `claude_desktop_config.json` (Settings → Developer → Edit Config), then
 Claude Desktop ignores `cwd`, so `PYTHONPATH` must point at the project folder. Use your own absolute paths in `command` and `PYTHONPATH`.
 
 ## Sample stores
-~30 rows each, with `color`, `gender` (men/women/kids/unisex) and `brand` columns on sized goods.
+12 stores, ~30 to 40 rows each, covering the main big-box departments. All names, brands, titles and addresses are made up.
 `store_a` Boston Running Co (02115) and `store_b` Back Bay Sports (02116): shoes, apparel, accessories.
 `store_c` Cambridge Outfitters (02139): trail/outdoor gear incl. kids shoes. `store_d` Green Grocer (02118): fruit,
 vegetables, dairy, bakery, pantry with `organic`/`non-gmo`/`vegan`/`gluten-free`/`dairy-free` tags.
-Every store includes dirty rows (store_b also has an invalid gender, `robot`).
+Defined in `src/sample_catalog.py`: `store_e` Circuit Corner Electronics (02110: headphones, TVs, laptops, phone
+accessories, smart home, gaming, cameras), `store_f` Hearth & Home Goods (02134: cookware, small appliances, bedding,
+bath, storage, cleaning), `store_g` Little Wonders Toys & Baby (02446: toys, games, puzzles, baby gear, kids clothes),
+`store_h` Corner Apothecary (02114: vitamins, medicine, oral care, skincare, hair care, makeup), `store_i` Paws & Pantry
+Pet Supply (02144: dog, cat, fish, small animals), `store_j` Beacon Page Books & Office (02108: books, school and office
+supplies, art supplies), `store_k` Southie Auto & Garden (02127: car care, plants, garden tools, grills, snow gear),
+`store_l` Brattle Street Threads (02138: jeans, dresses, outerwear, kids clothes, bags, jewelry, watches).
+Every store includes dirty rows (store_b also has an invalid gender, `robot`) and most have one stale row.
+
+**Live upload demo file:** `data/demo_upload_fenway_cycle_works.csv` (Fenway Cycle Works, 02215, address
+1260 Boylston St, Boston, MA 02215) is *not* preloaded. Sign up as that store at `/get-started.html` and upload it:
+28 valid rows and 5 rejected (negative price, `US$` currency, stock "a few", duplicate SKU+size, gender "everyone").
+Bikes aren't sold anywhere else, so asking the chat for "a commuter bike, size M" afterwards proves it went live.
 
 **Matching rules:** "sneakers"/"trainers" match "shoes"; "girl/boy/toddler" mean kids (kids shoes come in sizes 2 and 10-13); whole words only (so "men" never matches "women"); unisex and non-gendered items fit men/women
-searches; kids searches only return kids items. If size and/or gender is ambiguous the assistant gets one
+searches; kids searches return kids items (non-gendered items only when no kids item matches). If size and/or gender is ambiguous the assistant gets one
 combined question, e.g. "What size do you need (in stock: 8, 9, 10) and is it for men or women?".
 
 **Empty or expired catalog:** `search_products` returns `status: catalog_empty` (nothing uploaded) or `all_offers_stale` with a `message`, instead of blaming the shopper's query. If chat searches return nothing, run `python -m src.reset --load` or upload the CSVs first.
