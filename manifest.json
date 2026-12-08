@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.2",
+  "name": "VGP_Demo",
+  "display_name": "Onshelf_Plugin",
+  "version": "1.0.0",
+  "description": "Demo for a SMB retail store MCP",
+  "author": {
+    "name": "Tommy Malvar"
+  },
+  "screenshots": [
+    "N"
+  ],
+    "server": {
+    "type": "python",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "C:\\Program Files\\Python313\\python.exe",
+      "args": [
+        "${__dirname}/server.py"
+      ],
+      "env": {
+        "AICOMMERCE_DB": "C:\\Users\\tmalv\\MKTG 4604\\data\\commerce.sqlite3"
+      }
+    }
+  },
+  "license": "MIT"
+}

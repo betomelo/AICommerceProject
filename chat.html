@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Local Store Availability Chat</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 20px auto; padding: 0 10px; }
+  #log { border: 1px solid #aaa; height: 450px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
+  .msg { margin: 8px 0; white-space: pre-wrap; }
+  .you { color: #035; }
+  .bot { color: #000; }
+  .err { color: #a00; }
+  #row { display: flex; gap: 6px; }
+  #text { flex: 1; padding: 8px; font-size: 16px; }
+  button { padding: 8px 16px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h2>Local Store Availability</h2>
+<div id="log"></div>
+<div id="row">
+  <input id="text" placeholder="e.g. Do you have running shoes nearby in Boston?" autofocus>
+  <button id="send">Send</button>
+</div>
+<script>
+const sid = Math.random().toString(36).slice(2);
+const log = document.getElementById('log');
+const text = document.getElementById('text');
+const btn = document.getElementById('send');
+
+function add(cls, who, msg) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = who + ': ' + msg;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+async function send() {
+  const m = text.value.trim();
+  if (!m || btn.disabled) return;
+  text.value = '';
+  add('you', 'You', m);
+  btn.disabled = true;
+  const wait = add('bot', 'Assistant', '...');
+  try {
+    const r = await fetch('/chat', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                    body: JSON.stringify({message: m, session_id: sid})});
+    const j = await r.json();
+    wait.remove();
+    if (j.error) add('err', 'Error', j.error); else add('bot', 'Assistant', j.reply);
+  } catch (e) {
+    wait.remove();
+    add('err', 'Error', e.message);
+  }
+  btn.disabled = false;
+  text.focus();
+}
+btn.onclick = send;
+text.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>
