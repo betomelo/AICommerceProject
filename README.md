@@ -20,6 +20,19 @@ Sample rows are stamped "now", so they expire after `FRESHNESS_MINUTES` (default
 Config env vars: `FRESHNESS_MINUTES` (default 60), `AICOMMERCE_DB` (default `data/commerce.sqlite3`),
 `ONSHELF_BASE_URL` (default `http://127.0.0.1:8000`, the site that checkout links point to), `CART_MINUTES` (default 120, how long a checkout link stays open).
 
+## Web chat demo (no Claude Desktop needed)
+`app.py` + `chat.html` (from Tommy): a Flask chat page at http://localhost:5000 that calls the Claude API (`claude-sonnet-5-5`,
+override with `ANTHROPIC_MODEL`) and runs the same tools as the MCP server (`src/server.py`), checkout included.
+```bash
+ant auth login                 # or put ANTHROPIC_API_KEY in .env (see .env.example)
+FRESHNESS_MINUTES=1440 python -m src.web   # checkout links open here
+FRESHNESS_MINUTES=1440 python app.py       # republishes every sample store on startup, then serves the chat
+```
+Links in replies are clickable. If the model declines a request, the API retries it on a fallback model
+(`fallbacks="default"`); a reply that is still refused gets a short apology instead of an error.
+`manifest.json` packages the MCP server as a Claude Desktop extension (`.mcpb`); its `command` is a Windows Python path, so
+change it to your own Python before packaging on another machine.
+
 ## Claude Desktop config
 Edit `claude_desktop_config.json` (Settings → Developer → Edit Config), then restart Claude Desktop:
 ```json

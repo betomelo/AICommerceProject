@@ -10,16 +10,20 @@
   "screenshots": [
     "N"
   ],
-    "server": {
+  "server": {
     "type": "python",
-    "entry_point": "server.py",
+    "entry_point": "src/server.py",
     "mcp_config": {
       "command": "C:\\Program Files\\Python313\\python.exe",
       "args": [
-        "${__dirname}/server.py"
+        "-m",
+        "src.server"
       ],
       "env": {
-        "AICOMMERCE_DB": "C:\\Users\\tmalv\\MKTG 4604\\data\\commerce.sqlite3"
+        "PYTHONPATH": "${__dirname}",
+        "AICOMMERCE_DB": "${__dirname}/data/commerce.sqlite3",
+        "FRESHNESS_MINUTES": "1440",
+        "ONSHELF_BASE_URL": "http://127.0.0.1:8000"
       }
     }
   },

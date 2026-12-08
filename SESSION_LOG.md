@@ -114,7 +114,16 @@ orders shown on the merchant dashboard; **multi-item cart**.
   toys (non-gendered items still show when no kids item matches).
 - Live demo DB was re-published store by store (not reset), keeping the demo merchant login and orders.
 
-## 11. Git history (pushed to GitHub, `main`)
+## 11. Tommy's web chat merged in (Dec 8)
+- Tommy merged his repo (`4f51948`): a Flask web chat (`app.py`, `chat.html`) that calls the Claude API with tool use, a
+  `.mcpb` extension `manifest.json`, `.env.example`, and top-level copies of an older `server.py`/`db.py`/... and CSVs.
+- Cleanup: `app.py` now imports `src.server` (checkout tools, all 12 stores) instead of the old top-level copy, which
+  was removed with the other duplicates and `static/portal.css`. Search tool schema gained `color`/`gender`.
+  `max_tokens` 1024 -> 16000; server-side refusal fallback on (`fallbacks="default"`); refusal and missing-credential
+  errors handled. `chat.html` turns URLs into links. `manifest.json` runs `python -m src.server` with paths relative to
+  the package. `requirements.txt` adds `anthropic`, `flask`, `python-dotenv`.
+
+## 12. Git history (pushed to GitHub, `main`)
 | Commit | Summary |
 |---|---|
 | `41968b7` | Prototype 1: MCP server |
@@ -129,14 +138,14 @@ orders shown on the merchant dashboard; **multi-item cart**.
 - GitHub blocked the first push because of the private-email setting. Fixed by using the GitHub noreply address for this repo.
 - A pull showed no new teammate commits yet (as of the last check).
 
-## 12. Known limitations
+## 13. Known limitations
 - Payments are not taken (pay at pickup); no Shopify connector (CSV only). Checkout links work for anyone who has the link (no shopper accounts). Merchant auth exists but is basic (no email verification or reset).
 - ISO 4217 check uses a hardcoded list of ~24 currencies.
 - Location only works for the Greater Boston table in `geo.py`.
 - Unspecified searches (e.g. "running shoes") list kids sizes alongside adult sizes in the size question.
 - Offers expire after an hour by default; set `FRESHNESS_MINUTES` to `1440` in the Claude Desktop config for long demos.
 
-## 13. Demo-day checklist
+## 14. Demo-day checklist
 1. `python -m src.reset` (or `--load` to skip uploads).
 2. Start `python -m src.web` (checkout links and the merchant dashboard need it). Fully quit and reopen Claude Desktop (Cmd+Q).
 3. Confirm `retail-availability` appears in the tools menu (Settings → Developer shows errors).

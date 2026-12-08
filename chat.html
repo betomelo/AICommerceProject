@@ -31,7 +31,15 @@ const btn = document.getElementById('send');
 function add(cls, who, msg) {
   const d = document.createElement('div');
   d.className = 'msg ' + cls;
-  d.textContent = who + ': ' + msg;
+  // Text nodes plus real <a> elements for URLs (e.g. checkout links), so replies are never parsed as HTML.
+  d.append(who + ': ');
+  String(msg).split(/(https?:\/\/[^\s<>()"']+)/).forEach((part, i) => {
+    if (i % 2 === 0) { d.append(part); return; }
+    const url = part.replace(/[.,;:!?]+$/, '');
+    const a = document.createElement('a');
+    a.href = url; a.textContent = url; a.target = '_blank'; a.rel = 'noopener';
+    d.append(a, part.slice(url.length));
+  });
   log.appendChild(d);
   log.scrollTop = log.scrollHeight;
   return d;

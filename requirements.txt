@@ -4,3 +4,6 @@ pytest
 starlette
 uvicorn
 python-multipart
+anthropic
+flask
+python-dotenv
