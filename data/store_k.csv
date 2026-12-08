@@ -1,0 +1,33 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_k,Southie Auto & Garden,02127,AU100,Synthetic Motor Oil 5 qt,5W-30,32.99,USD,8,2026-12-08T04:32:41+00:00,automotive,full-synthetic,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU100,Synthetic Motor Oil 5 qt,0W-20,32.99,USD,6,2026-12-08T04:32:41+00:00,automotive,full-synthetic,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU100,Synthetic Motor Oil 5 qt,10W-40,32.99,USD,0,2026-12-08T04:32:41+00:00,automotive,full-synthetic,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU110,Windshield Wiper Blades,18 in,19.99,USD,6,2026-12-08T04:32:41+00:00,automotive,all-season,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU110,Windshield Wiper Blades,22 in,19.99,USD,8,2026-12-08T04:32:41+00:00,automotive,all-season,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU110,Windshield Wiper Blades,26 in,19.99,USD,5,2026-12-08T04:32:41+00:00,automotive,all-season,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU120-BLK,Magnetic Car Phone Mount,,21.99,USD,12,2026-12-08T04:32:41+00:00,car-accessories,magnetic,black,,Roadmate
+store_k,Southie Auto & Garden,02127,AU130-BLK,Dual USB-C Car Charger,,16.99,USD,15,2026-12-08T04:32:41+00:00,car-accessories,"usb-c,fast-charging",black,,Roadmate
+store_k,Southie Auto & Garden,02127,AU140,Portable Jump Starter,,89.99,USD,3,2026-12-08T04:32:41+00:00,automotive,portable,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU150,Digital Tire Inflator,,49.99,USD,4,2026-12-08T04:32:41+00:00,automotive,"portable,digital",,,Roadmate
+store_k,Southie Auto & Garden,02127,AU160,Windshield Washer Fluid,,4.99,USD,20,2026-12-08T04:32:41+00:00,automotive,de-icer,,,Roadmate
+store_k,Southie Auto & Garden,02127,AU170-BLU,Ice Scraper with Brush,,12.99,USD,14,2026-12-08T04:32:41+00:00,car-accessories,,blue,,Roadmate
+store_k,Southie Auto & Garden,02127,GD100,Organic Potting Soil,8 qt,9.99,USD,12,2026-12-08T04:32:41+00:00,garden,organic,,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD100,Organic Potting Soil,25 qt,9.99,USD,7,2026-12-08T04:32:41+00:00,garden,organic,,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD110,Tomato Seedlings 4-Pack,,7.99,USD,0,2026-12-08T04:32:41+00:00,plants,"organic,local",,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD120-GRN,Spider Plant,6 in pot,24.99,USD,5,2026-12-08T04:32:41+00:00,plants,"pet-safe,low-light",green,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD120-GRN,Spider Plant,10 in pot,24.99,USD,2,2026-12-08T04:32:41+00:00,plants,"pet-safe,low-light",green,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD130-RED,Pruning Shears,,18.99,USD,9,2026-12-08T04:32:41+00:00,garden-tools,stainless-steel,red,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD140-GRN,Garden Gloves,S,9.99,USD,5,2026-12-08T04:32:41+00:00,garden-tools,waterproof,green,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD140-GRN,Garden Gloves,M,9.99,USD,8,2026-12-08T04:32:41+00:00,garden-tools,waterproof,green,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD140-GRN,Garden Gloves,L,9.99,USD,6,2026-12-08T04:32:41+00:00,garden-tools,waterproof,green,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD150-GRN,Watering Can 2 gal,,16.99,USD,6,2026-12-08T04:32:41+00:00,garden-tools,,green,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD200-BLK,3-Burner Gas Grill,,399.0,USD,2,2026-12-08T04:32:41+00:00,grills,propane,black,,Grillhaus
+store_k,Southie Auto & Garden,02127,GD210,Bristle-Free Grill Brush,,12.99,USD,10,2026-12-08T04:32:41+00:00,grills,bristle-free,,,Grillhaus
+store_k,Southie Auto & Garden,02127,GD220-BLU,Folding Patio Chair,,79.0,USD,4,2026-12-08T04:32:41+00:00,patio,weather-resistant,blue,,Porchlight
+store_k,Southie Auto & Garden,02127,GD230,Solar Path Lights 6-Pack,,29.99,USD,8,2026-12-08T04:32:41+00:00,patio,solar,,,Porchlight
+store_k,Southie Auto & Garden,02127,GD240-BLU,Ergonomic Snow Shovel,,29.99,USD,5,2026-12-08T04:32:41+00:00,seasonal,ergonomic,blue,,Greenthumb
+store_k,Southie Auto & Garden,02127,GD250,Pet-Safe Ice Melt 25 lb,,19.99,USD,10,2026-12-08T04:32:41+00:00,seasonal,pet-safe,,,Greenthumb
+store_k,Southie Auto & Garden,02127,BAD-K1,Mispriced Synthetic Motor Oil 5 qt,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_k,Southie Auto & Garden,02127,BAD-K2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_k,Southie Auto & Garden,02127,BAD-K3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_k,Southie Auto & Garden,02127,OLD-K4,Old Listing Synthetic Motor Oil 5 qt,,15.0,USD,3,2026-12-05T04:37:41+00:00,automotive,full-synthetic,,,Roadmate

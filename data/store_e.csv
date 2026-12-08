@@ -1,0 +1,39 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_e,Circuit Corner Electronics,02110,EL100-BLK,Wireless Noise-Cancelling Headphones,,179.99,USD,6,2026-12-08T04:32:41+00:00,headphones,"bluetooth,noise-cancelling",black,,Sonique
+store_e,Circuit Corner Electronics,02110,EL100-WHT,Wireless Noise-Cancelling Headphones,,179.99,USD,0,2026-12-08T04:32:41+00:00,headphones,"bluetooth,noise-cancelling",white,,Sonique
+store_e,Circuit Corner Electronics,02110,EL110-WHT,True Wireless Earbuds,,89.99,USD,14,2026-12-08T04:32:41+00:00,headphones,"bluetooth,water-resistant",white,,Sonique
+store_e,Circuit Corner Electronics,02110,EL120-BLU,Portable Bluetooth Speaker,,59.99,USD,9,2026-12-08T04:32:41+00:00,audio,"bluetooth,waterproof",blue,,Sonique
+store_e,Circuit Corner Electronics,02110,EL200-WHT,USB-C Fast Charger 30W,,24.99,USD,40,2026-12-08T04:32:41+00:00,phone-accessories,"usb-c,fast-charging",white,,Voltra
+store_e,Circuit Corner Electronics,02110,EL210-BLK,Braided USB-C Cable,3 ft,12.99,USD,30,2026-12-08T04:32:41+00:00,phone-accessories,"usb-c,braided",black,,Voltra
+store_e,Circuit Corner Electronics,02110,EL210-BLK,Braided USB-C Cable,6 ft,12.99,USD,25,2026-12-08T04:32:41+00:00,phone-accessories,"usb-c,braided",black,,Voltra
+store_e,Circuit Corner Electronics,02110,EL210-BLK,Braided USB-C Cable,10 ft,12.99,USD,0,2026-12-08T04:32:41+00:00,phone-accessories,"usb-c,braided",black,,Voltra
+store_e,Circuit Corner Electronics,02110,EL220-CLR,Clear Phone Case,6.1 in,19.99,USD,12,2026-12-08T04:32:41+00:00,phone-accessories,shockproof,clear,,Voltra
+store_e,Circuit Corner Electronics,02110,EL220-CLR,Clear Phone Case,6.7 in,19.99,USD,8,2026-12-08T04:32:41+00:00,phone-accessories,shockproof,clear,,Voltra
+store_e,Circuit Corner Electronics,02110,EL230-BLK,Portable Power Bank 10000mAh,,34.99,USD,18,2026-12-08T04:32:41+00:00,phone-accessories,"usb-c,fast-charging",black,,Voltra
+store_e,Circuit Corner Electronics,02110,EL300-SLV,14-inch Laptop,256 GB,749.0,USD,3,2026-12-08T04:32:41+00:00,computers,lightweight,silver,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL300-SLV,14-inch Laptop,512 GB,749.0,USD,2,2026-12-08T04:32:41+00:00,computers,lightweight,silver,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL310-BLK,Wireless Mouse,,24.99,USD,20,2026-12-08T04:32:41+00:00,computers,"bluetooth,rechargeable",black,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL320-BLK,Mechanical Keyboard,,89.0,USD,7,2026-12-08T04:32:41+00:00,computers,backlit,black,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL330-GRY,Laptop Sleeve,13 in,29.0,USD,6,2026-12-08T04:32:41+00:00,computers,water-resistant,gray,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL330-GRY,Laptop Sleeve,14 in,29.0,USD,5,2026-12-08T04:32:41+00:00,computers,water-resistant,gray,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL330-GRY,Laptop Sleeve,16 in,29.0,USD,0,2026-12-08T04:32:41+00:00,computers,water-resistant,gray,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL400-BLK,4K Smart TV,43 in,449.99,USD,2,2026-12-08T04:32:41+00:00,tvs,"4k,hdr",black,,Pixelon
+store_e,Circuit Corner Electronics,02110,EL400-BLK,4K Smart TV,55 in,449.99,USD,3,2026-12-08T04:32:41+00:00,tvs,"4k,hdr",black,,Pixelon
+store_e,Circuit Corner Electronics,02110,EL400-BLK,4K Smart TV,65 in,449.99,USD,1,2026-12-08T04:32:41+00:00,tvs,"4k,hdr",black,,Pixelon
+store_e,Circuit Corner Electronics,02110,EL410-BLK,4K Streaming Stick,,39.99,USD,15,2026-12-08T04:32:41+00:00,tvs,4k,black,,Pixelon
+store_e,Circuit Corner Electronics,02110,EL500-WHT,Smart Plug 2-Pack,,21.99,USD,25,2026-12-08T04:32:41+00:00,smart-home,"wifi,voice-control",white,,Homely
+store_e,Circuit Corner Electronics,02110,EL510-BLK,Video Doorbell,,99.99,USD,5,2026-12-08T04:32:41+00:00,smart-home,"wifi,night-vision",black,,Homely
+store_e,Circuit Corner Electronics,02110,EL520-WHT,Smart LED Bulb 4-Pack,,29.99,USD,16,2026-12-08T04:32:41+00:00,smart-home,"wifi,dimmable,energy-saving",white,,Lumio
+store_e,Circuit Corner Electronics,02110,EL600-BLK,Wireless Game Controller,,59.99,USD,8,2026-12-08T04:32:41+00:00,video-games,"wireless,rechargeable",black,,Playforge
+store_e,Circuit Corner Electronics,02110,EL610-BLK,Gaming Headset,,69.99,USD,0,2026-12-08T04:32:41+00:00,video-games,microphone,black,,Playforge
+store_e,Circuit Corner Electronics,02110,EL700-PNK,Instant Print Camera,,79.99,USD,4,2026-12-08T04:32:41+00:00,cameras,,pink,,Lumio
+store_e,Circuit Corner Electronics,02110,EL710-BLK,4K Action Camera,,199.0,USD,3,2026-12-08T04:32:41+00:00,cameras,"waterproof,4k",black,,Lumio
+store_e,Circuit Corner Electronics,02110,EL800-BLK,Smartwatch,41 mm,199.0,USD,4,2026-12-08T04:32:41+00:00,wearables,"gps,water-resistant",black,,Tempo
+store_e,Circuit Corner Electronics,02110,EL800-BLK,Smartwatch,45 mm,199.0,USD,3,2026-12-08T04:32:41+00:00,wearables,"gps,water-resistant",black,,Tempo
+store_e,Circuit Corner Electronics,02110,EL810-BLK,E-Reader,,129.0,USD,6,2026-12-08T04:32:41+00:00,tablets,"waterproof,backlit",black,,Pixelon
+store_e,Circuit Corner Electronics,02110,EL820-GRY,10-inch Tablet,64 GB,299.0,USD,4,2026-12-08T04:32:41+00:00,tablets,,gray,,Arcbyte
+store_e,Circuit Corner Electronics,02110,EL820-GRY,10-inch Tablet,128 GB,299.0,USD,2,2026-12-08T04:32:41+00:00,tablets,,gray,,Arcbyte
+store_e,Circuit Corner Electronics,02110,BAD-E1,Mispriced Wireless Noise-Cancelling Headphones,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_e,Circuit Corner Electronics,02110,BAD-E2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_e,Circuit Corner Electronics,02110,BAD-E3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_e,Circuit Corner Electronics,02110,OLD-E4,Old Listing Wireless Noise-Cancelling Headphones,,15.0,USD,3,2026-12-05T04:37:41+00:00,headphones,"bluetooth,noise-cancelling",black,,Sonique

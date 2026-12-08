@@ -1,0 +1,33 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_h,Corner Apothecary,02114,HB100,Daily Multivitamin,60 ct,14.99,USD,12,2026-12-08T04:32:41+00:00,vitamins,gluten-free,,,Vitalis
+store_h,Corner Apothecary,02114,HB100,Daily Multivitamin,120 ct,14.99,USD,8,2026-12-08T04:32:41+00:00,vitamins,gluten-free,,,Vitalis
+store_h,Corner Apothecary,02114,HB110,Vitamin D3,,9.99,USD,18,2026-12-08T04:32:41+00:00,vitamins,gluten-free,,,Vitalis
+store_h,Corner Apothecary,02114,HB120,Elderberry Gummies,,15.99,USD,0,2026-12-08T04:32:41+00:00,vitamins,plant-based,,,Vitalis
+store_h,Corner Apothecary,02114,HB130,Whey Protein Powder,Chocolate,39.99,USD,6,2026-12-08T04:32:41+00:00,nutrition,high-protein,,,Vitalis
+store_h,Corner Apothecary,02114,HB130,Whey Protein Powder,Vanilla,39.99,USD,5,2026-12-08T04:32:41+00:00,nutrition,high-protein,,,Vitalis
+store_h,Corner Apothecary,02114,HB200,Pain Reliever Tablets,50 ct,8.99,USD,15,2026-12-08T04:32:41+00:00,medicine,,,,Purely
+store_h,Corner Apothecary,02114,HB200,Pain Reliever Tablets,100 ct,8.99,USD,10,2026-12-08T04:32:41+00:00,medicine,,,,Purely
+store_h,Corner Apothecary,02114,HB210,24-Hour Allergy Relief,,12.99,USD,10,2026-12-08T04:32:41+00:00,medicine,non-drowsy,,,Purely
+store_h,Corner Apothecary,02114,HB220,Cold and Flu Relief,,10.49,USD,6,2026-12-08T04:32:41+00:00,medicine,non-drowsy,,,Purely
+store_h,Corner Apothecary,02114,HB230,First Aid Kit,,19.99,USD,7,2026-12-08T04:32:41+00:00,first-aid,,,,Purely
+store_h,Corner Apothecary,02114,HB240,Digital Thermometer,,12.99,USD,9,2026-12-08T04:32:41+00:00,health-devices,,white,,Purely
+store_h,Corner Apothecary,02114,HB300,Electric Toothbrush,,49.99,USD,5,2026-12-08T04:32:41+00:00,oral-care,rechargeable,white,,Dentabright
+store_h,Corner Apothecary,02114,HB310,Whitening Toothpaste,,4.49,USD,30,2026-12-08T04:32:41+00:00,oral-care,fluoride,,,Dentabright
+store_h,Corner Apothecary,02114,HB320,Mint Dental Floss,,3.29,USD,25,2026-12-08T04:32:41+00:00,oral-care,,,,Dentabright
+store_h,Corner Apothecary,02114,HB400,Moisturizing Face Cream,,24.0,USD,8,2026-12-08T04:32:41+00:00,skincare,"fragrance-free,sensitive-skin",,,Glowe
+store_h,Corner Apothecary,02114,HB410,Sunscreen SPF 50,,13.99,USD,14,2026-12-08T04:32:41+00:00,skincare,"reef-safe,water-resistant",,,Glowe
+store_h,Corner Apothecary,02114,HB420,Gentle Facial Cleanser,,11.99,USD,10,2026-12-08T04:32:41+00:00,skincare,fragrance-free,,,Glowe
+store_h,Corner Apothecary,02114,HB430,Lip Balm 3-Pack,,6.99,USD,20,2026-12-08T04:32:41+00:00,skincare,,,,Glowe
+store_h,Corner Apothecary,02114,HB500,Sulfate-Free Shampoo,,8.99,USD,16,2026-12-08T04:32:41+00:00,hair-care,sulfate-free,,,Purely
+store_h,Corner Apothecary,02114,HB510,Sulfate-Free Conditioner,,8.99,USD,0,2026-12-08T04:32:41+00:00,hair-care,sulfate-free,,,Purely
+store_h,Corner Apothecary,02114,HB520,Ionic Hair Dryer,,59.0,USD,4,2026-12-08T04:32:41+00:00,hair-care,ionic,black,,Glowe
+store_h,Corner Apothecary,02114,HB600-RED,Liquid Lipstick,,16.0,USD,7,2026-12-08T04:32:41+00:00,makeup,"long-wear,cruelty-free",red,,Glowe
+store_h,Corner Apothecary,02114,HB600-NUD,Liquid Lipstick,,16.0,USD,5,2026-12-08T04:32:41+00:00,makeup,"long-wear,cruelty-free",nude,,Glowe
+store_h,Corner Apothecary,02114,HB610,Waterproof Mascara,,14.0,USD,11,2026-12-08T04:32:41+00:00,makeup,waterproof,black,,Glowe
+store_h,Corner Apothecary,02114,HB700,Aluminum-Free Deodorant,,6.49,USD,12,2026-12-08T04:32:41+00:00,personal-care,aluminum-free,,,Purely
+store_h,Corner Apothecary,02114,HB710,Razor 5-Pack,,11.99,USD,9,2026-12-08T04:32:41+00:00,personal-care,,,,Purely
+store_h,Corner Apothecary,02114,HB720,Hand Sanitizer,,3.99,USD,0,2026-12-08T04:32:41+00:00,personal-care,,,,Purely
+store_h,Corner Apothecary,02114,BAD-H1,Mispriced Daily Multivitamin,,-9.99,USD,4,2026-12-08T04:32:41+00:00,,,,,
+store_h,Corner Apothecary,02114,BAD-H2,Unknown Currency Item,,12.0,DOLLARS,4,2026-12-08T04:32:41+00:00,,,,,
+store_h,Corner Apothecary,02114,BAD-H3,Half Stock Item,,12.0,USD,1.5,2026-12-08T04:32:41+00:00,,,,,
+store_h,Corner Apothecary,02114,OLD-H4,Old Listing Daily Multivitamin,,15.0,USD,3,2026-12-05T04:37:41+00:00,vitamins,gluten-free,,,Vitalis

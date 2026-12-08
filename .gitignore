@@ -1,5 +1,12 @@
+
 .env
 *.mcpb
 __pycache__/
 *.pyc
 .idea/
+.venv/
+.pytest_cache/
+*.sqlite3
+*.db
+.DS_Store
+

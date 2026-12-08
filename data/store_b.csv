@@ -1,0 +1,42 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_b,Back Bay Sports,02116,SH100-BLU,Nimbus Running Shoes,7,134.99,USD,2,2026-12-08T04:32:41+00:00,footwear,running,blue,women,Nimbus
+store_b,Back Bay Sports,02116,SH100-BLU,Nimbus Running Shoes,8,134.99,USD,2,2026-12-08T04:32:41+00:00,footwear,running,blue,women,Nimbus
+store_b,Back Bay Sports,02116,SH100-BLU,Nimbus Running Shoes,9,134.99,USD,2,2026-12-08T04:32:41+00:00,footwear,running,blue,women,Nimbus
+store_b,Back Bay Sports,02116,SH100-BLU,Nimbus Running Shoes,10,134.99,USD,0,2026-12-08T04:32:41+00:00,footwear,running,blue,women,Nimbus
+store_b,Back Bay Sports,02116,SH100-BLK,Nimbus Running Shoes,9,134.99,USD,2,2026-12-08T04:32:41+00:00,footwear,running,black,men,Nimbus
+store_b,Back Bay Sports,02116,SH100-BLK,Nimbus Running Shoes,10,134.99,USD,5,2026-12-08T04:32:41+00:00,footwear,running,black,men,Nimbus
+store_b,Back Bay Sports,02116,SH100-BLK,Nimbus Running Shoes,11,134.99,USD,3,2026-12-08T04:32:41+00:00,footwear,running,black,men,Nimbus
+store_b,Back Bay Sports,02116,SH400-RED,Road Racer Running Shoes,8,119.0,USD,4,2026-12-08T04:32:41+00:00,footwear,lightweight,red,women,Velo
+store_b,Back Bay Sports,02116,SH400-RED,Road Racer Running Shoes,9,119.0,USD,4,2026-12-08T04:32:41+00:00,footwear,lightweight,red,women,Velo
+store_b,Back Bay Sports,02116,SH400-RED,Road Racer Running Shoes,10,119.0,USD,0,2026-12-08T04:32:41+00:00,footwear,lightweight,red,women,Velo
+store_b,Back Bay Sports,02116,SH400-BLK,Road Racer Running Shoes,9,119.0,USD,4,2026-12-08T04:32:41+00:00,footwear,lightweight,black,men,Velo
+store_b,Back Bay Sports,02116,SH400-BLK,Road Racer Running Shoes,10,119.0,USD,3,2026-12-08T04:32:41+00:00,footwear,lightweight,black,men,Velo
+store_b,Back Bay Sports,02116,SH400-BLK,Road Racer Running Shoes,11,119.0,USD,0,2026-12-08T04:32:41+00:00,footwear,lightweight,black,men,Velo
+store_b,Back Bay Sports,02116,SH500-BRN,Hiking Boots,10,149.0,USD,3,2026-12-08T04:32:41+00:00,footwear,waterproof,brown,men,Trailhead
+store_b,Back Bay Sports,02116,SH500-BRN,Hiking Boots,11,149.0,USD,1,2026-12-08T04:32:41+00:00,footwear,waterproof,brown,men,Trailhead
+store_b,Back Bay Sports,02116,SH500-TAN,Hiking Boots,7,149.0,USD,2,2026-12-08T04:32:41+00:00,footwear,waterproof,tan,women,Trailhead
+store_b,Back Bay Sports,02116,SH500-TAN,Hiking Boots,8,149.0,USD,3,2026-12-08T04:32:41+00:00,footwear,waterproof,tan,women,Trailhead
+store_b,Back Bay Sports,02116,SH500-TAN,Hiking Boots,9,149.0,USD,0,2026-12-08T04:32:41+00:00,footwear,waterproof,tan,women,Trailhead
+store_b,Back Bay Sports,02116,AP100-BLU,Dri-Fit Running Shirt,S,36.0,USD,9,2026-12-08T04:32:41+00:00,apparel,moisture-wicking,blue,women,Nimbus
+store_b,Back Bay Sports,02116,AP100-BLU,Dri-Fit Running Shirt,M,36.0,USD,6,2026-12-08T04:32:41+00:00,apparel,moisture-wicking,blue,women,Nimbus
+store_b,Back Bay Sports,02116,AP400-GRY,Fleece Hoodie,M,64.0,USD,6,2026-12-08T04:32:41+00:00,apparel,,gray,unisex,Courtline
+store_b,Back Bay Sports,02116,AP400-GRY,Fleece Hoodie,L,64.0,USD,6,2026-12-08T04:32:41+00:00,apparel,,gray,unisex,Courtline
+store_b,Back Bay Sports,02116,AP400-GRY,Fleece Hoodie,XL,64.0,USD,0,2026-12-08T04:32:41+00:00,apparel,,gray,unisex,Courtline
+store_b,Back Bay Sports,02116,AP500-BLK,Yoga Pants,S,52.0,USD,5,2026-12-08T04:32:41+00:00,apparel,stretch,black,women,Zenfit
+store_b,Back Bay Sports,02116,AP500-BLK,Yoga Pants,M,52.0,USD,10,2026-12-08T04:32:41+00:00,apparel,stretch,black,women,Zenfit
+store_b,Back Bay Sports,02116,AP500-BLK,Yoga Pants,L,52.0,USD,4,2026-12-08T04:32:41+00:00,apparel,stretch,black,women,Zenfit
+store_b,Back Bay Sports,02116,AP600-GRN,Rain Jacket,M,95.0,USD,3,2026-12-08T04:32:41+00:00,apparel,waterproof,green,women,Trailhead
+store_b,Back Bay Sports,02116,AP600-GRN,Rain Jacket,L,95.0,USD,0,2026-12-08T04:32:41+00:00,apparel,waterproof,green,women,Trailhead
+store_b,Back Bay Sports,02116,AP650-NVY,Rain Jacket,M,95.0,USD,2,2026-12-08T04:32:41+00:00,apparel,waterproof,navy,men,Trailhead
+store_b,Back Bay Sports,02116,AP650-NVY,Rain Jacket,L,95.0,USD,5,2026-12-08T04:32:41+00:00,apparel,waterproof,navy,men,Trailhead
+store_b,Back Bay Sports,02116,AP650-NVY,Rain Jacket,XL,95.0,USD,3,2026-12-08T04:32:41+00:00,apparel,waterproof,navy,men,Trailhead
+store_b,Back Bay Sports,02116,AC100-SLV,Insulated Water Bottle,,24.0,USD,20,2026-12-08T04:32:41+00:00,accessories,bpa-free,silver,unisex,Hydra
+store_b,Back Bay Sports,02116,AC600-BLK,Gym Duffel Bag,,45.0,USD,5,2026-12-08T04:32:41+00:00,accessories,,black,unisex,Courtline
+store_b,Back Bay Sports,02116,AC700-PRP,Yoga Mat,,30.0,USD,11,2026-12-08T04:32:41+00:00,accessories,non-slip,purple,unisex,Zenfit
+store_b,Back Bay Sports,02116,AC800-BLK,Fitness Tracker Band,,59.0,USD,4,2026-12-08T04:32:41+00:00,accessories,,black,unisex,Pulse
+store_b,Back Bay Sports,02116,AC900-BLK,Sport Sunglasses,,39.0,USD,7,2026-12-08T04:32:41+00:00,accessories,polarized,black,unisex,Velo
+store_b,Back Bay Sports,02116,BAD4,Fractional Stock Mat,,20.0,USD,2.5,2026-12-08T04:32:41+00:00,,,,,
+store_b,Back Bay Sports,02116,BAD5,Negative Stock Hat,,20.0,USD,-3,2026-12-08T04:32:41+00:00,,,,,
+store_b,Back Bay Sports,02116,BAD6,Stale Old Stock Shoes,9,89.0,USD,5,2026-12-05T04:37:41+00:00,footwear,,white,men,Velo
+store_b,Back Bay Sports,02116,AP100-BLU,Dri-Fit Running Shirt,S,36.0,USD,50,2026-12-08T04:32:41+00:00,apparel,,blue,women,Nimbus
+store_b,Back Bay Sports,02116,BAD12,Mystery Hoodie,M,40.0,USD,3,2026-12-08T04:32:41+00:00,apparel,,gray,robot,

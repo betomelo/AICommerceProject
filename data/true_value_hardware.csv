@@ -1,0 +1,51 @@
+store_id,store_name,zip,sku,name,size,price,currency,stock,updated_at,category,attributes,color,gender,brand
+store_true_value_hardware,True Value Hardware,02215,HM-101,Claw Hammer,16 oz,18.99,USD,24,2026-12-04T13:34:18+00:00,hand-tools,"steel,fiberglass-handle",red,,Stanley
+store_true_value_hardware,True Value Hardware,02215,HM-101,Claw Hammer,20 oz,21.99,USD,15,2026-12-04T13:34:18+00:00,hand-tools,"steel,fiberglass-handle",red,,Stanley
+store_true_value_hardware,True Value Hardware,02215,HM-102,Rubber Mallet,16 oz,14.49,USD,12,2026-12-04T13:34:18+00:00,hand-tools,non-marring,black,,Estwing
+store_true_value_hardware,True Value Hardware,02215,SD-201,Screwdriver Set,6-piece,19.99,USD,18,2026-12-04T13:34:18+00:00,hand-tools,"magnetic,phillips,flathead",red,,Craftsman
+store_true_value_hardware,True Value Hardware,02215,SD-201,Screwdriver Set,12-piece,29.99,USD,9,2026-12-04T13:34:18+00:00,hand-tools,"magnetic,phillips,flathead",red,,Craftsman
+store_true_value_hardware,True Value Hardware,02215,WR-301,Adjustable Wrench,8 in,12.99,USD,20,2026-12-04T13:34:18+00:00,hand-tools,chrome,silver,,Crescent
+store_true_value_hardware,True Value Hardware,02215,WR-301,Adjustable Wrench,10 in,15.99,USD,14,2026-12-04T13:34:18+00:00,hand-tools,chrome,silver,,Crescent
+store_true_value_hardware,True Value Hardware,02215,WR-301,Adjustable Wrench,12 in,18.99,USD,8,2026-12-04T13:34:18+00:00,hand-tools,chrome,silver,,Crescent
+store_true_value_hardware,True Value Hardware,02215,PL-401,Slip Joint Pliers,8 in,16.49,USD,16,2026-12-04T13:34:18+00:00,hand-tools,cushion-grip,blue,,Channellock
+store_true_value_hardware,True Value Hardware,02215,TM-501,Tape Measure,16 ft,9.99,USD,40,2026-12-04T13:34:18+00:00,measuring,magnetic-tip,yellow,,Stanley
+store_true_value_hardware,True Value Hardware,02215,TM-501,Tape Measure,25 ft,13.99,USD,35,2026-12-04T13:34:18+00:00,measuring,magnetic-tip,yellow,,Stanley
+store_true_value_hardware,True Value Hardware,02215,TM-501,Tape Measure,35 ft,19.99,USD,12,2026-12-04T13:34:18+00:00,measuring,magnetic-tip,yellow,,Stanley
+store_true_value_hardware,True Value Hardware,02215,LV-502,Torpedo Level,9 in,11.99,USD,17,2026-12-04T13:34:18+00:00,measuring,magnetic,orange,,Empire
+store_true_value_hardware,True Value Hardware,02215,DR-601,Cordless Drill 20V,1/2 in,129.00,USD,7,2026-12-04T13:34:18+00:00,power-tools,"cordless,battery-included,brushless",yellow,,DeWalt
+store_true_value_hardware,True Value Hardware,02215,DR-602,Cordless Drill 12V,3/8 in,69.00,USD,10,2026-12-04T13:34:18+00:00,power-tools,"cordless,battery-included",green,,Ryobi
+store_true_value_hardware,True Value Hardware,02215,SW-603,Circular Saw,7-1/4 in,119.00,USD,5,2026-12-04T13:34:18+00:00,power-tools,corded,teal,,Makita
+store_true_value_hardware,True Value Hardware,02215,SN-604,Random Orbit Sander,5 in,64.99,USD,6,2026-12-04T13:34:18+00:00,power-tools,"corded,dust-collection",blue,,Bosch
+store_true_value_hardware,True Value Hardware,02215,BT-605,Extra Battery Pack 20V,2 Ah,59.00,USD,11,2026-12-04T13:34:18+00:00,power-tools,battery,yellow,,DeWalt
+store_true_value_hardware,True Value Hardware,02215,BT-605,Extra Battery Pack 20V,5 Ah,99.00,USD,4,2026-12-04T13:34:18+00:00,power-tools,battery,yellow,,DeWalt
+store_true_value_hardware,True Value Hardware,02215,DB-701,Drill Bit Set Titanium,14-piece,22.99,USD,19,2026-12-04T13:34:18+00:00,accessories,"titanium,steel",gold,,Irwin
+store_true_value_hardware,True Value Hardware,02215,DB-701,Drill Bit Set Titanium,29-piece,39.99,USD,8,2026-12-04T13:34:18+00:00,accessories,"titanium,steel",gold,,Irwin
+store_true_value_hardware,True Value Hardware,02215,SC-702,Deck Screws,"#8 x 2 in, 1 lb",11.49,USD,50,2026-12-04T13:34:18+00:00,fasteners,"exterior,coated,screws",tan,,GRK
+store_true_value_hardware,True Value Hardware,02215,SC-702,Deck Screws,"#10 x 3 in, 1 lb",12.99,USD,44,2026-12-04T13:34:18+00:00,fasteners,"exterior,coated,screws",tan,,GRK
+store_true_value_hardware,True Value Hardware,02215,NL-703,Common Nails,"16d, 1 lb",5.99,USD,60,2026-12-04T13:34:18+00:00,fasteners,"galvanized,nails",silver,,Grip-Rite
+store_true_value_hardware,True Value Hardware,02215,NL-703,Common Nails,"8d, 1 lb",5.49,USD,55,2026-12-04T13:34:18+00:00,fasteners,"galvanized,nails",silver,,Grip-Rite
+store_true_value_hardware,True Value Hardware,02215,AN-704,Wall Anchors Assortment,50-piece,8.99,USD,30,2026-12-04T13:34:18+00:00,fasteners,"drywall,anchors",white,,Hillman
+store_true_value_hardware,True Value Hardware,02215,PT-801,Interior Latex Paint,1 gal,32.98,USD,22,2026-12-04T13:34:18+00:00,paint,"low-voc,latex,interior",white,,Behr
+store_true_value_hardware,True Value Hardware,02215,PT-801,Interior Latex Paint,5 gal,139.00,USD,6,2026-12-04T13:34:18+00:00,paint,"low-voc,latex,interior",white,,Behr
+store_true_value_hardware,True Value Hardware,02215,PT-802,Exterior Paint,1 gal,38.98,USD,14,2026-12-04T13:34:18+00:00,paint,"weatherproof,latex,exterior",gray,,Valspar
+store_true_value_hardware,True Value Hardware,02215,PT-803,Painter's Tape,1.41 in x 60 yd,6.99,USD,45,2026-12-04T13:34:18+00:00,paint,low-tack,blue,,3M
+store_true_value_hardware,True Value Hardware,02215,PT-804,Paint Roller Kit,9 in,15.99,USD,18,2026-12-04T13:34:18+00:00,paint,,,,Wooster
+store_true_value_hardware,True Value Hardware,02215,EL-901,LED Light Bulbs 4-pack,60W equivalent,7.99,USD,70,2026-12-04T13:34:18+00:00,electrical,"led,energy-efficient,dimmable",white,,Philips
+store_true_value_hardware,True Value Hardware,02215,EL-901,LED Light Bulbs 4-pack,100W equivalent,9.99,USD,38,2026-12-04T13:34:18+00:00,electrical,"led,energy-efficient,dimmable",white,,Philips
+store_true_value_hardware,True Value Hardware,02215,EL-902,Extension Cord,25 ft,19.99,USD,21,2026-12-04T13:34:18+00:00,electrical,"outdoor,grounded",orange,,Southwire
+store_true_value_hardware,True Value Hardware,02215,EL-902,Extension Cord,50 ft,29.99,USD,12,2026-12-04T13:34:18+00:00,electrical,"outdoor,grounded",orange,,Southwire
+store_true_value_hardware,True Value Hardware,02215,EL-903,Duct Tape,1.88 in x 35 yd,8.49,USD,48,2026-12-04T13:34:18+00:00,adhesives,"waterproof,heavy-duty",black,,Gorilla
+store_true_value_hardware,True Value Hardware,02215,PL-911,Faucet Repair Kit,Standard,9.49,USD,15,2026-12-04T13:34:18+00:00,plumbing,universal,,,Danco
+store_true_value_hardware,True Value Hardware,02215,PL-912,Teflon Thread Seal Tape,1/2 in x 260 in,1.99,USD,90,2026-12-04T13:34:18+00:00,plumbing,,white,,Oatey
+store_true_value_hardware,True Value Hardware,02215,SF-921,Work Gloves,M,14.99,USD,20,2026-12-04T13:34:18+00:00,safety,"leather,reinforced",brown,,Carhartt
+store_true_value_hardware,True Value Hardware,02215,SF-921,Work Gloves,L,14.99,USD,26,2026-12-04T13:34:18+00:00,safety,"leather,reinforced",brown,,Carhartt
+store_true_value_hardware,True Value Hardware,02215,SF-921,Work Gloves,XL,14.99,USD,13,2026-12-04T13:34:18+00:00,safety,"leather,reinforced",brown,,Carhartt
+store_true_value_hardware,True Value Hardware,02215,SF-922,Safety Glasses,One size,6.49,USD,35,2026-12-04T13:34:18+00:00,safety,"anti-fog,impact-resistant",clear,,3M
+store_true_value_hardware,True Value Hardware,02215,LD-931,Step Ladder,4 ft,54.99,USD,5,2026-12-04T13:34:18+00:00,ladders,"fiberglass,150-lb-rated",yellow,,Werner
+store_true_value_hardware,True Value Hardware,02215,LD-931,Step Ladder,6 ft,89.99,USD,3,2026-12-04T13:34:18+00:00,ladders,"fiberglass,150-lb-rated",yellow,,Werner
+store_true_value_hardware,True Value Hardware,02215,GD-941,Garden Hose,50 ft,44.99,USD,9,2026-12-04T13:34:18+00:00,garden,"kink-free,rubber",green,,Flexzilla
+store_true_value_hardware,True Value Hardware,02215,GD-941,Garden Hose,75 ft,59.99,USD,6,2026-12-04T13:34:18+00:00,garden,"kink-free,rubber",green,,Flexzilla
+store_true_value_hardware,True Value Hardware,02215,GD-942,Lawn Rake,24 in,17.99,USD,10,2026-12-04T13:34:18+00:00,garden,steel,green,,Ames
+store_true_value_hardware,True Value Hardware,02215,BAD-1,Mystery Item,,-4,USD,3,2026-12-04T13:34:18+00:00,,,,,
+store_true_value_hardware,True Value Hardware,02215,BAD-2,Broken Currency,,9.99,XXX,3,2026-12-04T13:34:18+00:00,,,,,
+store_true_value_hardware,True Value Hardware,02215,HM-101,Claw Hammer,16 oz,18.99,USD,24,2026-12-04T13:34:18+00:00,hand-tools,,red,,Stanley
