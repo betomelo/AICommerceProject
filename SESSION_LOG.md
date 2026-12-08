@@ -122,6 +122,9 @@ orders shown on the merchant dashboard; **multi-item cart**.
   `max_tokens` 1024 -> 16000; server-side refusal fallback on (`fallbacks="default"`); refusal and missing-credential
   errors handled. `chat.html` turns URLs into links. `manifest.json` runs `python -m src.server` with paths relative to
   the package. `requirements.txt` adds `anthropic`, `flask`, `python-dotenv`.
+- Tommy OK'd the changes. His original version is kept untouched on the `tommy-original` branch (commit `4f51948`).
+- README now has Windows setup (PowerShell and Command Prompt), a Windows Claude Desktop config, and a demo-day checklist.
+- Demo surface decided: **Claude Desktop** on Beto's Mac (the web chat is optional and needs Claude API credentials).
 
 ## 12. Git history (pushed to GitHub, `main`)
 | Commit | Summary |

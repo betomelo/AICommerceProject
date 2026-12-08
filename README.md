@@ -5,18 +5,33 @@ An MCP server that lets retail SMBs publish live product availability to AI chat
 **Core loop:** upload CSV → validate → publish → search in chat → check stock → chat sends a checkout link → shopper places an in-store pickup order on the Onshelf website (no duplicates) → merchant sees it on the dashboard
 
 ## Setup (Python 3.11+)
+
+**macOS / Linux**
 ```bash
 python3.13 -m venv .venv && source .venv/bin/activate   # any 3.11+ works
 pip install -r requirements.txt                          # pins mcp<2 (FastMCP API)
-python -m src.sample_data      # regenerate sample CSVs with fresh timestamps
-pytest                         # 90 tests
-python -m src.server           # stdio MCP server
-python -m src.web              # merchant portal + shopper checkout, http://127.0.0.1:8000 (keep running for checkout links)
-python -m src.reset            # wipe database + regenerate fresh CSVs (add --load to pre-publish all stores)
-npx @modelcontextprotocol/inspector .venv/bin/python -m src.server   # optional: MCP Inspector
+python -m src.reset --load     # fresh CSVs + publish all 12 stores (wipes the database)
+pytest                         # 91 tests
+FRESHNESS_MINUTES=1440 python -m src.web   # merchant portal + checkout, http://127.0.0.1:8000 (keep it running)
 ```
-Sample rows are stamped "now", so they expire after `FRESHNESS_MINUTES` (default 60).
-**Re-run `python -m src.sample_data` right before a demo.**
+
+**Windows (PowerShell)**
+```powershell
+py -3.13 -m venv .venv          # any 3.11+ works; install Python from python.org if `py` is missing
+.venv\Scripts\Activate.ps1      # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+pip install -r requirements.txt
+python -m src.reset --load
+pytest
+$env:FRESHNESS_MINUTES = "1440"; python -m src.web
+```
+(Command Prompt instead of PowerShell: `.venv\Scripts\activate.bat`, then `set FRESHNESS_MINUTES=1440` before `python -m src.web`.)
+
+Other commands (same on both): `python -m src.server` (stdio MCP server, normally started by Claude Desktop),
+`python -m src.sample_data` (regenerate CSVs only), `python -m src.reset` (wipe database + regenerate CSVs; `--load` also
+publishes every store), `npx @modelcontextprotocol/inspector <venv python> -m src.server` (optional MCP Inspector).
+
+Sample rows are stamped "now" and expire after `FRESHNESS_MINUTES` (default 60), so use `1440` (24 h) for demos, in both
+the web server and the Claude Desktop config, so chat and checkout agree on what's in stock.
 Config env vars: `FRESHNESS_MINUTES` (default 60), `AICOMMERCE_DB` (default `data/commerce.sqlite3`),
 `ONSHELF_BASE_URL` (default `http://127.0.0.1:8000`, the site that checkout links point to), `CART_MINUTES` (default 120, how long a checkout link stays open).
 
@@ -28,29 +43,58 @@ ant auth login                 # or put ANTHROPIC_API_KEY in .env (see .env.exam
 FRESHNESS_MINUTES=1440 python -m src.web   # checkout links open here
 FRESHNESS_MINUTES=1440 python app.py       # republishes every sample store on startup, then serves the chat
 ```
+Windows PowerShell: `$env:FRESHNESS_MINUTES = "1440"` once, then `python -m src.web` and `python app.py` in two windows.
 Links in replies are clickable. If the model declines a request, the API retries it on a fallback model
 (`fallbacks="default"`); a reply that is still refused gets a short apology instead of an error.
 `manifest.json` packages the MCP server as a Claude Desktop extension (`.mcpb`); its `command` is a Windows Python path, so
 change it to your own Python before packaging on another machine.
 
 ## Claude Desktop config
-Edit `claude_desktop_config.json` (Settings → Developer → Edit Config), then restart Claude Desktop:
+Settings → Developer → Edit Config opens `claude_desktop_config.json`
+(macOS: `~/Library/Application Support/Claude/`, Windows: `%APPDATA%\Claude\`). Add the server, save, then **fully quit**
+Claude Desktop (macOS: Cmd+Q; Windows: right-click the tray icon → Quit) and reopen it. Use your own project path.
+
+macOS:
 ```json
 {
   "mcpServers": {
     "retail-availability": {
-      "command": "/Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject/.venv/bin/python",
+      "command": "/Users/you/path/to/AICommerceProject/.venv/bin/python",
       "args": ["-m", "src.server"],
       "env": {
-        "PYTHONPATH": "/Users/iambetomelo/Documents/School_work/Fall 2026/CBVDAI/AICommerceProject/AICommerceProject",
-        "FRESHNESS_MINUTES": "60",
+        "PYTHONPATH": "/Users/you/path/to/AICommerceProject",
+        "FRESHNESS_MINUTES": "1440",
         "ONSHELF_BASE_URL": "http://127.0.0.1:8000"
       }
     }
   }
 }
 ```
-Claude Desktop ignores `cwd`, so `PYTHONPATH` must point at the project folder. Use your own absolute paths in `command` and `PYTHONPATH`.
+Windows (JSON needs doubled backslashes):
+```json
+{
+  "mcpServers": {
+    "retail-availability": {
+      "command": "C:\\Users\\you\\path\\to\\AICommerceProject\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "src.server"],
+      "env": {
+        "PYTHONPATH": "C:\\Users\\you\\path\\to\\AICommerceProject",
+        "FRESHNESS_MINUTES": "1440",
+        "ONSHELF_BASE_URL": "http://127.0.0.1:8000"
+      }
+    }
+  }
+}
+```
+Claude Desktop ignores `cwd`, so `PYTHONPATH` must point at the project folder. If the server doesn't appear, Settings →
+Developer shows its error; the usual causes are a JSON typo (missing comma) or a wrong `command` path.
+
+### Demo day checklist
+1. `python -m src.reset --load` for clean data (this deletes merchant accounts and orders; skip it to keep them).
+2. Make sure nothing old is holding port 8000 (macOS: `lsof -iTCP:8000 -sTCP:LISTEN`; Windows:
+   `netstat -ano | findstr :8000`, then `taskkill /PID <pid> /F`), then start the web server with `FRESHNESS_MINUTES=1440`.
+3. Fully quit and reopen Claude Desktop; check `retail-availability` is in the tools menu.
+4. Open http://127.0.0.1:8000 and follow the demo script below.
 
 ## Sample stores
 12 stores, ~30 to 40 rows each, covering the main big-box departments. All names, brands, titles and addresses are made up.
